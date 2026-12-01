@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 import json
 import math
 import os
+import time
 from typing import TypedDict, Any, Callable
 from uuid import uuid4
 from zoneinfo import ZoneInfo
@@ -207,7 +208,8 @@ def check_item(item: dict, restaurant: dict, constraints: dict):
 
 class RecommendationGraph:
     def __init__(self, token: str, save_trace: Callable[[dict], None], model=None, client=None,
-                 *, cache: RecommendationCache | None = None, user_id: str | None = None):
+                 *, cache: RecommendationCache | None = None, user_id: str | None = None,
+                 observe_call: Callable[[str, str, int, int, dict, bool], None] | None = None):
         self.token, self.save_trace = token, save_trace
         self.model = model if model is not None else create_model()
         self.client = client if client is not None else httpx.AsyncClient(timeout=30)
@@ -216,6 +218,8 @@ class RecommendationGraph:
                      "users": os.getenv("USERS_URL", "http://localhost:8002")}
         self.metrics: dict = {}
         self.model_calls = 0
+        self.observe_call = observe_call
+        self.active_step: tuple[str, str] | None = None
         self.references = RecommendationReferences()
         self.cache, self.user_id = cache, user_id
 
@@ -233,10 +237,19 @@ class RecommendationGraph:
 
     async def invoke(self, model, messages):
         self.model_calls += 1
-        response = await model.ainvoke(messages)
+        observing = self.observe_call is not None and self.active_step is not None
+        started = time.time_ns() if observing else 0
+        try:
+            response = await model.ainvoke(messages)
+        except Exception:
+            if observing:
+                self.observe_call(*self.active_step, started, time.time_ns(), {}, True)
+            raise
         usage = response.usage_metadata or {}
         self.metrics["input_tokens"] += usage.get("input_tokens", 0)
         self.metrics["output_tokens"] += usage.get("output_tokens", 0)
+        if observing:
+            self.observe_call(*self.active_step, started, time.time_ns(), usage, False)
         return response
 
     async def structured(self, schema, prompt: str):
@@ -302,6 +315,7 @@ class RecommendationGraph:
         self.model_calls = 0
         record = {"id": str(uuid4()), "agent": name, "status": "running", "started_at": timestamp(),
                   "finished_at": None, "evidence_ids": [], "summary": "", **self.metrics}
+        self.active_step = (record["id"], name)
         try:
             update = await fn(state)
             record["status"] = "completed"
@@ -330,6 +344,7 @@ class RecommendationGraph:
             record["finished_at"] = timestamp()
             record["tool_names"] = list(dict.fromkeys(record["tool_names"]))
             record["evidence_ids"] = list(dict.fromkeys(record["evidence_ids"]))
+            self.active_step = None
             self.save_trace(record)
 
     async def load_user_context(self, previous=None):
@@ -505,6 +520,14 @@ class RecommendationGraph:
                                "clarifications": state["decision"]["clarifications"], "warnings": [], "created_at": timestamp()}}
         options, rejected, signatures = [], [], set()
         constraints = state["constraints"]
+        catalog_reads = {}
+
+        async def read_catalog(path, schema=None):
+            if path not in catalog_reads:
+                value = await self.api("catalog", "GET", path)
+                catalog_reads[path] = schema.model_validate(value).model_dump(mode="json") if schema else value
+            return catalog_reads[path]
+
         for selected in state.get("plan", {}).get("options", [])[:state["request"]["max_options"]]:
             try:
                 signature = tuple(sorted((x["menu_item_id"], x["portions"]) for x in selected["items"]))
@@ -517,10 +540,8 @@ class RecommendationGraph:
                 for pick in selected["items"]:
                     if pick["menu_item_id"] not in state["candidates"]:
                         raise ValueError("Unknown menu item")
-                    item = await self.api("catalog", "GET", f"/menu-items/{pick['menu_item_id']}")
-                    item = MenuItem.model_validate(item).model_dump(mode="json")
-                    restaurant = await self.api("catalog", "GET", f"/restaurants/{item['restaurant_id']}")
-                    restaurant = Restaurant.model_validate(restaurant).model_dump(mode="json")
+                    item = await read_catalog(f"/menu-items/{pick['menu_item_id']}", MenuItem)
+                    restaurant = await read_catalog(f"/restaurants/{item['restaurant_id']}", Restaurant)
                     check_item(item, restaurant, constraints)
                     if items and (item["restaurant_id"], item["menu_version_id"], item["currency"]) != (items[0][0]["restaurant_id"], items[0][0]["menu_version_id"], items[0][0]["currency"]):
                         raise ValueError("Mixed restaurants or menu versions")
@@ -529,7 +550,7 @@ class RecommendationGraph:
                     if not ids:
                         raise ValueError("Menu item has no source evidence")
                     for evidence_id in set(ids):
-                        proof = await self.api("catalog", "GET", f"/evidence/{evidence_id}")
+                        proof = await read_catalog(f"/evidence/{evidence_id}")
                         if proof["restaurant_id"] != item["restaurant_id"] or proof.get("menu_item_id") not in (None, item["id"]):
                             raise ValueError("Evidence ownership mismatch")
                         evidence.add(evidence_id)
@@ -553,7 +574,7 @@ class RecommendationGraph:
                 if constraints.get("max_calories_kcal") is not None:
                     reasons.append("Калорийность укладывается в заданный предел по имеющимся данным.")
                 if constraints.get("near"):
-                    restaurant["distance_m"] = round(distance(constraints["near"]["point"], restaurant))
+                    restaurant = {**restaurant, "distance_m": round(distance(constraints["near"]["point"], restaurant))}
                     reasons.append(f"Расстояние по прямой: {restaurant['distance_m']} м.")
                 warnings += calculation.get("warnings", [])
                 options.append({"id": str(uuid4()), "rank": len(options)+1, "restaurant": restaurant,

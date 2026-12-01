@@ -1,0 +1,28 @@
+{
+  "configuration": {
+    "scope": "native FastAPI HTTP services and Docker PostgreSQL/pgvector, no Nginx gateway",
+    "model": "gastrogid-load-fixture",
+    "measured_at_utc": "2026-12-01T10:11:14.008232+00:00",
+    "python": "3.12.16",
+    "http_connections": 128,
+    "local_revision": "6b0b5e7+working-tree",
+    "queue_workers": 4,
+    "queue_limit": 128,
+    "catalog": "synthetic bundled menus, deterministic test encoder",
+    "maximum_poll_time_s": 120,
+    "fixture_delay_per_model_http_call_ms": 80
+  },
+  "browse": {
+    "virtual_users": 1000,
+    "wall_time_s": 11.18,
+    "status_counts": {
+      "200": 1000
+    },
+    "requests_per_s": 89.44,
+    "latency_ms": {
+      "p50": 5436.27,
+      "p95": 10913.61,
+      "p100": 11043.72
+    }
+  }
+}

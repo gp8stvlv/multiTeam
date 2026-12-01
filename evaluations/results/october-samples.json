@@ -1,0 +1,57 @@
+{
+  "scope": "October 2026 live VPS samples, each based on a single browser or performance comparison. Not a load or controlled relevance experiment.",
+  "prefetch_pair": {
+    "baseline": {
+      "seconds": 35.87,
+      "options": 3,
+      "llm_calls": 5,
+      "input_tokens": 14720,
+      "output_tokens": 503
+    },
+    "optimized": {
+      "seconds": 23.15,
+      "options": 3,
+      "llm_calls": 4,
+      "input_tokens": 14591,
+      "output_tokens": 309
+    }
+  },
+  "web_cache_cases": [
+    {
+      "seconds": 35.76,
+      "llm_calls": 4,
+      "cache_hit": false,
+      "outcome": "ready",
+      "label": "initial",
+      "budget_rub": 900,
+      "options": 3
+    },
+    {
+      "seconds": 1.86,
+      "llm_calls": 0,
+      "cache_hit": true,
+      "outcome": "ready",
+      "label": "exact_repeat",
+      "budget_rub": 900,
+      "options": 3
+    },
+    {
+      "seconds": 31.7,
+      "llm_calls": 5,
+      "cache_hit": false,
+      "outcome": "ready",
+      "label": "changed_budget",
+      "budget_rub": 300,
+      "options": 2
+    },
+    {
+      "seconds": 30.23,
+      "llm_calls": 4,
+      "cache_hit": false,
+      "outcome": "ready",
+      "label": "changed_budget_repeat",
+      "budget_rub": 300,
+      "options": 2
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "configuration": {
+    "scope": "isolated Docker Compose with actual HTTP gateway/services/PostgreSQL",
+    "model": "gastrogid-load-fixture",
+    "measured_at_utc": "2026-12-01T10:13:15.691352+00:00",
+    "python": "3.12.16",
+    "http_connections": 128,
+    "local_revision": "6b0b5e7+working-tree",
+    "queue_workers": 4,
+    "queue_limit": 128,
+    "catalog": "synthetic bundled menus, deterministic test encoder",
+    "maximum_poll_time_s": 120,
+    "fixture_delay_per_model_http_call_ms": 80
+  },
+  "browse": {
+    "virtual_users": 1000,
+    "wall_time_s": 7.87,
+    "status_counts": {
+      "200": 1000
+    },
+    "requests_per_s": 127.0,
+    "latency_ms": {
+      "p50": 4213.41,
+      "p95": 7385.92,
+      "p100": 7851.13
+    }
+  },
+  "cold_recommendations": {
+    "virtual_users": 32,
+    "wall_time_s": 6.46,
+    "admission_status_counts": {
+      "202": 32
+    },
+    "nonadmission_codes": {},
+    "job_status_counts": {
+      "completed": 32
+    },
+    "result_or_error_counts": {
+      "ready": 32
+    },
+    "completed_per_s": 4.955,
+    "admission_ms": {
+      "p50": 262.88,
+      "p95": 382.66,
+      "p100": 385.54
+    },
+    "client_completion_ms": {
+      "p50": 4289.12,
+      "p95": 6412.37,
+      "p100": 6423.75
+    },
+    "backend_completion_ms": {
+      "p50": 2238.9,
+      "p95": 4197.59,
+      "p100": 4214.39
+    },
+    "enqueue_to_first_trace_ms": {
+      "p50": 1780.72,
+      "p95": 3715.25,
+      "p100": 3723.58
+    },
+    "trace_records_read": 32,
+    "cache_hits": 0,
+    "total_fixture_llm_calls": 128,
+    "total_fixture_input_tokens": 12800,
+    "total_fixture_output_tokens": 1280,
+    "client_errors": {}
+  },
+  "warm_recommendations": {
+    "virtual_users": 32,
+    "wall_time_s": 2.22,
+    "admission_status_counts": {
+      "202": 32
+    },
+    "nonadmission_codes": {},
+    "job_status_counts": {
+      "completed": 32
+    },
+    "result_or_error_counts": {
+      "ready": 32
+    },
+    "completed_per_s": 14.424,
+    "admission_ms": {
+      "p50": 141.76,
+      "p95": 195.33,
+      "p100": 199.02
+    },
+    "client_completion_ms": {
+      "p50": 2159.85,
+      "p95": 2208.91,
+      "p100": 2209.08
+    },
+    "backend_completion_ms": {
+      "p50": 532.73,
+      "p95": 949.11,
+      "p100": 956.45
+    },
+    "enqueue_to_first_trace_ms": {
+      "p50": 488.27,
+      "p95": 902.59,
+      "p100": 915.2
+    },
+    "trace_records_read": 32,
+    "cache_hits": 32,
+    "total_fixture_llm_calls": 0,
+    "total_fixture_input_tokens": 0,
+    "total_fixture_output_tokens": 0,
+    "client_errors": {}
+  },
+  "recommendation_burst": {
+    "virtual_users": 1000,
+    "wall_time_s": 32.61,
+    "admission_status_counts": {
+      "202": 244,
+      "429": 756
+    },
+    "nonadmission_codes": {
+      "recommendation_queue_full": 756
+    },
+    "job_status_counts": {
+      "completed": 244,
+      "not_admitted": 756
+    },
+    "result_or_error_counts": {
+      "ready": 244
+    },
+    "completed_per_s": 7.482,
+    "admission_ms": {
+      "p50": 6381.11,
+      "p95": 13328.73,
+      "p100": 16345.9
+    },
+    "client_completion_ms": {
+      "p50": 18302.16,
+      "p95": 31044.17,
+      "p100": 32423.87
+    },
+    "backend_completion_ms": {
+      "p50": 15031.08,
+      "p95": 16759.75,
+      "p100": 17053.5
+    },
+    "enqueue_to_first_trace_ms": {
+      "p50": 14564.92,
+      "p95": 16292.11,
+      "p100": 16583.23
+    },
+    "trace_records_read": 244,
+    "cache_hits": 0,
+    "total_fixture_llm_calls": 976,
+    "total_fixture_input_tokens": 97600,
+    "total_fixture_output_tokens": 9760,
+    "client_errors": {}
+  }
+}

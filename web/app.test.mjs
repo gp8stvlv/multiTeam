@@ -15,7 +15,7 @@ const until = async (predicate) => {
   }
 };
 
-async function browser(t, request) {
+async function browser(t, request, { localMode = false } = {}) {
   const elements = new Map();
   const documentEvents = new Map();
   const element = (selector) => {
@@ -39,8 +39,11 @@ async function browser(t, request) {
   };
   globalThis.fetch = async (url, options) => {
     let payload;
-    if (url.endsWith('/auth/login')) payload = { access_token: 'user-jwt', user: { email: 'user@example.test', role: 'user' } };
-    else if (url.includes('/restaurants?')) payload = { items: [{ id: 'restaurant-1', name: 'Restaurant', is_demo: false }], total: 1 };
+    if (url === '/app/config.json') payload = { team_api_key_required: !localMode, show_sample_catalog: localMode };
+    else if (url.endsWith('/auth/login')) {
+      if (localMode) assert.equal(options.headers['X-API-Key'], undefined);
+      payload = { access_token: 'user-jwt', user: { email: 'user@example.test', role: 'user' } };
+    } else if (url.includes('/restaurants?')) payload = { items: [{ id: 'restaurant-1', name: 'Restaurant', is_demo: false, location: { latitude: 55.76, longitude: 37.59 } }, { id: 'example-1', name: 'Учебное кафе', is_demo: true }], total: 2 };
     else if (url.includes('/me/feedback?')) payload = { items: [] };
     else payload = await request(url, options);
     return new Response(JSON.stringify(payload), { headers: { 'Content-Type': 'application/json' } });
@@ -49,13 +52,27 @@ async function browser(t, request) {
   await import(`./app.js?test=${moduleVersion++}`);
   const click = (target) => documentEvents.get('click')({ target: { closest: () => ({ dataset: {}, ...target }) } });
   const submit = (selector) => element(selector).events.get('submit')({ preventDefault() {} });
-  element('#auth-api-key').value = 'test-team-key';
+  element('#auth-api-key').value = localMode ? '' : 'test-team-key';
   element('#auth-email').value = 'user@example.test';
   element('#auth-password').value = 'password';
   await submit('#auth-form');
   element('#query-input').value = 'Обед';
   return { element, click, submit };
 }
+
+test('supports clean local login without a team key and shows the seeded sample catalog', async (t) => {
+  const ui = await browser(t, () => assert.fail('Unexpected request'), { localMode: true });
+  assert.equal(ui.element('#auth-api-key').required, false);
+  assert.match(ui.element('#all-restaurants').innerHTML, /Учебное кафе/);
+});
+
+test('a restaurant without a menu can be opened on the map without calling the menu API', async (t) => {
+  const ui = await browser(t, () => assert.fail('A map-only restaurant should not fetch a menu'));
+  assert.match(ui.element('#all-restaurants').innerHTML, /Меню пока нет/);
+  ui.click({ dataset: { restaurant: 'restaurant-1' } });
+  assert.match(ui.element('#menu-section').innerHTML, /https:\/\/www\.openstreetmap\.org\/\?mlat=55\.76&amp;mlon=37\.59/);
+  assert.match(ui.element('#menu-section').innerHTML, /после проверки и публикации меню/);
+});
 
 test('ignores duplicate submissions and an accepted response arriving after New search', async (t) => {
   const accepted = deferred();

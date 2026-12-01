@@ -1,0 +1,780 @@
+{
+  "started_at_utc": "2026-12-01T09:28:25.543452+00:00",
+  "catalog": {
+    "restaurants": 3,
+    "items": 209,
+    "menu_sha256": "233ca7450ada75df01fe164ca43643a4bfa0ecbbe7183dc88579670ae88840c6",
+    "nutrition_sha256": "b32c3a36a7735291100d7bcd1c0e67320e40705f7f401c476cb6ac1e09376528",
+    "kind": "historic_reviewed_snapshot"
+  },
+  "cases_sha256": "202d266fdbe4cbed500db00d38a3b4217315a7416be3aa48def316abd27148eb",
+  "source_tree_sha256": "e5a2d4be538f16749f385c936f8c774dafc41c347aeef2a5ace77b33d5990a82",
+  "git_head": "6b0b5e7b51fdd83ca7c300ce68dd2d64f8eebfbb",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "model": {
+    "name": "glm-5.3-flash",
+    "host": "api.z.ai",
+    "temperature": 0.2,
+    "reasoning_effort": "low",
+    "max_tokens": 6000
+  },
+  "live_workers": 2,
+  "live_case_ids": [
+    "exact-01",
+    "exact-04",
+    "meaning-01",
+    "meaning-02",
+    "meaning-03",
+    "budget-01",
+    "nutrition-01",
+    "meal-01",
+    "meal-02",
+    "meal-03",
+    "empty-01",
+    "empty-03"
+  ],
+  "live_summary": {
+    "single_planner": {
+      "cases": 12,
+      "successes": 10,
+      "errors": 0,
+      "emitted_options": 23,
+      "compliant_options": 23,
+      "relevant_options": 16,
+      "latency_p50_ms": 5505.8,
+      "latency_p95_ms": 8631.25,
+      "llm_calls": 10,
+      "input_tokens": 41995,
+      "output_tokens": 1434
+    },
+    "full_graph": {
+      "cases": 12,
+      "successes": 11,
+      "errors": 0,
+      "emitted_options": 22,
+      "compliant_options": 22,
+      "relevant_options": 18,
+      "latency_p50_ms": 22857.89,
+      "latency_p95_ms": 36609.47,
+      "llm_calls": 50,
+      "input_tokens": 144820,
+      "output_tokens": 3723
+    }
+  },
+  "live": [
+    {
+      "id": "exact-01",
+      "category": "literal",
+      "expected_outcome": "ready",
+      "single_planner": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с вёшенками ×1"
+            ],
+            "price_minor": 9700,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с растительным мясом ×1"
+            ],
+            "price_minor": 9700,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          }
+        ],
+        "milliseconds": 5510.5,
+        "llm_calls": 1,
+        "input_tokens": 4377,
+        "output_tokens": 56
+      },
+      "full_graph": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с вёшенками ×1"
+            ],
+            "price_minor": 9700,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Мини хинкали с говяжьими щечками ×1"
+            ],
+            "price_minor": 42200,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с растительным мясом ×1"
+            ],
+            "price_minor": 9700,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          }
+        ],
+        "milliseconds": 19430.56,
+        "llm_calls": 4,
+        "input_tokens": 14298,
+        "output_tokens": 263
+      }
+    },
+    {
+      "id": "exact-04",
+      "category": "literal",
+      "expected_outcome": "ready",
+      "full_graph": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "THE БЫК · Панна-котта с клубничным соусом ×1"
+            ],
+            "price_minor": 40000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 20278.1,
+        "llm_calls": 4,
+        "input_tokens": 13940,
+        "output_tokens": 171
+      },
+      "single_planner": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "THE БЫК · Панна-котта с клубничным соусом ×1"
+            ],
+            "price_minor": 40000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 2552.85,
+        "llm_calls": 1,
+        "input_tokens": 4318,
+        "output_tokens": 40
+      }
+    },
+    {
+      "id": "meaning-01",
+      "category": "paraphrase",
+      "expected_outcome": "ready",
+      "single_planner": {
+        "outcome": "ready",
+        "success": false,
+        "options": [
+          {
+            "dishes": [
+              "THE БЫК · Салат томаты со страчателлой ×1"
+            ],
+            "price_minor": 40000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          },
+          {
+            "dishes": [
+              "THE БЫК · Салат капрезе ×1"
+            ],
+            "price_minor": 40000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          },
+          {
+            "dishes": [
+              "Барвиха Lounge · Баклажан темпура с узбекскими томатами и фисташками ×1"
+            ],
+            "price_minor": 85000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          }
+        ],
+        "milliseconds": 8629.74,
+        "llm_calls": 1,
+        "input_tokens": 4111,
+        "output_tokens": 210
+      },
+      "full_graph": {
+        "outcome": "no_matches",
+        "success": false,
+        "options": [],
+        "milliseconds": 22808.32,
+        "llm_calls": 4,
+        "input_tokens": 13298,
+        "output_tokens": 269
+      }
+    },
+    {
+      "id": "meaning-02",
+      "category": "paraphrase",
+      "expected_outcome": "ready",
+      "full_graph": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Барвиха Lounge · Шоколадный фондан ×1"
+            ],
+            "price_minor": 69000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "THE БЫК · Шоколадный фондан ×1"
+            ],
+            "price_minor": 40000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Медовик ×1"
+            ],
+            "price_minor": 36000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          }
+        ],
+        "milliseconds": 22907.46,
+        "llm_calls": 4,
+        "input_tokens": 14422,
+        "output_tokens": 310
+      },
+      "single_planner": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Барвиха Lounge · Шоколадный фондан ×1"
+            ],
+            "price_minor": 69000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "THE БЫК · Шоколадный фондан ×1"
+            ],
+            "price_minor": 40000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Крем брюле с копченым сулугуни ×1"
+            ],
+            "price_minor": 41200,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          }
+        ],
+        "milliseconds": 5501.09,
+        "llm_calls": 1,
+        "input_tokens": 4302,
+        "output_tokens": 96
+      }
+    },
+    {
+      "id": "meaning-03",
+      "category": "paraphrase",
+      "expected_outcome": "ready",
+      "single_planner": {
+        "outcome": "no_matches",
+        "success": false,
+        "options": [],
+        "milliseconds": 6455.55,
+        "llm_calls": 1,
+        "input_tokens": 4199,
+        "output_tokens": 71
+      },
+      "full_graph": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "THE БЫК · Тартар из говядины ×1"
+            ],
+            "price_minor": 50000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Барвиха Lounge · Тартар из говядины классический ×1"
+            ],
+            "price_minor": 105000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 22428.26,
+        "llm_calls": 4,
+        "input_tokens": 13644,
+        "output_tokens": 277
+      }
+    },
+    {
+      "id": "budget-01",
+      "category": "budget",
+      "expected_outcome": "ready",
+      "full_graph": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с говядиной-свининой ×1"
+            ],
+            "price_minor": 8700,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с бараниной ×1"
+            ],
+            "price_minor": 10200,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с уткой ×1"
+            ],
+            "price_minor": 10200,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 22241.27,
+        "llm_calls": 4,
+        "input_tokens": 11976,
+        "output_tokens": 337
+      },
+      "single_planner": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с говядиной-свининой ×1"
+            ],
+            "price_minor": 8700,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с бараниной ×1"
+            ],
+            "price_minor": 10200,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с уткой ×1"
+            ],
+            "price_minor": 10200,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 5385.82,
+        "llm_calls": 1,
+        "input_tokens": 3592,
+        "output_tokens": 96
+      }
+    },
+    {
+      "id": "nutrition-01",
+      "category": "nutrition",
+      "expected_outcome": "ready",
+      "single_planner": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Барвиха Lounge · Гриль-салат с морепродуктами ×1"
+            ],
+            "price_minor": 130000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Барвиха Lounge · Руккола с креветками, клубникой и сыром пармезан ×1"
+            ],
+            "price_minor": 140000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "THE БЫК · Салат с креветками и соусом манго ×1"
+            ],
+            "price_minor": 40000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 6061.1,
+        "llm_calls": 1,
+        "input_tokens": 4249,
+        "output_tokens": 149
+      },
+      "full_graph": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Барвиха Lounge · Тартар из тунца ×1"
+            ],
+            "price_minor": 95000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Барвиха Lounge · Гриль-салат с морепродуктами ×1"
+            ],
+            "price_minor": 130000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Барвиха Lounge · Тартар из лосося ×1"
+            ],
+            "price_minor": 129000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 24592.01,
+        "llm_calls": 4,
+        "input_tokens": 13905,
+        "output_tokens": 379
+      }
+    },
+    {
+      "id": "meal-01",
+      "category": "combination",
+      "expected_outcome": "ready",
+      "full_graph": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с говядиной-свининой ×1",
+              "Хачапури и вино · Пхали из свеклы ×1"
+            ],
+            "price_minor": 19200,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с бараниной ×1",
+              "Хачапури и вино · Пхали из свеклы ×1"
+            ],
+            "price_minor": 20700,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с уткой ×1",
+              "Хачапури и вино · Пхали из свеклы ×1"
+            ],
+            "price_minor": 20700,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 30385.9,
+        "llm_calls": 5,
+        "input_tokens": 17229,
+        "output_tokens": 630
+      },
+      "single_planner": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с говядиной-свининой ×1",
+              "Хачапури и вино · Пхали из свеклы ×1"
+            ],
+            "price_minor": 19200,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с бараниной ×1",
+              "Хачапури и вино · Пхали из свеклы ×1"
+            ],
+            "price_minor": 20700,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с уткой ×1",
+              "Хачапури и вино · Пхали из свеклы ×1"
+            ],
+            "price_minor": 20700,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 5128.28,
+        "llm_calls": 1,
+        "input_tokens": 4928,
+        "output_tokens": 235
+      }
+    },
+    {
+      "id": "meal-02",
+      "category": "combination",
+      "expected_outcome": "ready",
+      "single_planner": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "THE БЫК · Классический борщ ×1",
+              "THE БЫК · Салат с креветками и соусом манго ×1"
+            ],
+            "price_minor": 80000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          },
+          {
+            "dishes": [
+              "THE БЫК · Классический борщ ×1",
+              "THE БЫК · Салат зелёный ×1"
+            ],
+            "price_minor": 80000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "THE БЫК · Классический борщ ×1",
+              "THE БЫК · Витаминный салат ×1"
+            ],
+            "price_minor": 80000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 7596.63,
+        "llm_calls": 1,
+        "input_tokens": 3952,
+        "output_tokens": 228
+      },
+      "full_graph": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "THE БЫК · Классический борщ ×1",
+              "THE БЫК · Витаминный салат ×1"
+            ],
+            "price_minor": 80000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "THE БЫК · Классический борщ ×1",
+              "THE БЫК · Салат зелёный ×1"
+            ],
+            "price_minor": 80000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "THE БЫК · Классический борщ ×1",
+              "THE БЫК · Салат с креветками и соусом манго ×1"
+            ],
+            "price_minor": 80000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          }
+        ],
+        "milliseconds": 23356.19,
+        "llm_calls": 4,
+        "input_tokens": 12876,
+        "output_tokens": 526
+      }
+    },
+    {
+      "id": "meal-03",
+      "category": "combination",
+      "expected_outcome": "ready",
+      "full_graph": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "THE БЫК · Салат с ростбифом ×1",
+              "THE БЫК · Шашлык из курицы ×1"
+            ],
+            "price_minor": 80000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 28732.96,
+        "llm_calls": 4,
+        "input_tokens": 13024,
+        "output_tokens": 393
+      },
+      "single_planner": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "THE БЫК · Салат с ростбифом ×1",
+              "THE БЫК · Шашлык из курицы ×1"
+            ],
+            "price_minor": 80000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "THE БЫК · Салат Бык-тейсти ×1",
+              "THE БЫК · Шашлык из курицы ×1"
+            ],
+            "price_minor": 80000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          }
+        ],
+        "milliseconds": 8631.25,
+        "llm_calls": 1,
+        "input_tokens": 3967,
+        "output_tokens": 253
+      }
+    },
+    {
+      "id": "empty-01",
+      "category": "allergen",
+      "expected_outcome": "no_matches",
+      "single_planner": {
+        "outcome": "no_matches",
+        "success": true,
+        "options": [],
+        "milliseconds": 56.45,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "full_graph": {
+        "outcome": "no_matches",
+        "success": true,
+        "options": [],
+        "milliseconds": 55.77,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": "empty-03",
+      "category": "no_match",
+      "expected_outcome": "no_matches",
+      "full_graph": {
+        "outcome": "no_matches",
+        "success": true,
+        "options": [],
+        "milliseconds": 36609.47,
+        "llm_calls": 9,
+        "input_tokens": 6208,
+        "output_tokens": 168
+      },
+      "single_planner": {
+        "outcome": "no_matches",
+        "success": true,
+        "options": [],
+        "milliseconds": 22.14,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    }
+  ]
+}

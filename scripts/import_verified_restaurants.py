@@ -1,6 +1,6 @@
 """Import reviewed restaurant menus through the API; never print credentials.
 
-The source files live outside Git in tmp/pdfs. See README for their official URLs.
+Download the official sources in each manifest to a local directory outside Git.
 Public writes require an explicit --base-url and an administrator session.
 """
 
@@ -11,6 +11,7 @@ import json
 import mimetypes
 import os
 from pathlib import Path
+import re
 import sys
 import time
 import unicodedata
@@ -95,7 +96,7 @@ def normalized(value):
     return unicodedata.normalize("NFKC", value).casefold().replace("ё", "е")
 
 
-def find_evidence(source_kind, item, evidence):
+def find_evidence(source_kind, item, evidence, *, verify_price=False):
     candidates = evidence
     if source_kind == "pdf":
         candidates = [part for part in evidence if part["page_number"] == item["source_page"]]
@@ -104,12 +105,19 @@ def find_evidence(source_kind, item, evidence):
         name = normalized(item["name"])
         candidates = [part for part in evidence if name in normalized(part["fragment_text"])]
         candidates.sort(key=lambda part: len(part["fragment_text"]))
+    if verify_price:
+        name = " ".join(normalized(item["name"]).split())
+        rubles, kopecks = divmod(item["price_minor"], 100)
+        price = str(rubles) + (fr"[.,]{kopecks:02d}" if kopecks else "")
+        candidates = [part for part in candidates if any(
+            name in normalized(" ".join(line.split())) and re.search(fr"(?<![\d.,]){price}(?![\d.,])", line)
+            for line in part["fragment_text"].splitlines())]
     if not candidates:
         raise RuntimeError(f"Source evidence missing for {item['name']}")
     return candidates[0]["id"]
 
 
-def import_one(client, restaurant, existing, *, replace_menus=False, estimates=None):
+def import_one(client, restaurant, existing, *, replace_menus=False, estimates=None, source_dir=ROOT, draft_only=False):
     name = restaurant["name"]
     row = next((item for item in existing if item["name"] == name and item["address"] == restaurant["address"]), None)
     if row is None:
@@ -132,7 +140,9 @@ def import_one(client, restaurant, existing, *, replace_menus=False, estimates=N
             if actual != expected:
                 raise RuntimeError(f"Published menu has changed since source review for {name}; refusing to replace it")
 
-    source = ROOT / restaurant["source_file"]
+    source = (source_dir / restaurant["source_file"]).resolve()
+    if not source.is_relative_to(source_dir.resolve()):
+        raise RuntimeError(f"Source file for {name} must be inside {source_dir}")
     if not source.is_file():
         raise RuntimeError(f"Source file missing: {source}; download it from {restaurant['source_url']}")
     job = client.upload(row["id"], restaurant["source_kind"], source)
@@ -153,13 +163,16 @@ def import_one(client, restaurant, existing, *, replace_menus=False, estimates=N
         if item["name"] in previous_items:
             output["existing_dish_id"] = previous_items[item["name"]]["dish_id"]
         output["draft_key"] = f"verified-{index}"
-        output["evidence_ids"] = [find_evidence(restaurant["source_kind"], item, evidence)]
+        output["evidence_ids"] = [find_evidence(restaurant["source_kind"], item, evidence, verify_price=draft_only)]
         items.append(output)
     reviewed = client.call("PUT", f"/menu-imports/{job['id']}/draft", {
         "expected_revision": draft["revision"], "currency": "RUB", "items": items,
     })
     if len(reviewed["items"]) != len(items):
         raise RuntimeError(f"Draft item count changed for {name}")
+    if draft_only:
+        return {"name": name, "restaurant_id": row["id"], "draft_id": job["id"],
+                "revision": reviewed["revision"], "positions": len(items)}
     published = client.call("POST", f"/menu-imports/{job['id']}/publish", {"expected_revision": reviewed["revision"]})
     if len(published["items"]) != len(items):
         raise RuntimeError(f"Published item count changed for {name}")
@@ -177,11 +190,18 @@ def import_one(client, restaurant, existing, *, replace_menus=False, estimates=N
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default="http://127.0.0.1:8080/api/v1")
+    parser.add_argument("--manifest", type=Path, default=MANIFEST, help="Reviewed dishes and evidence page numbers")
+    parser.add_argument("--source-directory", type=Path, default=ROOT, help="Directory containing source files")
+    parser.add_argument("--draft-only", action="store_true", help="Create drafts for review; do not publish")
     parser.add_argument("--replace-menus", action="store_true")
     parser.add_argument("--deactivate-demos", action="store_true")
     parser.add_argument("--with-calorie-estimates", action="store_true",
                         help="Publish approximate calorie estimates from calorie-estimates.json")
     args = parser.parse_args()
+    if args.manifest.resolve() != MANIFEST.resolve() and not args.draft_only:
+        parser.error("A custom manifest requires --draft-only for administrator review")
+    if args.draft_only and (args.deactivate_demos or args.with_calorie_estimates):
+        parser.error("--draft-only does not support --deactivate-demos or --with-calorie-estimates")
     if args.with_calorie_estimates and not args.replace_menus:
         parser.error("--with-calorie-estimates requires --replace-menus")
     public = not args.base_url.startswith(("http://127.0.0.1:", "http://localhost:"))
@@ -198,7 +218,7 @@ def main():
     else:
         client.login(email, password)
     existing = client.restaurants()
-    manifest = json.loads(MANIFEST.read_text())
+    manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     estimates = json.loads(ESTIMATES.read_text()) if args.with_calorie_estimates else None
     if estimates is not None:
         for restaurant in manifest:
@@ -214,8 +234,15 @@ def main():
             actual = {item["name"]: item["price_minor"] for item in menu["items"]}
             if actual != expected or len(menu["items"]) != len(expected):
                 raise RuntimeError(f"Published menu has changed since source review for {restaurant['name']}; refusing to replace it")
+    drafts = []
     for restaurant in manifest:
-        import_one(client, restaurant, existing, replace_menus=args.replace_menus, estimates=estimates)
+        draft = import_one(client, restaurant, existing, replace_menus=args.replace_menus, estimates=estimates,
+                           source_dir=args.source_directory, draft_only=args.draft_only)
+        if draft:
+            drafts.append(draft)
+    if args.draft_only:
+        print(json.dumps({"drafts": drafts}, ensure_ascii=False))
+        return
     if args.deactivate_demos:
         for restaurant in client.restaurants():
             if restaurant["is_demo"]:

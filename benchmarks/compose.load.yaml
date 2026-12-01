@@ -1,0 +1,49 @@
+# Second Compose file only, for an isolated local benchmark project.
+x-fixture-env: &fixture-env
+  env_file: !override
+    - ${GASTRO_BENCHMARK_ENV:?Set GASTRO_BENCHMARK_ENV to the dedicated benchmark env file}
+
+services:
+  catalog:
+    <<: *fixture-env
+    environment:
+      APP_ENV: test
+      CATALOG_SEED_DEMO: "true"
+      CATALOG_EMBEDDING_PROVIDER: test
+      CATALOG_TEST_MODE: "1"
+  users:
+    <<: *fixture-env
+    environment:
+      APP_ENV: test
+      GASTRO_BENCHMARK: isolated
+    volumes:
+      - ./benchmarks:/app/benchmarks:ro
+  recommendations:
+    <<: *fixture-env
+    environment:
+      APP_ENV: test
+      LLM_API_KEY: benchmark-fixture-only
+      LLM_MODEL: gastrogid-load-fixture
+      LLM_BASE_URL: http://model-fixture:8004/v1
+      LANGFUSE_ENABLED: "false"
+    depends_on:
+      model-fixture:
+        condition: service_healthy
+  gateway:
+    ports: !override
+      - "127.0.0.1:18081:80"
+  model-fixture:
+    <<: *fixture-env
+    image: gastrogid-recommendations:local
+    pull_policy: never
+    environment:
+      APP_ENV: test
+      GASTRO_BENCHMARK: isolated
+    command: ["uvicorn", "benchmarks.model_fixture:app", "--host", "0.0.0.0", "--port", "8004", "--no-access-log"]
+    volumes:
+      - ./benchmarks:/app/benchmarks:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8004/health', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 10

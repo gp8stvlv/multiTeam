@@ -71,6 +71,7 @@ services:
       - ./deploy/docs:/usr/share/nginx/html:ro
       - ./web/index.html:/usr/share/nginx/web/index.html:ro
       - ./web/app.js:/usr/share/nginx/web/app.js:ro
+      - ./web/admin.js:/usr/share/nginx/web/admin.js:ro
       - ./web/profile.js:/usr/share/nginx/web/profile.js:ro
       - ./web/recommendations.js:/usr/share/nginx/web/recommendations.js:ro
       - ./web/styles.css:/usr/share/nginx/web/styles.css:ro

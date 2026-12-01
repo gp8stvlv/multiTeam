@@ -136,6 +136,21 @@ def test_missing_provider_admission_readiness_and_replay(client, monkeypatch):
     assert replay.status_code == 202 and replay.json()["id"] == original["id"]
 
 
+def test_global_queue_limit_keeps_idempotent_replays_available(client, monkeypatch):
+    monkeypatch.setenv("RECOMMENDATIONS_MAX_ACTIVE", "1")
+    first_user, second_user = auth(), auth()
+    first = create_run(client, first_user)
+    assert first.status_code == 202
+    overloaded = create_run(client, second_user)
+    assert overloaded.status_code == 429 and overloaded.headers["Retry-After"] == "5"
+    assert overloaded.json()["code"] == "recommendation_queue_full"
+    assert create_run(client, first_user).json()["id"] == first.json()["id"]
+    with service.Session() as db:
+        db.get(RequestRow, first.json()["id"]).status = "failed"
+        db.commit()
+    assert create_run(client, second_user).status_code == 202
+
+
 def test_durable_claim_lease_recovery_and_retry_exhaustion(client):
     headers = auth()
     original = create_run(client, headers).json()
@@ -169,7 +184,7 @@ async def test_worker_persists_typed_result_and_delegates_correct_user(client, m
     observed = {}
 
     class InjectedGraph:
-        def __init__(self, token, trace, *, cache, user_id):
+        def __init__(self, token, trace, *, client, cache, user_id):
             observed["claims"] = jwt.decode(token, "recommendation-tests-have-a-strong-enough-secret",
                                             algorithms=["HS256"], audience="gastrogid-api", issuer="gastrogid")
             observed["cache"] = cache
@@ -207,7 +222,7 @@ async def test_worker_failure_is_sanitized_and_cancellation_requeues_job(client,
     failed_id = create_run(client, headers).json()["id"]
 
     class FailedGraph:
-        def __init__(self, token, trace, *, cache, user_id):
+        def __init__(self, token, trace, *, client, cache, user_id):
             pass
 
         async def run(self, request, context):
@@ -234,7 +249,7 @@ async def test_worker_failure_is_sanitized_and_cancellation_requeues_job(client,
     entered = asyncio.Event()
 
     class BlockingGraph:
-        def __init__(self, token, trace, *, cache, user_id):
+        def __init__(self, token, trace, *, client, cache, user_id):
             pass
 
         async def run(self, request, context):

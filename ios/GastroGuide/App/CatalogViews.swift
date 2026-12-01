@@ -17,12 +17,16 @@ struct RestaurantsView: View {
                         Text(restaurant.name).font(.headline)
                         Text(restaurant.address).font(.caption).foregroundStyle(.secondary)
                         Text(restaurant.cuisines.joined(separator: " · ")).font(.caption)
+                        if restaurant.activeMenuVersionId == nil { Text("Меню пока нет").font(.caption).foregroundStyle(.secondary) }
                         HStack {
                             if let rating = restaurant.rating { Label(String(format: "%.1f", rating), systemImage: "star.fill") }
                             if let distance = restaurant.distanceM { Text("\(Int(distance)) м по прямой") }
                         }.font(.caption).foregroundStyle(.secondary)
                     }
                 }
+            }
+            if let copyright = URL(string: "https://www.openstreetmap.org/copyright") {
+                Link("Данные карт © OpenStreetMap contributors", destination: copyright).font(.caption)
             }
         }
         .navigationTitle("Рестораны")
@@ -46,7 +50,15 @@ struct MenuView: View {
     @State private var consumption: ConsumptionSelection?
     var body: some View {
         List {
-            Section { Text(restaurant.address).font(.caption) }
+            Section {
+                Text(restaurant.address).font(.caption)
+                let lat = restaurant.location.latitude
+                let lon = restaurant.location.longitude
+                if let url = URL(string: "https://www.openstreetmap.org/?mlat=\(lat)&mlon=\(lon)#map=18/\(lat)/\(lon)") {
+                    Link("Открыть на карте", destination: url)
+                }
+            }
+            if restaurant.activeMenuVersionId == nil { Text("Блюда появятся после публикации меню.").foregroundStyle(.secondary) }
             if loading { ProgressView("Загружаем меню…") }
             if let errorMessage { ErrorText(message: errorMessage); Button("Повторить") { Task { await load() } } }
             if let menu {
@@ -89,6 +101,7 @@ struct MenuView: View {
         .sheet(item: $consumption) { ConsumptionSheet(selection: $0) }
     }
     private func load() async {
+        guard restaurant.activeMenuVersionId != nil else { return }
         loading = true; errorMessage = nil
         defer { loading = false }
         do { menu = try await session.client().menu(restaurantId: restaurant.id) }

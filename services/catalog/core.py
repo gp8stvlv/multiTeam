@@ -14,6 +14,7 @@ from .extraction import extract
 from .models import Base, DishRow, EvidenceRow, ImportRow, MenuItemRow, MenuVersionRow, RestaurantRow, ReviewRow, now
 from .schemas import Constraints, DraftItem, MenuDraftReplace, MenuItem, MenuResponse, MenuVersion, Restaurant, SearchHit, SearchResponse
 from .retrieval import ranking, semantic_query
+from .revision import install_postgres_revision
 
 logger = logging.getLogger(__name__)
 
@@ -23,6 +24,8 @@ def initialize(engine):
         with engine.begin() as conn:
             conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
     Base.metadata.create_all(engine)
+    if engine.dialect.name == "postgresql":
+        install_postgres_revision(engine)
 
 
 def distance_m(lat1, lon1, lat2, lon2):
@@ -32,8 +35,17 @@ def distance_m(lat1, lon1, lat2, lon2):
     return 6371000 * 2 * math.atan2(math.sqrt(a), math.sqrt(max(0, 1-a)))
 
 
-def restaurant_view(session, row, near=None):
-    rating, count = session.execute(select(func.avg(ReviewRow.rating), func.count(ReviewRow.id)).where(ReviewRow.restaurant_id == row.id)).one()
+def restaurant_ratings(session, restaurant_ids):
+    if not restaurant_ids:
+        return {}
+    statement = select(ReviewRow.restaurant_id, func.avg(ReviewRow.rating), func.count(ReviewRow.id)).where(
+        ReviewRow.restaurant_id.in_(restaurant_ids)).group_by(ReviewRow.restaurant_id)
+    return {identifier: (rating, count) for identifier, rating, count in session.execute(statement)}
+
+
+def restaurant_view(session, row, near=None, *, rating_stats=None):
+    rating, count = (rating_stats if rating_stats is not None else
+        session.execute(select(func.avg(ReviewRow.rating), func.count(ReviewRow.id)).where(ReviewRow.restaurant_id == row.id)).one())
     return Restaurant(id=row.id, name=row.name, address=row.address,
         location={"latitude": row.latitude, "longitude": row.longitude}, cuisines=row.cuisines,
         phone=row.phone, website=row.website, timezone=row.timezone, active=row.active,
@@ -273,13 +285,24 @@ def semantic_search(session, data, encoder):
             score, matched_terms = ranking(data.query, item, similarity)
             ranked.append((score, similarity, matched_terms, item, restaurant))
     ranked.sort(key=lambda value: (value[0], value[1]), reverse=True)
+    selected = ranked[:data.limit]
+    restaurants = {restaurant.id: restaurant for _, _, _, _, restaurant in selected}
+    ratings = restaurant_ratings(session, list(restaurants))
+    point = data.constraints.near.point if data.constraints.near else None
+    restaurant_views = {key: restaurant_view(session, row, point, rating_stats=ratings.get(key, (None, 0)))
+                        for key, row in restaurants.items()}
+    review_hits = {key: [] for key in restaurants}
+    if restaurants:
+        reviews = session.scalars(select(ReviewRow).where(ReviewRow.restaurant_id.in_(restaurants),
+            ReviewRow.embedding_model == encoder.model_name, ReviewRow.embedding.is_not(None)))
+        for review in reviews:
+            review_hits[review.restaurant_id].append((cosine(review.embedding, query_vector), review.evidence_id))
+    review_evidence = {key: [evidence_id for score, evidence_id in sorted(hits, key=lambda hit: hit[0], reverse=True)[:2]
+                             if score > 0.15] for key, hits in review_hits.items()}
+
     hits = []
-    for ranking_score, similarity, matched_terms, item, restaurant in ranked[:data.limit]:
-        evidence_ids = list(item.evidence_ids)
-        reviews = session.scalars(select(ReviewRow).where(ReviewRow.restaurant_id == restaurant.id,
-            ReviewRow.embedding_model == encoder.model_name, ReviewRow.embedding.is_not(None))).all()
-        reviews.sort(key=lambda x: cosine(x.embedding, query_vector), reverse=True)
-        evidence_ids += [x.evidence_id for x in reviews[:2] if cosine(x.embedding, query_vector) > 0.15]
+    for ranking_score, similarity, matched_terms, item, restaurant in selected:
+        evidence_ids = [*item.evidence_ids, *review_evidence[restaurant.id]]
         warnings = []
         if item.is_demo:
             warnings.append("Демонстрационные данные: не меню реального ресторана.")
@@ -289,7 +312,7 @@ def semantic_search(session, data, encoder):
             warnings.append("Пищевая ценность неизвестна.")
         if item.allergen_info_status != "complete":
             warnings.append("Сведения об аллергенах неполные.")
-        hits.append(SearchHit(item=item_view(item), restaurant=restaurant_view(session, restaurant, data.constraints.near.point if data.constraints.near else None),
+        hits.append(SearchHit(item=item_view(item), restaurant=restaurant_views[restaurant.id],
             relevance_score=round(max(0, similarity), 6), cosine_similarity=round(similarity, 6),
             ranking_score=round(ranking_score, 6), matched_query_terms=matched_terms,
             evidence_ids=list(dict.fromkeys(evidence_ids)), warnings=warnings))
