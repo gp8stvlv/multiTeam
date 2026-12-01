@@ -81,6 +81,7 @@ Backend-тесты запускаются в образе с изолирова�
 ```sh
 docker compose run --rm --no-deps \
   -v "$PWD/tests:/app/tests:ro" -v "$PWD/scripts:/app/scripts:ro" \
+  -v "$PWD/evaluations:/app/evaluations:ro" \
   -v "$PWD/.env.example:/app/.env.example:ro" \
   -e APP_ENV=test -e LLM_API_KEY= \
   -e CATALOG_DATABASE_URL=sqlite+pysqlite:///:memory: \
