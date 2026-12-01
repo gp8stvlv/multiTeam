@@ -1,0 +1,1387 @@
+[
+  {
+    "name": "AVA",
+    "address": "Москва, адрес на карте не указан",
+    "location": {
+      "latitude": 55.7627947,
+      "longitude": 37.5947911
+    },
+    "cuisines": [],
+    "website": "https://ava.rest/",
+    "map_url": "https://www.openstreetmap.org/node/9111957190",
+    "source_url": "https://pinskiy.co/uploads/ava-menu.pdf",
+    "source_file": "ava-expanded.pdf",
+    "source_kind": "pdf",
+    "source_pages": [
+      4,
+      5,
+      6
+    ],
+    "items": [
+      {
+        "source_page": 1,
+        "name": "Гребешок с томатами и трюфелем",
+        "price_minor": 88000
+      },
+      {
+        "source_page": 1,
+        "name": "Крудо из сибаса с авокадо и томатом",
+        "price_minor": 89000
+      },
+      {
+        "source_page": 1,
+        "name": "Тартар из лосося с имбирным соусом",
+        "price_minor": 99000
+      },
+      {
+        "source_page": 1,
+        "name": "Лепёшка с бри и трюфелем",
+        "price_minor": 79000
+      },
+      {
+        "source_page": 1,
+        "name": "Страчателла с томатами",
+        "price_minor": 89000
+      },
+      {
+        "source_page": 1,
+        "name": "Баклажан гриль с томатом и сыром фета",
+        "price_minor": 87000
+      },
+      {
+        "source_page": 1,
+        "name": "Винегрет с кантабрийским анчоусом",
+        "price_minor": 75000
+      },
+      {
+        "source_page": 2,
+        "name": "Грибной суп с подосиновиками",
+        "price_minor": 74000
+      },
+      {
+        "source_page": 2,
+        "name": "Суп из перцев с телячьими щёчками",
+        "price_minor": 99000
+      },
+      {
+        "source_page": 2,
+        "name": "Гуакамоле с чипсами",
+        "price_minor": 69000
+      },
+      {
+        "source_page": 2,
+        "name": "Тортеллини болоньезе",
+        "price_minor": 89000
+      },
+      {
+        "source_page": 2,
+        "name": "Орзо с телячьими щёчками",
+        "price_minor": 121000
+      },
+      {
+        "source_page": 2,
+        "name": "Равиоли с цыплёнком и трюфельным соусом",
+        "price_minor": 99000
+      },
+      {
+        "source_page": 3,
+        "name": "Лимонный цыплёнок с картофельным пюре и зелёным горошком",
+        "price_minor": 98000
+      },
+      {
+        "source_page": 3,
+        "name": "Котлетки из ягнёнка с томатным соусом",
+        "price_minor": 99000
+      },
+      {
+        "source_page": 3,
+        "name": "Филе сибаса с гуакамоле и томатами",
+        "price_minor": 160000
+      },
+      {
+        "source_page": 3,
+        "name": "Орешки с варёной сгущёнкой",
+        "price_minor": 49000
+      },
+      {
+        "source_page": 3,
+        "name": "Банановый пирог с карамелью",
+        "price_minor": 79000
+      }
+    ]
+  },
+  {
+    "name": "Bro&N",
+    "address": "Москва, адрес на карте не указан",
+    "location": {
+      "latitude": 55.7635313,
+      "longitude": 37.5938624
+    },
+    "cuisines": [
+      "pizza"
+    ],
+    "website": "https://www.novikovgroup.ru/restaurants/detail/bro-n/",
+    "map_url": "https://www.openstreetmap.org/node/4924401918",
+    "source_url": "https://www.novikovgroup.ru/upload/iblock/c0e/uwbyoz7rjr98wfrqcwow3n89znq3c0su.pdf",
+    "source_file": "bro-and-n-expanded.pdf",
+    "source_kind": "pdf",
+    "source_pages": [
+      5
+    ],
+    "items": [
+      {
+        "source_page": 1,
+        "name": "Карпаччо из говядины",
+        "price_minor": 123000
+      },
+      {
+        "source_page": 1,
+        "name": "Стейк тартар из говядины",
+        "price_minor": 125000
+      },
+      {
+        "source_page": 1,
+        "name": "Говяжьи щечки с картофельным пюре",
+        "price_minor": 133000
+      },
+      {
+        "source_page": 1,
+        "name": "Профитроли с икрой и топленой сметаной",
+        "price_minor": 47000
+      },
+      {
+        "source_page": 1,
+        "name": "Филе индейки Alla Milanese",
+        "price_minor": 105000
+      },
+      {
+        "source_page": 1,
+        "name": "Сибас с бататом",
+        "price_minor": 139000
+      },
+      {
+        "source_page": 1,
+        "name": "Филе лосося с зелеными овощами",
+        "price_minor": 199000
+      },
+      {
+        "source_page": 1,
+        "name": "Куриная печень, маринованный лук",
+        "price_minor": 72000
+      },
+      {
+        "source_page": 1,
+        "name": "Домашняя лазанья",
+        "price_minor": 125000
+      },
+      {
+        "source_page": 1,
+        "name": "Равиоли с рикоттой, шпинатом и шалфеем",
+        "price_minor": 92000
+      },
+      {
+        "source_page": 1,
+        "name": "Картофельные ньокки с сырным соусом",
+        "price_minor": 82000
+      },
+      {
+        "source_page": 1,
+        "name": "Салат с креветками и авокадо",
+        "price_minor": 119000
+      },
+      {
+        "source_page": 1,
+        "name": "Салат из свежих овощей",
+        "price_minor": 80000
+      },
+      {
+        "source_page": 1,
+        "name": "Куриный бульон, цыпленок, перепелиное яйцо",
+        "price_minor": 67000
+      },
+      {
+        "source_page": 1,
+        "name": "Чечевичный суп",
+        "price_minor": 62000
+      },
+      {
+        "source_page": 1,
+        "name": "Чизкейк Нью-Йорк",
+        "price_minor": 70000
+      },
+      {
+        "source_page": 1,
+        "name": "Тирамису",
+        "price_minor": 72000
+      },
+      {
+        "source_page": 1,
+        "name": "Крем-брюле",
+        "price_minor": 52000
+      }
+    ]
+  },
+  {
+    "name": "Patriki",
+    "address": "Москва, адрес на карте не указан",
+    "location": {
+      "latitude": 55.7628867,
+      "longitude": 37.5946771
+    },
+    "cuisines": [],
+    "website": "https://patriki.rest/",
+    "map_url": "https://www.openstreetmap.org/node/9670053967",
+    "source_url": "https://pinskiy.co/uploads/Patriki-Menu.pdf",
+    "source_file": "patriki-expanded.pdf",
+    "source_kind": "pdf",
+    "source_pages": [
+      2,
+      3
+    ],
+    "items": [
+      {
+        "source_page": 1,
+        "name": "Гуакамоле с чипсами",
+        "price_minor": 69000
+      },
+      {
+        "source_page": 1,
+        "name": "Батат с трюфельным йогуртом",
+        "price_minor": 78000
+      },
+      {
+        "source_page": 1,
+        "name": "Пончики с крабом и айоли из манго",
+        "price_minor": 118000
+      },
+      {
+        "source_page": 1,
+        "name": "Буррата с персиками и лавандой",
+        "price_minor": 89000
+      },
+      {
+        "source_page": 1,
+        "name": "Крудо из сибаса с авокадо и томатом",
+        "price_minor": 89000
+      },
+      {
+        "source_page": 1,
+        "name": "Крудо из гребешка с черешней и томатным понзу",
+        "price_minor": 99000
+      },
+      {
+        "source_page": 1,
+        "name": "Тартар из лосося с имбирным соусом",
+        "price_minor": 99000
+      },
+      {
+        "source_page": 2,
+        "name": "Качо э пепе с лисичками",
+        "price_minor": 97000
+      },
+      {
+        "source_page": 2,
+        "name": "Каламарата с ягнёнком",
+        "price_minor": 99000
+      },
+      {
+        "source_page": 2,
+        "name": "Паста с пармой и горгонзолой",
+        "price_minor": 119000
+      },
+      {
+        "source_page": 2,
+        "name": "Жареный картофель с яйцом пашот и лисичками",
+        "price_minor": 85000
+      },
+      {
+        "source_page": 2,
+        "name": "Котлетки из ягнёнка с томатным соусом",
+        "price_minor": 99000
+      },
+      {
+        "source_page": 2,
+        "name": "Лимонный цыплёнок с лисичками",
+        "price_minor": 109000
+      },
+      {
+        "source_page": 2,
+        "name": "Аргентинские креветки с лимонным соусом",
+        "price_minor": 119000
+      },
+      {
+        "source_page": 2,
+        "name": "Крабкейк с цукини и пармезаном",
+        "price_minor": 129000
+      },
+      {
+        "source_page": 2,
+        "name": "Чёрная треска с перцем рамиро и оливками",
+        "price_minor": 166000
+      },
+      {
+        "source_page": 2,
+        "name": "Пломбир с черешней",
+        "price_minor": 55000
+      },
+      {
+        "source_page": 2,
+        "name": "Банановый пирог с карамелью",
+        "price_minor": 79000
+      }
+    ]
+  },
+  {
+    "name": "Magritte",
+    "address": "Москва, улица Варварка, 14",
+    "location": {
+      "latitude": 55.7522192,
+      "longitude": 37.6323125
+    },
+    "cuisines": [
+      "european",
+      "mediterranean"
+    ],
+    "website": "https://magritte.rest",
+    "source_url": "https://magritte.rest/uploads/2026.11.27-magritte-menu.pdf",
+    "source_file": "magritte.pdf",
+    "source_kind": "pdf",
+    "source_link_verified_on": "https://magritte.rest/#menu",
+    "source_link_checked_at": "2026-12-01",
+    "source_pdf_created_at": "2026-11-26",
+    "items": [
+      {
+        "source_page": 2,
+        "name": "Тартар из дорадо с томатами",
+        "price_minor": 210000
+      },
+      {
+        "source_page": 2,
+        "name": "Паштет из куриной печени",
+        "price_minor": 85000
+      },
+      {
+        "source_page": 2,
+        "name": "Буррата с томатами",
+        "price_minor": 160000
+      },
+      {
+        "source_page": 2,
+        "name": "Морской гребешок с хурмой, авокадо",
+        "price_minor": 240000
+      },
+      {
+        "source_page": 2,
+        "name": "Крудо из креветки карабинерос",
+        "price_minor": 420000
+      },
+      {
+        "source_page": 2,
+        "name": "Крудо из сибаса",
+        "price_minor": 450000
+      },
+      {
+        "source_page": 2,
+        "name": "Карпаччо из осьминога",
+        "price_minor": 210000
+      },
+      {
+        "source_page": 2,
+        "name": "Вителло тоннато",
+        "price_minor": 240000
+      },
+      {
+        "source_page": 2,
+        "name": "Перец рамиро",
+        "price_minor": 95000
+      },
+      {
+        "source_page": 2,
+        "name": "Тартар из говядины",
+        "price_minor": 270000
+      },
+      {
+        "source_page": 3,
+        "name": "Луковый суп",
+        "price_minor": 180000
+      },
+      {
+        "source_page": 3,
+        "name": "Чечевичный крем-суп",
+        "price_minor": 100000
+      },
+      {
+        "source_page": 3,
+        "name": "Улитки по-бургундски",
+        "price_minor": 240000
+      },
+      {
+        "source_page": 3,
+        "name": "Жареные артишоки",
+        "price_minor": 420000
+      },
+      {
+        "source_page": 3,
+        "name": "Зеленый салат с авокадо",
+        "price_minor": 210000
+      },
+      {
+        "source_page": 3,
+        "name": "Салат с цикорием и трюфелем",
+        "price_minor": 210000
+      },
+      {
+        "source_page": 3,
+        "name": "Томаты с козьим сыром",
+        "price_minor": 210000
+      },
+      {
+        "source_page": 3,
+        "name": "Крем-суп из грибов",
+        "price_minor": 210000
+      },
+      {
+        "source_page": 3,
+        "name": "Тортеллини в бульоне",
+        "price_minor": 110000
+      },
+      {
+        "source_page": 3,
+        "name": "Маргарита",
+        "price_minor": 179000
+      },
+      {
+        "source_page": 4,
+        "name": "Лазанья",
+        "price_minor": 185000
+      },
+      {
+        "source_page": 4,
+        "name": "Паккери Качо-э-пепе",
+        "price_minor": 195000
+      },
+      {
+        "source_page": 4,
+        "name": "Лингвини с крабом",
+        "price_minor": 410000
+      },
+      {
+        "source_page": 4,
+        "name": "Дорадо с лимоном",
+        "price_minor": 290000
+      },
+      {
+        "source_page": 5,
+        "name": "Фирменный бургер с говядиной",
+        "price_minor": 250000
+      },
+      {
+        "source_page": 5,
+        "name": "Утиная ножка конфи с инжиром",
+        "price_minor": 260000
+      },
+      {
+        "source_page": 5,
+        "name": "Лимонный цыпленок",
+        "price_minor": 280000
+      },
+      {
+        "source_page": 5,
+        "name": "Овощи на гриле",
+        "price_minor": 110000
+      },
+      {
+        "source_page": 5,
+        "name": "Рататуй",
+        "price_minor": 110000
+      },
+      {
+        "source_page": 5,
+        "name": "Отварной рис",
+        "price_minor": 55000
+      },
+      {
+        "source_page": 6,
+        "name": "Наполеон",
+        "price_minor": 110000
+      },
+      {
+        "source_page": 6,
+        "name": "Яблочный тарт-татен",
+        "price_minor": 160000
+      },
+      {
+        "source_page": 6,
+        "name": "Тирамису",
+        "price_minor": 145000
+      },
+      {
+        "source_page": 6,
+        "name": "Канеле",
+        "price_minor": 55000
+      },
+      {
+        "source_page": 6,
+        "name": "Канноли",
+        "price_minor": 55000
+      },
+      {
+        "source_page": 6,
+        "name": "Семифредо",
+        "price_minor": 55000
+      }
+    ]
+  },
+  {
+    "name": "Рыба моя",
+    "address": "Москва, адрес на карте не указан",
+    "location": {
+      "latitude": 55.753457,
+      "longitude": 37.6340613
+    },
+    "cuisines": [
+      "seafood"
+    ],
+    "website": "https://rybamoya.ru/",
+    "source_url": "https://menucloud.ru/rm-kitaygorod/rm-kitaygorod-main-ru.pdf",
+    "source_file": "ryba-moya-kitay-gorod-main.pdf",
+    "source_kind": "pdf",
+    "source_link_verified_on": "https://rybamoya.ru/#menu",
+    "source_link_checked_at": "2026-12-01",
+    "source_pdf_created_at": "2026-11-30",
+    "items": [
+      {
+        "source_page": 3,
+        "name": "Севиче из сибаса",
+        "price_minor": 129000
+      },
+      {
+        "source_page": 3,
+        "name": "Тартар из лосося с гуакамоле",
+        "price_minor": 159000
+      },
+      {
+        "source_page": 3,
+        "name": "Суши с лососем и соусом лемонграсс",
+        "price_minor": 39000
+      },
+      {
+        "source_page": 3,
+        "name": "Суши с креветкой",
+        "price_minor": 39000
+      },
+      {
+        "source_page": 3,
+        "name": "Суши с угрём и соусом унаги",
+        "price_minor": 39000
+      },
+      {
+        "source_page": 3,
+        "name": "Суши с гребешком и трюфельным айоли",
+        "price_minor": 39000
+      },
+      {
+        "source_page": 3,
+        "name": "Кето-ролл с авокадо, крабом, лососем и тунцом",
+        "price_minor": 129000
+      },
+      {
+        "source_page": 3,
+        "name": "Классический ролл «Калифорния» с крабом",
+        "price_minor": 139000
+      },
+      {
+        "source_page": 3,
+        "name": "Ролл с лососем и сливочным сыром",
+        "price_minor": 149000
+      },
+      {
+        "source_page": 3,
+        "name": "Ролл с гребешком, тунцом и трюфельным айоли",
+        "price_minor": 129000
+      },
+      {
+        "source_page": 3,
+        "name": "Осидзуси с угрём, фуа-гра и чёрным трюфелем",
+        "price_minor": 149000
+      },
+      {
+        "source_page": 4,
+        "name": "Форшмак",
+        "price_minor": 79000
+      },
+      {
+        "source_page": 4,
+        "name": "Мезе с лепёшкой роти",
+        "price_minor": 75000
+      },
+      {
+        "source_page": 4,
+        "name": "Бриошь с крабом, пармезаном и чёрным трюфелем",
+        "price_minor": 129000
+      },
+      {
+        "source_page": 4,
+        "name": "Гребешки с чили в топлёном масле с чесноком",
+        "price_minor": 119000
+      },
+      {
+        "source_page": 4,
+        "name": "Зелёный салат с авокадо",
+        "price_minor": 129000
+      },
+      {
+        "source_page": 4,
+        "name": "Греческий салат",
+        "price_minor": 149000
+      },
+      {
+        "source_page": 4,
+        "name": "Салат Нисуаз с тунцом",
+        "price_minor": 145000
+      },
+      {
+        "source_page": 4,
+        "name": "Камчатский краб с авокадо и томатами",
+        "price_minor": 229000
+      },
+      {
+        "source_page": 5,
+        "name": "Том ям с морепродуктами и тайским рисом",
+        "price_minor": 149000
+      },
+      {
+        "source_page": 5,
+        "name": "Уха с карельским судаком",
+        "price_minor": 149000
+      },
+      {
+        "source_page": 5,
+        "name": "Щучьи котлеты с картофельным пюре",
+        "price_minor": 149000
+      },
+      {
+        "source_page": 6,
+        "name": "Филе сибаса с авокадо, томатами и соусом мисо",
+        "price_minor": 189000
+      },
+      {
+        "source_page": 6,
+        "name": "Паста с камчатским крабом",
+        "price_minor": 199000
+      },
+      {
+        "source_page": 6,
+        "name": "Лингвини с татаки из лосося",
+        "price_minor": 149000
+      },
+      {
+        "source_page": 6,
+        "name": "Ризотто с белыми грибами и гребешками",
+        "price_minor": 199000
+      },
+      {
+        "source_page": 6,
+        "name": "Ризотто с морепродуктами и соусом песто",
+        "price_minor": 169000
+      },
+      {
+        "source_page": 7,
+        "name": "Картофельное пюре",
+        "price_minor": 59000
+      },
+      {
+        "source_page": 7,
+        "name": "Обжаренный молодой картофель",
+        "price_minor": 59000
+      },
+      {
+        "source_page": 7,
+        "name": "Рис с соусом понзу",
+        "price_minor": 39000
+      },
+      {
+        "source_page": 7,
+        "name": "Баскский чизкейк с вишней и бобами тонка",
+        "price_minor": 69000
+      },
+      {
+        "source_page": 7,
+        "name": "Крем-брюле с малиной",
+        "price_minor": 79000
+      },
+      {
+        "source_page": 7,
+        "name": "Меренговый рулет с манго и маракуйей",
+        "price_minor": 89000
+      }
+    ]
+  },
+  {
+    "name": "Ima",
+    "address": "Москва, адрес на карте не указан",
+    "location": {
+      "latitude": 55.7521528,
+      "longitude": 37.6319289
+    },
+    "cuisines": [
+      "japanese"
+    ],
+    "website": "https://ima.rest",
+    "source_url": "https://ima.rest/assets/menu/2026.11.14-ima-menu.pdf",
+    "source_file": "ima.pdf",
+    "source_kind": "pdf",
+    "source_link_verified_on": "https://ima.rest/#menu",
+    "source_link_checked_at": "2026-12-01",
+    "source_pdf_created_at": "2026-11-13",
+    "items": [
+      {
+        "source_page": 1,
+        "name": "Огурцы юдзу",
+        "price_minor": 49000
+      },
+      {
+        "source_page": 1,
+        "name": "Чукка, кунжутный соус",
+        "price_minor": 50000
+      },
+      {
+        "source_page": 1,
+        "name": "Капуста кимчи",
+        "price_minor": 35000
+      },
+      {
+        "source_page": 1,
+        "name": "Томаты черри кимчи",
+        "price_minor": 65000
+      },
+      {
+        "source_page": 1,
+        "name": "Тяванмуси",
+        "price_minor": 65000
+      },
+      {
+        "source_page": 1,
+        "name": "Креветки темпура",
+        "price_minor": 160000
+      },
+      {
+        "source_page": 1,
+        "name": "Цыплёнок карааге",
+        "price_minor": 120000
+      },
+      {
+        "source_page": 1,
+        "name": "Тартар тунец, икра осетра",
+        "price_minor": 290000
+      },
+      {
+        "source_page": 1,
+        "name": "Окономияки с креветками",
+        "price_minor": 180000
+      },
+      {
+        "source_page": 1,
+        "name": "Гёдза креветка-цыплёнок",
+        "price_minor": 95000
+      },
+      {
+        "source_page": 1,
+        "name": "Салат с авокадо, понзу, шичими",
+        "price_minor": 120000
+      },
+      {
+        "source_page": 1,
+        "name": "Рамен с цыплёнком",
+        "price_minor": 160000
+      },
+      {
+        "source_page": 1,
+        "name": "Удон с говядиной",
+        "price_minor": 280000
+      },
+      {
+        "source_page": 1,
+        "name": "Удон с морепродуктами",
+        "price_minor": 190000
+      },
+      {
+        "source_page": 1,
+        "name": "Домбури, лосось, авокадо",
+        "price_minor": 180000
+      },
+      {
+        "source_page": 1,
+        "name": "Домбури, морской угорь Анаго",
+        "price_minor": 230000
+      },
+      {
+        "source_page": 1,
+        "name": "Бургер IMA",
+        "price_minor": 220000
+      },
+      {
+        "source_page": 1,
+        "name": "Тирамису, мисо-карамель",
+        "price_minor": 65000
+      },
+      {
+        "source_page": 1,
+        "name": "Юдзу-меренга, манго",
+        "price_minor": 65000
+      },
+      {
+        "source_page": 1,
+        "name": "Павлова с земляникой",
+        "price_minor": 210000
+      },
+      {
+        "source_page": 1,
+        "name": "Острый лосось",
+        "price_minor": 120000
+      },
+      {
+        "source_page": 1,
+        "name": "Острый тунец",
+        "price_minor": 260000
+      },
+      {
+        "source_page": 1,
+        "name": "Острый краб",
+        "price_minor": 190000
+      },
+      {
+        "source_page": 1,
+        "name": "Острый желтохвост",
+        "price_minor": 190000
+      },
+      {
+        "source_page": 1,
+        "name": "Рисовая конфета",
+        "price_minor": 35000
+      },
+      {
+        "source_page": 1,
+        "name": "Сорбет юдзу",
+        "price_minor": 45000
+      }
+    ]
+  },
+  {
+    "name": "Машенька",
+    "address": "Москва, улица Варварка, 14",
+    "location": {
+      "latitude": 55.7526345,
+      "longitude": 37.6316749
+    },
+    "cuisines": [
+      "russian"
+    ],
+    "website": "https://mashenka.rest",
+    "source_url": "https://static.tildacdn.com/tila6162-3661-4461-b038-393430323536/main-2.jpg",
+    "source_file": "mashenka-main-2.jpg",
+    "source_kind": "image",
+    "source_link_verified_on": "https://mashenka.rest/main-menu",
+    "source_link_checked_at": "2026-12-01",
+    "items": [
+      {
+        "source_page": 1,
+        "name": "Уха из трёх видов рыб",
+        "price_minor": 130000
+      },
+      {
+        "source_page": 1,
+        "name": "Куриный бульон",
+        "price_minor": 85000
+      },
+      {
+        "source_page": 1,
+        "name": "Зелёные щи",
+        "price_minor": 170000
+      },
+      {
+        "source_page": 1,
+        "name": "Борщ",
+        "price_minor": 165000
+      },
+      {
+        "source_page": 1,
+        "name": "Капуста из печи",
+        "price_minor": 65000
+      },
+      {
+        "source_page": 1,
+        "name": "Жаркое из кореньев",
+        "price_minor": 145000
+      },
+      {
+        "source_page": 1,
+        "name": "Сковородка жареной картошки",
+        "price_minor": 85000
+      },
+      {
+        "source_page": 1,
+        "name": "Первая фаланга краба",
+        "price_minor": 495000
+      },
+      {
+        "source_page": 1,
+        "name": "Палтус",
+        "price_minor": 255000
+      },
+      {
+        "source_page": 1,
+        "name": "Ладожский судак",
+        "price_minor": 165000
+      },
+      {
+        "source_page": 1,
+        "name": "Томлёный омуль",
+        "price_minor": 290000
+      },
+      {
+        "source_page": 1,
+        "name": "Форель на гриле",
+        "price_minor": 365000
+      },
+      {
+        "source_page": 1,
+        "name": "Шашлык из баранины",
+        "price_minor": 245000
+      },
+      {
+        "source_page": 1,
+        "name": "Овощи на гриле",
+        "price_minor": 85000
+      },
+      {
+        "source_page": 1,
+        "name": "Рубленая баранина на шампуре",
+        "price_minor": 165000
+      },
+      {
+        "source_page": 1,
+        "name": "Шашлык из цыплёнка",
+        "price_minor": 155000
+      },
+      {
+        "source_page": 1,
+        "name": "Перепёлка",
+        "price_minor": 195000
+      },
+      {
+        "source_page": 1,
+        "name": "Гранд бифштекс",
+        "price_minor": 365000
+      },
+      {
+        "source_page": 1,
+        "name": "Томлёное говяжье ребро",
+        "price_minor": 325000
+      },
+      {
+        "source_page": 1,
+        "name": "Филе миньон",
+        "price_minor": 525000
+      },
+      {
+        "source_page": 1,
+        "name": "Язычки телёнка",
+        "price_minor": 235000
+      },
+      {
+        "source_page": 1,
+        "name": "Макароны по-флотски",
+        "price_minor": 195000
+      },
+      {
+        "source_page": 1,
+        "name": "Утиная ножка конфи",
+        "price_minor": 185000
+      },
+      {
+        "source_page": 1,
+        "name": "Бефстроганов",
+        "price_minor": 335000
+      }
+    ]
+  },
+  {
+    "name": "Оджахури — Садовая",
+    "address": "Москва, Садовая-Черногрязская улица, 22, стр. 1",
+    "location": {
+      "latitude": 55.76439,
+      "longitude": 37.655223
+    },
+    "location_source_url": "https://ojakhuri.ru/",
+    "cuisines": [
+      "georgian"
+    ],
+    "website": "https://ojakhuri.ru/",
+    "source_url": "https://ojakhuri.ru/wp-content/uploads/2026/09/sadovaya-omnovnoe.pdf",
+    "source_file": "ojakhuri-sadovaya.pdf",
+    "source_kind": "pdf",
+    "items": [
+      {
+        "source_page": 1,
+        "name": "Аджапсандали",
+        "price_minor": 72000
+      },
+      {
+        "source_page": 1,
+        "name": "Баклажаны с орехами",
+        "price_minor": 77000
+      },
+      {
+        "source_page": 1,
+        "name": "Ассорти пхали",
+        "price_minor": 77000
+      },
+      {
+        "source_page": 1,
+        "name": "Ассорти солений",
+        "price_minor": 85000
+      },
+      {
+        "source_page": 1,
+        "name": "Ассорти грузинских сыров",
+        "price_minor": 89000
+      },
+      {
+        "source_page": 1,
+        "name": "Сациви из курицы",
+        "price_minor": 73000
+      },
+      {
+        "source_page": 2,
+        "name": "Салат по-грузински",
+        "price_minor": 75000
+      },
+      {
+        "source_page": 2,
+        "name": "Цезаридзе с креветками",
+        "price_minor": 129000
+      },
+      {
+        "source_page": 2,
+        "name": "Салат из хрустящих баклажанов",
+        "price_minor": 93000
+      },
+      {
+        "source_page": 3,
+        "name": "Харчо",
+        "price_minor": 69000
+      },
+      {
+        "source_page": 3,
+        "name": "Чихиртма",
+        "price_minor": 65000
+      },
+      {
+        "source_page": 3,
+        "name": "Куриный суп с лапшой",
+        "price_minor": 55000
+      },
+      {
+        "source_page": 3,
+        "name": "Борщ с говядиной",
+        "price_minor": 58000
+      },
+      {
+        "source_page": 3,
+        "name": "Жареный сулугуни в кляре с вареньем из кизила",
+        "price_minor": 77000
+      },
+      {
+        "source_page": 3,
+        "name": "Лобио по-имеретински",
+        "price_minor": 65000
+      },
+      {
+        "source_page": 4,
+        "name": "Хачапури Ачарули",
+        "price_minor": 67000
+      },
+      {
+        "source_page": 4,
+        "name": "Лаваш из тандыра",
+        "price_minor": 11000
+      },
+      {
+        "source_page": 4,
+        "name": "Оджахури из курицы",
+        "price_minor": 79000
+      },
+      {
+        "source_page": 5,
+        "name": "Оджахури из баранины",
+        "price_minor": 99000
+      },
+      {
+        "source_page": 5,
+        "name": "Чанахи из баранины",
+        "price_minor": 129000
+      },
+      {
+        "source_page": 5,
+        "name": "Чашушули из говядины",
+        "price_minor": 129000
+      },
+      {
+        "source_page": 5,
+        "name": "Долма",
+        "price_minor": 85000
+      },
+      {
+        "source_page": 6,
+        "name": "Шашлык из курицы",
+        "price_minor": 84000
+      },
+      {
+        "source_page": 6,
+        "name": "Шашлык из баранины",
+        "price_minor": 125000
+      },
+      {
+        "source_page": 6,
+        "name": "Грибы, жаренные на мангале",
+        "price_minor": 52000
+      },
+      {
+        "source_page": 7,
+        "name": "Медовик",
+        "price_minor": 55000
+      },
+      {
+        "source_page": 7,
+        "name": "Мацони с мёдом и орехами",
+        "price_minor": 43000
+      }
+    ]
+  },
+  {
+    "name": "Selfie",
+    "address": "Москва, Новинский бульвар, 31",
+    "location": {
+      "latitude": 55.757942,
+      "longitude": 37.5832875
+    },
+    "location_source_url": "https://www.openstreetmap.org/node/2907324786",
+    "cuisines": [
+      "russian",
+      "contemporary"
+    ],
+    "website": "https://selfiemoscow.ru/",
+    "source_url": "https://wrf.su/Selfie_mainmenu_ru_food.pdf",
+    "source_file": "selfie-main.pdf",
+    "source_kind": "pdf",
+    "items": [
+      {
+        "source_page": 4,
+        "name": "Белые грузди с тартаром из огурца и свежим хреном",
+        "price_minor": 40000
+      },
+      {
+        "source_page": 4,
+        "name": "Утиный паштет с желе из мадеры",
+        "price_minor": 45000
+      },
+      {
+        "source_page": 4,
+        "name": "Эклер с копченым лососем",
+        "price_minor": 48000
+      },
+      {
+        "source_page": 4,
+        "name": "Янтарная хурма с черным трюфелем и козьим сыром",
+        "price_minor": 50000
+      },
+      {
+        "source_page": 4,
+        "name": "Осетрина горячего копчения с жемчужным луком и щучьей икрой",
+        "price_minor": 80000
+      },
+      {
+        "source_page": 4,
+        "name": "Цветная капуста, черный трюфель и овечий сыр",
+        "price_minor": 99000
+      },
+      {
+        "source_page": 4,
+        "name": "Хрустящие баклажаны с томатами и устричным соусом",
+        "price_minor": 95000
+      },
+      {
+        "source_page": 5,
+        "name": "Равиоли с мускатной тыквой, шалфеем и черным трюфелем",
+        "price_minor": 95000
+      },
+      {
+        "source_page": 5,
+        "name": "Пельмени из щуки с копченой сметаной и щучьей икрой",
+        "price_minor": 99000
+      },
+      {
+        "source_page": 5,
+        "name": "Зеленые щи с щавелем, щекой теленка и яйцом пашот",
+        "price_minor": 90000
+      },
+      {
+        "source_page": 5,
+        "name": "Крем-суп из тыквы с розовой креветкой и облепихой",
+        "price_minor": 95000
+      },
+      {
+        "source_page": 5,
+        "name": "Грибная похлебка из боровиков с домашней сметаной",
+        "price_minor": 99000
+      },
+      {
+        "source_page": 5,
+        "name": "Картофельное пюре",
+        "price_minor": 65000
+      },
+      {
+        "source_page": 6,
+        "name": "Котлета Пожарского с огуречным соусом и картофельным пюре",
+        "price_minor": 95000
+      },
+      {
+        "source_page": 6,
+        "name": "Рулет из кролика с печеной айвой и фуа-гра",
+        "price_minor": 170000
+      },
+      {
+        "source_page": 7,
+        "name": "Вагаси моти «Бородинский хлеб»",
+        "price_minor": 65000
+      },
+      {
+        "source_page": 7,
+        "name": "Шоколадный фондан с тархуном и мороженым из какао",
+        "price_minor": 77000
+      },
+      {
+        "source_page": 7,
+        "name": "Тыквенный чизкейк с облепихой",
+        "price_minor": 85000
+      },
+      {
+        "source_page": 7,
+        "name": "Яблочный пирог с жареным изюмом и хересом",
+        "price_minor": 90000
+      }
+    ]
+  },
+  {
+    "name": "Сахалин",
+    "address": "Москва, Смоленская улица, 8, АЗИМУТ Отель",
+    "location": {
+      "latitude": 55.7462015,
+      "longitude": 37.5803817
+    },
+    "location_source_url": "https://www.openstreetmap.org/node/6022260587",
+    "cuisines": [
+      "japanese",
+      "seafood"
+    ],
+    "website": "https://sakhalin-moscow.ru/",
+    "source_url": "https://wrf.su/menu/sakhalin-moscow/sakhalin_moscow_kitchen_bar_ru.pdf",
+    "source_file": "sakhalin-main.pdf",
+    "source_kind": "pdf",
+    "items": [
+      {
+        "source_page": 6,
+        "name": "Веганский: авокадо, салат айсберг и маринованный дайкон",
+        "price_minor": 95000,
+        "description": "Авторский ролл."
+      },
+      {
+        "source_page": 6,
+        "name": "Речной угорь с кунжутом под соусом унаги",
+        "price_minor": 40000,
+        "description": "Суши."
+      },
+      {
+        "source_page": 6,
+        "name": "Лосось с васаби-кунжутом",
+        "price_minor": 45000,
+        "description": "Суши."
+      },
+      {
+        "source_page": 6,
+        "name": "Камчатский краб с даши",
+        "price_minor": 75000,
+        "description": "Суши."
+      },
+      {
+        "source_page": 6,
+        "name": "Спинка тунца с листьями васаби",
+        "price_minor": 90000,
+        "description": "Суши."
+      },
+      {
+        "source_page": 6,
+        "name": "Дикий желтохвост с юдзу-кунжутом",
+        "price_minor": 90000,
+        "description": "Суши."
+      },
+      {
+        "source_page": 6,
+        "name": "Лосось под соусом терияки",
+        "price_minor": 45000,
+        "description": "Суши в огне."
+      },
+      {
+        "source_page": 6,
+        "name": "Фуа-гра под соусом унаги",
+        "price_minor": 50000,
+        "description": "Суши в огне."
+      },
+      {
+        "source_page": 6,
+        "name": "Мраморная говядина с понзу",
+        "price_minor": 50000,
+        "description": "Суши в огне."
+      },
+      {
+        "source_page": 6,
+        "name": "Гребешок с фуа-гра под соусом терияки",
+        "price_minor": 55000,
+        "description": "Суши в огне."
+      },
+      {
+        "source_page": 6,
+        "name": "Масляная рыба с трюфельным айоли",
+        "price_minor": 65000,
+        "description": "Суши в огне."
+      },
+      {
+        "source_page": 6,
+        "name": "Дикий желтохвост со сливочным сыром и соусом чимичурри",
+        "price_minor": 90000,
+        "description": "Суши в огне."
+      },
+      {
+        "source_page": 7,
+        "name": "Огурцы в азиатском соусе",
+        "price_minor": 75000
+      },
+      {
+        "source_page": 7,
+        "name": "Гуакамоле с кукурузными булочками",
+        "price_minor": 95000
+      },
+      {
+        "source_page": 9,
+        "name": "Картофельное пюре с трюфелем",
+        "price_minor": 75000
+      },
+      {
+        "source_page": 9,
+        "name": "Картофель фри с пармезаном и трюфельным маслом",
+        "price_minor": 85000
+      }
+    ]
+  }
+]
