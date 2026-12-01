@@ -1,0 +1,167 @@
+{
+  "started_at_utc": "2026-12-01T09:32:08.367065+00:00",
+  "catalog": {
+    "restaurants": 3,
+    "items": 209,
+    "menu_sha256": "233ca7450ada75df01fe164ca43643a4bfa0ecbbe7183dc88579670ae88840c6",
+    "nutrition_sha256": "b32c3a36a7735291100d7bcd1c0e67320e40705f7f401c476cb6ac1e09376528",
+    "kind": "historic_reviewed_snapshot"
+  },
+  "cases_sha256": "202d266fdbe4cbed500db00d38a3b4217315a7416be3aa48def316abd27148eb",
+  "source_tree_sha256": "f9c749a961bf8658cba8cd7599467d77873efcecbd44baa2641b331e9a47812d",
+  "git_head": "6b0b5e7b51fdd83ca7c300ce68dd2d64f8eebfbb",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "cache": {
+    "model": "glm-5.3-flash",
+    "initial_budget_minor": 250000,
+    "changed_budget_minor": 5000,
+    "checks": [
+      {
+        "id": "exact-01",
+        "query": "Найди хинкали с вёшенками",
+        "cold": {
+          "outcome": "ready",
+          "success": true,
+          "options": [
+            {
+              "dishes": [
+                "Хачапури и вино · Хинкали с вёшенками ×1"
+              ],
+              "price_minor": 9700,
+              "compliant": true,
+              "issue": null,
+              "matched_labels": true
+            }
+          ],
+          "cache_hit": false,
+          "milliseconds": 20257.22,
+          "llm_calls": 4,
+          "input_tokens": 14022,
+          "output_tokens": 239
+        },
+        "repeat": {
+          "outcome": "ready",
+          "success": true,
+          "options": [
+            {
+              "dishes": [
+                "Хачапури и вино · Хинкали с вёшенками ×1"
+              ],
+              "price_minor": 9700,
+              "compliant": true,
+              "issue": null,
+              "matched_labels": true
+            }
+          ],
+          "cache_hit": true,
+          "milliseconds": 139.9,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "same_validated_selection": true
+      },
+      {
+        "id": "exact-02",
+        "query": "Тартар из тунца",
+        "cold": {
+          "outcome": "ready",
+          "success": true,
+          "options": [
+            {
+              "dishes": [
+                "Барвиха Lounge · Тартар из тунца ×1"
+              ],
+              "price_minor": 95000,
+              "compliant": true,
+              "issue": null,
+              "matched_labels": true
+            }
+          ],
+          "cache_hit": false,
+          "milliseconds": 21337.66,
+          "llm_calls": 4,
+          "input_tokens": 13091,
+          "output_tokens": 194
+        },
+        "repeat": {
+          "outcome": "ready",
+          "success": true,
+          "options": [
+            {
+              "dishes": [
+                "Барвиха Lounge · Тартар из тунца ×1"
+              ],
+              "price_minor": 95000,
+              "compliant": true,
+              "issue": null,
+              "matched_labels": true
+            }
+          ],
+          "cache_hit": true,
+          "milliseconds": 135.83,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "same_validated_selection": true
+      },
+      {
+        "id": "exact-03",
+        "query": "Хочу пиццу Маргарита",
+        "cold": {
+          "outcome": "ready",
+          "success": true,
+          "options": [
+            {
+              "dishes": [
+                "THE БЫК · Пицца Маргарита ×1"
+              ],
+              "price_minor": 40000,
+              "compliant": true,
+              "issue": null,
+              "matched_labels": true
+            }
+          ],
+          "cache_hit": false,
+          "milliseconds": 18964.54,
+          "llm_calls": 4,
+          "input_tokens": 13076,
+          "output_tokens": 214
+        },
+        "repeat": {
+          "outcome": "ready",
+          "success": true,
+          "options": [
+            {
+              "dishes": [
+                "THE БЫК · Пицца Маргарита ×1"
+              ],
+              "price_minor": 40000,
+              "compliant": true,
+              "issue": null,
+              "matched_labels": true
+            }
+          ],
+          "cache_hit": true,
+          "milliseconds": 134.43,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "same_validated_selection": true
+      }
+    ],
+    "changed_budget": {
+      "id": "exact-01",
+      "outcome": "no_matches",
+      "success": true,
+      "options": [],
+      "cache_hit": false,
+      "milliseconds": 42089.99,
+      "llm_calls": 9,
+      "input_tokens": 6290,
+      "output_tokens": 252
+    }
+  }
+}

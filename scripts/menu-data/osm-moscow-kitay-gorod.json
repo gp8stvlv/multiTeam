@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+  "attribution_url": "https://www.openstreetmap.org/copyright",
+  "provider": "osm-map",
+  "fetched_at": "2026-12-01T09:27:28.035929+00:00",
+  "bbox": [
+    55.752,
+    37.629,
+    55.756,
+    37.635
+  ],
+  "places": [
+    {
+      "source_id": "node/14214413243",
+      "map_url": "https://www.openstreetmap.org/node/14214413243",
+      "address_available": true,
+      "menu_url": "https://mashenka.rest/main-menu",
+      "restaurant": {
+        "name": "Машенька",
+        "address": "Москва, улица Варварка, 14",
+        "location": {
+          "latitude": 55.7526345,
+          "longitude": 37.6316749
+        },
+        "cuisines": [
+          "russian"
+        ],
+        "website": "https://mashenka.rest",
+        "phone": "+7 (495) 921‒33‒33"
+      },
+      "menu_link_verified_on": "https://mashenka.rest/main-menu"
+    },
+    {
+      "source_id": "node/14430986821",
+      "map_url": "https://www.openstreetmap.org/node/14430986821",
+      "address_available": false,
+      "menu_url": "https://ima.rest/assets/menu/2026.11.14-ima-menu.pdf",
+      "restaurant": {
+        "name": "Ima",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.7521528,
+          "longitude": 37.6319289
+        },
+        "cuisines": [
+          "japanese"
+        ],
+        "website": "https://ima.rest",
+        "phone": null
+      },
+      "menu_link_verified_on": "https://ima.rest/#menu"
+    },
+    {
+      "source_id": "node/14430986820",
+      "map_url": "https://www.openstreetmap.org/node/14430986820",
+      "address_available": true,
+      "menu_url": "https://magritte.rest/uploads/2026.11.27-magritte-menu.pdf",
+      "restaurant": {
+        "name": "Magritte",
+        "address": "Москва, улица Варварка, 14",
+        "location": {
+          "latitude": 55.7522192,
+          "longitude": 37.6323125
+        },
+        "cuisines": [
+          "european",
+          "mediterranean"
+        ],
+        "website": "https://magritte.rest",
+        "phone": null
+      },
+      "menu_link_verified_on": "https://magritte.rest/#menu",
+      "address_url": "https://magritte.rest/uploads/2026.11.27-magritte-menu.pdf"
+    },
+    {
+      "source_id": "node/2173107295",
+      "map_url": "https://www.openstreetmap.org/node/2173107295",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "True Cost",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.7531764,
+          "longitude": 37.6349181
+        },
+        "cuisines": [],
+        "website": "http://true-cost.ru",
+        "phone": "+7 495 4452999"
+      }
+    },
+    {
+      "source_id": "node/2474342109",
+      "map_url": "https://www.openstreetmap.org/node/2474342109",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "Unlock",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.7557596,
+          "longitude": 37.6334406
+        },
+        "cuisines": [],
+        "website": "http://unlock.cafe",
+        "phone": "+7 495 6232578"
+      }
+    },
+    {
+      "source_id": "node/8228715391",
+      "map_url": "https://www.openstreetmap.org/node/8228715391",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "Рыба моя",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.753457,
+          "longitude": 37.6340613
+        },
+        "cuisines": [
+          "seafood"
+        ],
+        "website": "http://myfish.msk.ru/",
+        "phone": "+7 495 7846858"
+      }
+    },
+    {
+      "source_id": "node/2463980853",
+      "map_url": "https://www.openstreetmap.org/node/2463980853",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "Старый Сычуань",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.7546503,
+          "longitude": 37.6346653
+        },
+        "cuisines": [
+          "chinese"
+        ],
+        "website": "http://xn--80aacldi1cgqcdgnu.xn--p1ai",
+        "phone": "+7 495 6259270"
+      }
+    }
+  ]
+}

@@ -100,7 +100,7 @@ async def test_possible_matches_or_unconfirmed_index_continue_to_coordinator(res
 
 
 @pytest.mark.asyncio
-async def test_no_allergen_exclusion_does_not_add_a_catalog_preflight():
+async def test_no_exclusions_does_not_add_a_catalog_preflight():
     profile, calls = deepcopy(PROFILE), []
     profile["allergies"] = []
     request = RecommendationCreate(mode="meal_plan", query="Обед")
@@ -109,6 +109,27 @@ async def test_no_allergen_exclusion_does_not_add_a_catalog_preflight():
         context = await graph.context({"request": request.model_dump(mode="json")})
     assert context["eligibility_empty"] is False
     assert not any(call.url.path.endswith("/search") for call in calls)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("from_profile", (False, True))
+async def test_proven_empty_ingredient_filter_finishes_without_model(from_profile):
+    profile, calls, traces = deepcopy(PROFILE), [], []
+    profile["allergies"] = []
+    exclusions = ["говядина"]
+    profile["disliked_ingredients"] = exclusions if from_profile else []
+    request = RecommendationCreate(mode="meal_plan", query="Паста без говядины",
+        constraints={"excluded_ingredients": [] if from_profile else exclusions, "min_protein_g": 20})
+    async with httpx.AsyncClient(transport=transport(profile, {"items": [], "warnings": []}, calls)) as client:
+        graph = RecommendationGraph("eligibility-test-token", traces.append, model=NoModelCalls(), client=client)
+        result = RecommendationResult.model_validate(await graph.run(request))
+    assert result.outcome == "no_matches" and not result.options
+    assert all("llm_calls=0" in trace["summary"] for trace in traces)
+    assert any("eligibility_empty=1" in trace["summary"] for trace in traces)
+    searches = [json.loads(call.content) for call in calls if call.url.path.endswith("/search")]
+    assert len(searches) == 1 and searches[0]["limit"] == 1
+    assert searches[0]["constraints"]["excluded_ingredients"] == exclusions
+    assert searches[0]["constraints"]["min_protein_g"] is None
 
 
 @pytest.mark.asyncio

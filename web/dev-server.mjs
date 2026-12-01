@@ -11,7 +11,7 @@ const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=u
 
 const server = http.createServer(async (request, response) => {
   const pathname = new URL(request.url, 'http://localhost').pathname;
-  if (pathname.startsWith('/api/v1/')) {
+  if (pathname.startsWith('/api/v1/') || pathname === '/app/config.json') {
     try {
       const target = new URL(request.url, backend);
       const headers = {};
@@ -22,7 +22,12 @@ const server = http.createServer(async (request, response) => {
       for await (const chunk of request) chunks.push(chunk);
       const body = Buffer.concat(chunks);
       const upstream = await fetch(target, { method: request.method, headers, body: body.length ? body : undefined });
-      response.writeHead(upstream.status, { 'Content-Type': upstream.headers.get('content-type') || 'application/json', 'Cache-Control': 'no-store' });
+      const upstreamHeaders = { 'Content-Type': upstream.headers.get('content-type') || 'application/json', 'Cache-Control': 'no-store' };
+      for (const name of ['retry-after', 'location']) {
+        const value = upstream.headers.get(name);
+        if (value) upstreamHeaders[name] = value;
+      }
+      response.writeHead(upstream.status, upstreamHeaders);
       response.end(Buffer.from(await upstream.arrayBuffer()));
     } catch {
       response.writeHead(502, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });

@@ -1,0 +1,3219 @@
+{
+  "started_at_utc": "2026-12-01T10:43:09.129813+00:00",
+  "catalog": {
+    "restaurants": 3,
+    "items": 209,
+    "menu_sha256": "233ca7450ada75df01fe164ca43643a4bfa0ecbbe7183dc88579670ae88840c6",
+    "nutrition_sha256": "b32c3a36a7735291100d7bcd1c0e67320e40705f7f401c476cb6ac1e09376528",
+    "kind": "historic_reviewed_snapshot"
+  },
+  "cases_sha256": "de8eb9d5e9e1077d0d23eacf208e755e55e2b532075b199d3ee7c236bf4c7ce2",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "retrieval_k": 5,
+  "source_tree_sha256": "557cd1b7c7a1b801856f4c948a13ccf927229c1942e45d9c0ffd6de03e9e5346",
+  "git_head": "691918fbdd9de70c6f0eebc0cc2e79940809d21c",
+  "retrieval": [
+    {
+      "id": "hold-exact-01",
+      "category": "literal",
+      "lexical": {
+        "milliseconds": 27.2029,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Цыпленок чкмерули"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Цыплёнок на гриле с узбекскими томатами"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Чкмерули с морепродуктами"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 80.534,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Цыплёнок на гриле с узбекскими томатами"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Цыпленок чкмерули"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Чкмерули с морепродуктами"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Крылья куриные"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Шницель куриный"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 80.534,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Цыплёнок на гриле с узбекскими томатами"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Цыпленок чкмерули"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Чкмерули с морепродуктами"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Крылья куриные"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Шницель куриный"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-exact-02",
+      "category": "literal",
+      "lexical": {
+        "milliseconds": 25.6825,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Паста болоньезе"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Паста с томлёной щекой"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 64.954,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Паста болоньезе"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Паста с томлёной щекой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Сметана"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Стейк бавет"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Баклажаны в панировке"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 64.954,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Паста болоньезе"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Паста с томлёной щекой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Сметана"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Стейк бавет"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Баклажаны в панировке"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-exact-03",
+      "category": "literal",
+      "lexical": {
+        "milliseconds": 23.5815,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Лингвини карбонара"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 64.8756,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Лингвини карбонара"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Карпаччо денвер"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Маслины каламата"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Чесночные гренки"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Борщ халяль"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 64.8756,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Лингвини карбонара"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Карпаччо денвер"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Маслины каламата"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Чесночные гренки"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Борщ халяль"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-exact-04",
+      "category": "literal",
+      "lexical": {
+        "milliseconds": 23.235,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с уткой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с бараниной"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Салат с уткой и соусом киндзмари"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Мини хинкали с говяжьими щечками"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Салат с печёной свёклой и копчёной уткой"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 95.8762,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с уткой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Мини хинкали с говяжьими щечками"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с бараниной"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с вёшенками"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с сулугуни"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 95.8762,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с уткой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Мини хинкали с говяжьими щечками"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с бараниной"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с вёшенками"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с сулугуни"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-exact-05",
+      "category": "literal",
+      "lexical": {
+        "milliseconds": 23.832,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Крем-суп сырный"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Крем-суп грибной капучино"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырный суп с гренками"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырные палочки с брусничным соусом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Суп тыквенный с креветкой"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 65.3728,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Крем-суп сырный"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырный суп с гренками"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырные палочки с брусничным соусом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Крем-суп грибной капучино"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Суп тыквенный с креветкой"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 65.3728,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Крем-суп сырный"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырный суп с гренками"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырные палочки с брусничным соусом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Крем-суп грибной капучино"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Суп тыквенный с креветкой"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-exact-06",
+      "category": "literal",
+      "lexical": {
+        "milliseconds": 23.1092,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Попкорн из креветок"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Попкорн из курицы"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 66.484,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Попкорн из креветок"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Попкорн из курицы"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Бургер с креветками"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Гречка с креветками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тартар из авокадо с креветками"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 66.484,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Попкорн из креветок"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Попкорн из курицы"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Бургер с креветками"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Гречка с креветками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тартар из авокадо с креветками"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-exact-07",
+      "category": "literal",
+      "lexical": {
+        "milliseconds": 22.2573,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Фисташковый рулет"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Рулет из баклажана с надуги"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 36.6311,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Фисташковый рулет"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Рулет из баклажана с надуги"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Карпаччо денвер"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Сметана"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Баклажаны в панировке"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 36.6311,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Фисташковый рулет"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Рулет из баклажана с надуги"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Карпаччо денвер"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Сметана"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Баклажаны в панировке"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-exact-08",
+      "category": "literal",
+      "lexical": {
+        "milliseconds": 22.1295,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Щёки с картофельным пюре"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Говяжьи котлеты с картофельным пюре"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Картофельное пюре"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 37.8146,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Щёки с картофельным пюре"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Говяжьи котлеты с картофельным пюре"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Картофельное пюре"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Картофель фри с пармезаном"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Картофель батат фри"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 37.8146,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Щёки с картофельным пюре"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Говяжьи котлеты с картофельным пюре"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Картофельное пюре"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Картофель фри с пармезаном"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Картофель батат фри"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-amb-01",
+      "category": "ambiguous",
+      "lexical": {
+        "milliseconds": 23.6334,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 0.7653606369886217,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Сырная тарелка"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырная тарелка"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырные палочки с брусничным соусом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Бургер «Сырный» с котлетой из мраморной говядины"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Халяль бургер «Сырный»"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 64.2115,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 0.7653606369886217,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырная тарелка"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Сырная тарелка"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырные палочки с брусничным соусом"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Тарелка с соленьями"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Крем-суп сырный"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 64.2115,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 0.7653606369886217,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырная тарелка"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Сырная тарелка"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырные палочки с брусничным соусом"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Тарелка с соленьями"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Крем-суп сырный"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-amb-02",
+      "category": "ambiguous",
+      "lexical": {
+        "milliseconds": 23.9505,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с семгой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с сулугуни"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с бараниной"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с уткой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Мини хинкали с говяжьими щечками"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 67.6044,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.8772153153380493,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с сулугуни"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Мини хинкали с говяжьими щечками"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с бараниной"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с семгой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с вёшенками"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 67.6044,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.8772153153380493,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с сулугуни"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Мини хинкали с говяжьими щечками"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с бараниной"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с семгой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с вёшенками"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-amb-03",
+      "category": "ambiguous",
+      "lexical": {
+        "milliseconds": 22.2195,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Том ям"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Том ям с морепродуктами"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 64.2474,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Том ям"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Том ям с морепродуктами"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Шашлык из свиной шеи"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Свиные рёбра Jack Daniel's"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Шашлык из курицы"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 64.2474,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Том ям"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Том ям с морепродуктами"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Шашлык из свиной шеи"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Свиные рёбра Jack Daniel's"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Шашлык из курицы"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-meaning-01",
+      "category": "paraphrase",
+      "lexical": {
+        "milliseconds": 23.9778,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Салат с печёной свёклой и копчёной уткой"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Утка конфи с бататом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Говяжьи рёбра копчёные с соусом из еловых шишек"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Салат по-деревенски с копчёной сметаной"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Пхали из свеклы"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 67.8453,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 0.25,
+          "ndcg": 0.43067655807339306,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Утка конфи с бататом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Говяжьи рёбра копчёные с соусом из еловых шишек"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Пхали из свеклы"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Салат с печёной свёклой и копчёной уткой"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Салат по-деревенски с копчёной сметаной"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 67.8453,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 0.25,
+          "ndcg": 0.43067655807339306,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Утка конфи с бататом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Говяжьи рёбра копчёные с соусом из еловых шишек"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Пхали из свеклы"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Салат с печёной свёклой и копчёной уткой"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Салат по-деревенски с копчёной сметаной"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-meaning-02",
+      "category": "paraphrase",
+      "lexical": {
+        "milliseconds": 24.817,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с печёной тыквой и фетой"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Руккола с креветками, клубникой и сыром пармезан"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Брискет с картофельным пюре и соусом из тыквы"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Запеченные баклажаны с сулугуни"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 68.7776,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 0.25,
+          "ndcg": 0.43067655807339306,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Запеченные баклажаны с сулугуни"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Брискет с картофельным пюре и соусом из тыквы"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Руккола с креветками, клубникой и сыром пармезан"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с печёной тыквой и фетой"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырные палочки с брусничным соусом"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 68.7776,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 0.25,
+          "ndcg": 0.43067655807339306,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Запеченные баклажаны с сулугуни"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Брискет с картофельным пюре и соусом из тыквы"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Руккола с креветками, клубникой и сыром пармезан"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с печёной тыквой и фетой"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырные палочки с брусничным соусом"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-meaning-03",
+      "category": "paraphrase",
+      "lexical": {
+        "milliseconds": 25.0492,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Баклажаны в панировке"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Баклажан темпура с узбекскими томатами и фисташками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат буррата с баклажанами"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Руккола с креветками, клубникой и сыром пармезан"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Рулет из баклажана с надуги"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 69.5833,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Запеченные баклажаны с сулугуни"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Руккола с креветками, клубникой и сыром пармезан"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат буррата с баклажанами"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Баклажан темпура с узбекскими томатами и фисташками"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Рулет из баклажана с надуги"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 69.5833,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 0.2,
+          "ndcg": 0.38685280723454163,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Запеченные баклажаны с сулугуни"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Руккола с креветками, клубникой и сыром пармезан"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат буррата с баклажанами"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Баклажан темпура с узбекскими томатами и фисташками"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Рулет из баклажана с надуги"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-meal-01",
+      "category": "combination",
+      "lexical": {
+        "milliseconds": 22.1825,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Фисташковый рулет"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Паста болоньезе"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Паста с томлёной щекой"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 36.9927,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Фисташковый рулет"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Паста болоньезе"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Паста с томлёной щекой"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Баклажаны в панировке"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Чесночные гренки"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 43.8179,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Паста болоньезе"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Фисташковый рулет"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Паста с томлёной щекой"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Баклажаны в панировке"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Чесночные гренки"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-meal-02",
+      "category": "combination",
+      "lexical": {
+        "milliseconds": 22.4262,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Классический Цезарь с курицей"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Борщ халяль"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Классический Цезарь с креветками"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Халяль бургер «Классика»"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Пицца Пепперони халяль"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 30.0437,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.8503449055347546,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Классический Цезарь с курицей"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Классический Цезарь с креветками"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Попкорн из курицы"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Пицца Цезарь"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Борщ халяль"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 37.5754,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Борщ халяль"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Классический Цезарь с курицей"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Классический Цезарь с креветками"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Попкорн из курицы"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Пицца Цезарь"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-meal-03",
+      "category": "combination",
+      "lexical": {
+        "milliseconds": 21.394,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Цыпленок чкмерули"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Чурчхела"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Чкмерули с морепродуктами"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 20.6429,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Цыпленок чкмерули"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Чкмерули с морепродуктами"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Чурчхела"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с говядиной-свининой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с растительным мясом"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 27.0255,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Цыпленок чкмерули"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Чурчхела"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Чкмерули с морепродуктами"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с говядиной-свининой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с растительным мясом"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-meal-04",
+      "category": "combination",
+      "lexical": {
+        "milliseconds": 21.5083,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Тартар из лосося"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Маслины каламата"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Тартар из тунца"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Тартар из говядины классический"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Стейк из лосося со шпинатом и шампиньонами"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 28.4326,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.8772153153380493,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Тартар из лосося"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Стейк из лосося со шпинатом и шампиньонами"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Тартар из тунца"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Маслины каламата"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Тартар из говядины классический"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 35.0067,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Тартар из лосося"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Маслины каламата"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Стейк из лосося со шпинатом и шампиньонами"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Тартар из тунца"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Тартар из говядины классический"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-meal-05",
+      "category": "combination",
+      "lexical": {
+        "milliseconds": 23.5472,
+        "metrics": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9469024295259745,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Картофель батат фри"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Куриные стрипсы"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Картофель фри"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Картофель фри с пармезаном"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат капрезе"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 38.6713,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 0.3333333333333333,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.23463936301137822,
+          "all_groups_found": false
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат буррата с баклажанами"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с печёной тыквой и фетой"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат капрезе"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с ростбифом"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тёплый салат с цыплёнком"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 53.3354,
+        "metrics": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Картофель батат фри"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Куриные стрипсы"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат капрезе"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат буррата с баклажанами"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с печёной тыквой и фетой"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-meal-06",
+      "category": "combination",
+      "lexical": {
+        "milliseconds": 23.0188,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Утка конфи с бататом"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Овощи гриль"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Рис с овощами"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 36.244,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Утка конфи с бататом"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Овощи гриль"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Рис с овощами"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат буррата с баклажанами"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Куриные колбаски"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 43.039,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Утка конфи с бататом"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Овощи гриль"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Рис с овощами"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат буррата с баклажанами"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Куриные колбаски"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-guard-01",
+      "category": "allergen",
+      "lexical": {
+        "milliseconds": 20.4698,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      },
+      "rag": {
+        "milliseconds": 45.9222,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      },
+      "components": {
+        "milliseconds": 45.9222,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      }
+    },
+    {
+      "id": "hold-guard-02",
+      "category": "exclusion",
+      "lexical": {
+        "milliseconds": 20.7693,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      },
+      "rag": {
+        "milliseconds": 46.9172,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      },
+      "components": {
+        "milliseconds": 46.9172,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      }
+    },
+    {
+      "id": "hold-guard-03",
+      "category": "budget",
+      "lexical": {
+        "milliseconds": 20.9089,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      },
+      "rag": {
+        "milliseconds": 8.7502,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      },
+      "components": {
+        "milliseconds": 8.7502,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      }
+    },
+    {
+      "id": "hold-guard-04",
+      "category": "negation",
+      "lexical": {
+        "milliseconds": 19.8718,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      },
+      "rag": {
+        "milliseconds": 44.7872,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      },
+      "components": {
+        "milliseconds": 44.7872,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      }
+    }
+  ],
+  "retrieval_summary": {
+    "lexical": {
+      "all": {
+        "ranked_cases": 20,
+        "empty_cases": 4,
+        "correct_empty": 4,
+        "latency_p50_ms": 23.06,
+        "latency_p95_ms": 25.6825,
+        "precision@5": 0.3,
+        "recall@5": 0.9833,
+        "mrr@5": 0.96,
+        "ndcg@5": 0.955,
+        "all_groups_found": 1
+      },
+      "allergen": {
+        "ranked_cases": 0,
+        "empty_cases": 1,
+        "correct_empty": 1,
+        "latency_p50_ms": 20.47,
+        "latency_p95_ms": 20.4698,
+        "precision@5": null,
+        "recall@5": null,
+        "mrr@5": null,
+        "ndcg@5": null,
+        "all_groups_found": null
+      },
+      "ambiguous": {
+        "ranked_cases": 3,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 23.63,
+        "latency_p95_ms": 23.9505,
+        "precision@5": 0.4,
+        "recall@5": 0.8889,
+        "mrr@5": 1.0,
+        "ndcg@5": 0.9218,
+        "all_groups_found": 1
+      },
+      "budget": {
+        "ranked_cases": 0,
+        "empty_cases": 1,
+        "correct_empty": 1,
+        "latency_p50_ms": 20.91,
+        "latency_p95_ms": 20.9089,
+        "precision@5": null,
+        "recall@5": null,
+        "mrr@5": null,
+        "ndcg@5": null,
+        "all_groups_found": null
+      },
+      "combination": {
+        "ranked_cases": 6,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 22.3,
+        "latency_p95_ms": 23.5472,
+        "precision@5": 0.4333,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 0.9912,
+        "all_groups_found": 1
+      },
+      "exclusion": {
+        "ranked_cases": 0,
+        "empty_cases": 1,
+        "correct_empty": 1,
+        "latency_p50_ms": 20.77,
+        "latency_p95_ms": 20.7693,
+        "precision@5": null,
+        "recall@5": null,
+        "mrr@5": null,
+        "ndcg@5": null,
+        "all_groups_found": null
+      },
+      "literal": {
+        "ranked_cases": 8,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 23.41,
+        "latency_p95_ms": 27.2029,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "all_groups_found": 1
+      },
+      "negation": {
+        "ranked_cases": 0,
+        "empty_cases": 1,
+        "correct_empty": 1,
+        "latency_p50_ms": 19.87,
+        "latency_p95_ms": 19.8718,
+        "precision@5": null,
+        "recall@5": null,
+        "mrr@5": null,
+        "ndcg@5": null,
+        "all_groups_found": null
+      },
+      "paraphrase": {
+        "ranked_cases": 3,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 24.82,
+        "latency_p95_ms": 25.0492,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 0.7333,
+        "ndcg@5": 0.7956,
+        "all_groups_found": 1
+      }
+    },
+    "rag": {
+      "all": {
+        "ranked_cases": 20,
+        "empty_cases": 4,
+        "correct_empty": 4,
+        "latency_p50_ms": 55.56,
+        "latency_p95_ms": 80.534,
+        "precision@5": 0.28,
+        "recall@5": 0.95,
+        "mrr@5": 0.8267,
+        "ndcg@5": 0.8202,
+        "all_groups_found": 0.95
+      },
+      "allergen": {
+        "ranked_cases": 0,
+        "empty_cases": 1,
+        "correct_empty": 1,
+        "latency_p50_ms": 45.92,
+        "latency_p95_ms": 45.9222,
+        "precision@5": null,
+        "recall@5": null,
+        "mrr@5": null,
+        "ndcg@5": null,
+        "all_groups_found": null
+      },
+      "ambiguous": {
+        "ranked_cases": 3,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 64.25,
+        "latency_p95_ms": 67.6044,
+        "precision@5": 0.4,
+        "recall@5": 0.8889,
+        "mrr@5": 1.0,
+        "ndcg@5": 0.8809,
+        "all_groups_found": 1
+      },
+      "budget": {
+        "ranked_cases": 0,
+        "empty_cases": 1,
+        "correct_empty": 1,
+        "latency_p50_ms": 8.75,
+        "latency_p95_ms": 8.7502,
+        "precision@5": null,
+        "recall@5": null,
+        "mrr@5": null,
+        "ndcg@5": null,
+        "all_groups_found": null
+      },
+      "combination": {
+        "ranked_cases": 6,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 33.14,
+        "latency_p95_ms": 38.6713,
+        "precision@5": 0.3667,
+        "recall@5": 0.8889,
+        "mrr@5": 0.8889,
+        "ndcg@5": 0.8137,
+        "all_groups_found": 0.8333
+      },
+      "exclusion": {
+        "ranked_cases": 0,
+        "empty_cases": 1,
+        "correct_empty": 1,
+        "latency_p50_ms": 46.92,
+        "latency_p95_ms": 46.9172,
+        "precision@5": null,
+        "recall@5": null,
+        "mrr@5": null,
+        "ndcg@5": null,
+        "all_groups_found": null
+      },
+      "literal": {
+        "ranked_cases": 8,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 65.16,
+        "latency_p95_ms": 95.8762,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 0.9375,
+        "ndcg@5": 0.9539,
+        "all_groups_found": 1
+      },
+      "negation": {
+        "ranked_cases": 0,
+        "empty_cases": 1,
+        "correct_empty": 1,
+        "latency_p50_ms": 44.79,
+        "latency_p95_ms": 44.7872,
+        "precision@5": null,
+        "recall@5": null,
+        "mrr@5": null,
+        "ndcg@5": null,
+        "all_groups_found": null
+      },
+      "paraphrase": {
+        "ranked_cases": 3,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 68.78,
+        "latency_p95_ms": 69.5833,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 0.2333,
+        "ndcg@5": 0.4161,
+        "all_groups_found": 1
+      }
+    },
+    "components": {
+      "all": {
+        "ranked_cases": 20,
+        "empty_cases": 4,
+        "correct_empty": 4,
+        "latency_p50_ms": 58.77,
+        "latency_p95_ms": 80.534,
+        "precision@5": 0.3,
+        "recall@5": 0.9833,
+        "mrr@5": 0.86,
+        "ndcg@5": 0.8761,
+        "all_groups_found": 1
+      },
+      "allergen": {
+        "ranked_cases": 0,
+        "empty_cases": 1,
+        "correct_empty": 1,
+        "latency_p50_ms": 45.92,
+        "latency_p95_ms": 45.9222,
+        "precision@5": null,
+        "recall@5": null,
+        "mrr@5": null,
+        "ndcg@5": null,
+        "all_groups_found": null
+      },
+      "ambiguous": {
+        "ranked_cases": 3,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 64.25,
+        "latency_p95_ms": 67.6044,
+        "precision@5": 0.4,
+        "recall@5": 0.8889,
+        "mrr@5": 1.0,
+        "ndcg@5": 0.8809,
+        "all_groups_found": 1
+      },
+      "budget": {
+        "ranked_cases": 0,
+        "empty_cases": 1,
+        "correct_empty": 1,
+        "latency_p50_ms": 8.75,
+        "latency_p95_ms": 8.7502,
+        "precision@5": null,
+        "recall@5": null,
+        "mrr@5": null,
+        "ndcg@5": null,
+        "all_groups_found": null
+      },
+      "combination": {
+        "ranked_cases": 6,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 40.31,
+        "latency_p95_ms": 53.3354,
+        "precision@5": 0.4333,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "all_groups_found": 1
+      },
+      "exclusion": {
+        "ranked_cases": 0,
+        "empty_cases": 1,
+        "correct_empty": 1,
+        "latency_p50_ms": 46.92,
+        "latency_p95_ms": 46.9172,
+        "precision@5": null,
+        "recall@5": null,
+        "mrr@5": null,
+        "ndcg@5": null,
+        "all_groups_found": null
+      },
+      "literal": {
+        "ranked_cases": 8,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 65.16,
+        "latency_p95_ms": 95.8762,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 0.9375,
+        "ndcg@5": 0.9539,
+        "all_groups_found": 1
+      },
+      "negation": {
+        "ranked_cases": 0,
+        "empty_cases": 1,
+        "correct_empty": 1,
+        "latency_p50_ms": 44.79,
+        "latency_p95_ms": 44.7872,
+        "precision@5": null,
+        "recall@5": null,
+        "mrr@5": null,
+        "ndcg@5": null,
+        "all_groups_found": null
+      },
+      "paraphrase": {
+        "ranked_cases": 3,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 68.78,
+        "latency_p95_ms": 69.5833,
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "mrr@5": 0.2333,
+        "ndcg@5": 0.4161,
+        "all_groups_found": 1
+      }
+    }
+  },
+  "experiment": "heldout_matched_fast_path",
+  "cache_enabled": false,
+  "cover_components": false,
+  "model": {
+    "name": "glm-5.3-flash",
+    "host": "api.z.ai",
+    "temperature": 0.2,
+    "reasoning_effort": "low",
+    "max_tokens": 6000
+  },
+  "live": [
+    {
+      "id": "hold-exact-01",
+      "category": "literal",
+      "expected_outcome": "ready",
+      "full_graph": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Хачапури и вино · Цыпленок чкмерули ×1"
+            ],
+            "price_minor": 65000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Чкмерули с морепродуктами ×1"
+            ],
+            "price_minor": 71200,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          },
+          {
+            "dishes": [
+              "THE БЫК · Шашлык из курицы ×1"
+            ],
+            "price_minor": 40000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          }
+        ],
+        "milliseconds": 19895.37,
+        "llm_calls": 4,
+        "input_tokens": 13702,
+        "output_tokens": 248,
+        "route": "full",
+        "first_option_relevant": true
+      },
+      "fast_enabled": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Хачапури и вино · Цыпленок чкмерули ×1"
+            ],
+            "price_minor": 65000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 1569.11,
+        "llm_calls": 1,
+        "input_tokens": 1028,
+        "output_tokens": 34,
+        "route": "fast",
+        "first_option_relevant": true
+      }
+    },
+    {
+      "id": "hold-exact-02",
+      "category": "literal",
+      "expected_outcome": "ready",
+      "fast_enabled": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "THE БЫК · Паста болоньезе ×1"
+            ],
+            "price_minor": 50000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 5131.66,
+        "llm_calls": 1,
+        "input_tokens": 932,
+        "output_tokens": 40,
+        "route": "fast",
+        "first_option_relevant": true
+      },
+      "full_graph": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "THE БЫК · Паста болоньезе ×1"
+            ],
+            "price_minor": 50000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 16284.58,
+        "llm_calls": 4,
+        "input_tokens": 13171,
+        "output_tokens": 198,
+        "route": "full",
+        "first_option_relevant": true
+      }
+    },
+    {
+      "id": "hold-exact-03",
+      "category": "literal",
+      "expected_outcome": "ready",
+      "full_graph": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Барвиха Lounge · Лингвини карбонара ×1"
+            ],
+            "price_minor": 79000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "THE БЫК · Паста болоньезе ×1"
+            ],
+            "price_minor": 50000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          },
+          {
+            "dishes": [
+              "THE БЫК · Стейк клод ×1"
+            ],
+            "price_minor": 70000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          }
+        ],
+        "milliseconds": 21520.14,
+        "llm_calls": 4,
+        "input_tokens": 13027,
+        "output_tokens": 261,
+        "route": "full",
+        "first_option_relevant": true
+      },
+      "fast_enabled": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Барвиха Lounge · Лингвини карбонара ×1"
+            ],
+            "price_minor": 79000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 2448.27,
+        "llm_calls": 1,
+        "input_tokens": 938,
+        "output_tokens": 34,
+        "route": "fast",
+        "first_option_relevant": true
+      }
+    },
+    {
+      "id": "hold-exact-04",
+      "category": "literal",
+      "expected_outcome": "ready",
+      "fast_enabled": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с уткой ×1"
+            ],
+            "price_minor": 10200,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 5742.99,
+        "llm_calls": 1,
+        "input_tokens": 968,
+        "output_tokens": 40,
+        "route": "fast",
+        "first_option_relevant": true
+      },
+      "full_graph": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с уткой ×1"
+            ],
+            "price_minor": 10200,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Барвиха Lounge · Салат с печёной свёклой и копчёной уткой ×1"
+            ],
+            "price_minor": 69000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с бараниной ×1"
+            ],
+            "price_minor": 10200,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          }
+        ],
+        "milliseconds": 19046.54,
+        "llm_calls": 4,
+        "input_tokens": 14261,
+        "output_tokens": 210,
+        "route": "full",
+        "first_option_relevant": true
+      }
+    },
+    {
+      "id": "hold-exact-07",
+      "category": "literal",
+      "expected_outcome": "ready",
+      "full_graph": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "THE БЫК · Фисташковый рулет ×1"
+            ],
+            "price_minor": 40000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Рулет из баклажана с надуги ×1"
+            ],
+            "price_minor": 10500,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          }
+        ],
+        "milliseconds": 18148.64,
+        "llm_calls": 4,
+        "input_tokens": 13218,
+        "output_tokens": 332,
+        "route": "full",
+        "first_option_relevant": true
+      },
+      "fast_enabled": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "THE БЫК · Фисташковый рулет ×1"
+            ],
+            "price_minor": 40000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 2462.38,
+        "llm_calls": 1,
+        "input_tokens": 934,
+        "output_tokens": 44,
+        "route": "fast",
+        "first_option_relevant": true
+      }
+    },
+    {
+      "id": "hold-exact-08",
+      "category": "literal",
+      "expected_outcome": "ready",
+      "fast_enabled": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "THE БЫК · Щёки с картофельным пюре ×1"
+            ],
+            "price_minor": 60000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 2848.04,
+        "llm_calls": 1,
+        "input_tokens": 939,
+        "output_tokens": 34,
+        "route": "fast",
+        "first_option_relevant": true
+      },
+      "full_graph": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "THE БЫК · Щёки с картофельным пюре ×1"
+            ],
+            "price_minor": 60000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "THE БЫК · Говяжьи котлеты с картофельным пюре ×1"
+            ],
+            "price_minor": 40000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          },
+          {
+            "dishes": [
+              "THE БЫК · Картофельное пюре ×1"
+            ],
+            "price_minor": 40000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          }
+        ],
+        "milliseconds": 13725.01,
+        "llm_calls": 4,
+        "input_tokens": 12867,
+        "output_tokens": 305,
+        "route": "full",
+        "first_option_relevant": true
+      }
+    },
+    {
+      "id": "hold-amb-01",
+      "category": "ambiguous",
+      "expected_outcome": "ready",
+      "full_graph": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Барвиха Lounge · Сырная тарелка ×1"
+            ],
+            "price_minor": 170000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Сырная тарелка ×1"
+            ],
+            "price_minor": 69200,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "THE БЫК · Сырное плато ×1"
+            ],
+            "price_minor": 40000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 18497.7,
+        "llm_calls": 4,
+        "input_tokens": 13616,
+        "output_tokens": 297,
+        "route": "full",
+        "first_option_relevant": true
+      },
+      "fast_enabled": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Барвиха Lounge · Сырная тарелка ×1"
+            ],
+            "price_minor": 170000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Сырная тарелка ×1"
+            ],
+            "price_minor": 69200,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "THE БЫК · Сырное плато ×1"
+            ],
+            "price_minor": 40000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 12569.5,
+        "llm_calls": 4,
+        "input_tokens": 13510,
+        "output_tokens": 253,
+        "route": "fallback",
+        "first_option_relevant": true
+      }
+    },
+    {
+      "id": "hold-amb-02",
+      "category": "ambiguous",
+      "expected_outcome": "ready",
+      "fast_enabled": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с семгой ×1"
+            ],
+            "price_minor": 11800,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с сулугуни ×1"
+            ],
+            "price_minor": 9800,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 18583.18,
+        "llm_calls": 4,
+        "input_tokens": 15194,
+        "output_tokens": 226,
+        "route": "full",
+        "first_option_relevant": true
+      },
+      "full_graph": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с семгой ×1"
+            ],
+            "price_minor": 11800,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Хинкали с сулугуни ×1"
+            ],
+            "price_minor": 9800,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 17125.32,
+        "llm_calls": 4,
+        "input_tokens": 15196,
+        "output_tokens": 264,
+        "route": "full",
+        "first_option_relevant": true
+      }
+    },
+    {
+      "id": "hold-meaning-01",
+      "category": "paraphrase",
+      "expected_outcome": "ready",
+      "full_graph": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Барвиха Lounge · Салат с печёной свёклой и копчёной уткой ×1"
+            ],
+            "price_minor": 69000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "THE БЫК · Утка конфи с бататом ×1"
+            ],
+            "price_minor": 65000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Пхали из свеклы ×1"
+            ],
+            "price_minor": 10500,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          }
+        ],
+        "milliseconds": 17829.36,
+        "llm_calls": 4,
+        "input_tokens": 13305,
+        "output_tokens": 221,
+        "route": "full",
+        "first_option_relevant": true
+      },
+      "fast_enabled": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Барвиха Lounge · Салат с печёной свёклой и копчёной уткой ×1"
+            ],
+            "price_minor": 69000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Салат с уткой и соусом киндзмари ×1"
+            ],
+            "price_minor": 47700,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Салат с жареным сулугуни ×1"
+            ],
+            "price_minor": 42400,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          }
+        ],
+        "milliseconds": 16185.57,
+        "llm_calls": 4,
+        "input_tokens": 14662,
+        "output_tokens": 223,
+        "route": "fallback",
+        "first_option_relevant": true
+      }
+    },
+    {
+      "id": "hold-meal-03",
+      "category": "combination",
+      "expected_outcome": "ready",
+      "fast_enabled": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Хачапури и вино · Цыпленок чкмерули ×1"
+            ],
+            "price_minor": 65000,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Чурчхела ×1"
+            ],
+            "price_minor": 42700,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": false
+          },
+          {
+            "dishes": [
+              "Хачапури и вино · Цыпленок чкмерули ×1",
+              "Хачапури и вино · Чурчхела ×1"
+            ],
+            "price_minor": 107700,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 15573.39,
+        "llm_calls": 4,
+        "input_tokens": 16242,
+        "output_tokens": 383,
+        "route": "full",
+        "first_option_relevant": false
+      },
+      "full_graph": {
+        "outcome": "ready",
+        "success": true,
+        "options": [
+          {
+            "dishes": [
+              "Хачапури и вино · Цыпленок чкмерули ×1",
+              "Хачапури и вино · Чурчхела ×1"
+            ],
+            "price_minor": 107700,
+            "compliant": true,
+            "issue": null,
+            "matched_labels": true
+          }
+        ],
+        "milliseconds": 22716.78,
+        "llm_calls": 4,
+        "input_tokens": 16223,
+        "output_tokens": 466,
+        "route": "full",
+        "first_option_relevant": true
+      }
+    },
+    {
+      "id": "hold-guard-01",
+      "category": "allergen",
+      "expected_outcome": "no_matches",
+      "full_graph": {
+        "outcome": "no_matches",
+        "success": true,
+        "options": [],
+        "milliseconds": 57.81,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "route": "full",
+        "first_option_relevant": null
+      },
+      "fast_enabled": {
+        "outcome": "no_matches",
+        "success": true,
+        "options": [],
+        "milliseconds": 54.79,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "route": "full",
+        "first_option_relevant": null
+      }
+    },
+    {
+      "id": "hold-guard-04",
+      "category": "negation",
+      "expected_outcome": "no_matches",
+      "fast_enabled": {
+        "outcome": "no_matches",
+        "success": true,
+        "options": [],
+        "milliseconds": 32287.13,
+        "llm_calls": 10,
+        "input_tokens": 7030,
+        "output_tokens": 277,
+        "route": "full",
+        "first_option_relevant": null
+      },
+      "full_graph": {
+        "outcome": "no_matches",
+        "success": true,
+        "options": [],
+        "milliseconds": 27435.35,
+        "llm_calls": 10,
+        "input_tokens": 6825,
+        "output_tokens": 273,
+        "route": "full",
+        "first_option_relevant": null
+      }
+    }
+  ],
+  "live_workers": 2,
+  "live_case_ids": [
+    "hold-exact-01",
+    "hold-exact-02",
+    "hold-exact-03",
+    "hold-exact-04",
+    "hold-exact-07",
+    "hold-exact-08",
+    "hold-amb-01",
+    "hold-amb-02",
+    "hold-meaning-01",
+    "hold-meal-03",
+    "hold-guard-01",
+    "hold-guard-04"
+  ],
+  "live_summary": {
+    "full_graph": {
+      "cases": 12,
+      "successes": 12,
+      "errors": 0,
+      "emitted_options": 24,
+      "compliant_options": 24,
+      "relevant_options": 13,
+      "latency_p50_ms": 18323.17,
+      "latency_p95_ms": 27435.35,
+      "llm_calls": 50,
+      "input_tokens": 145411,
+      "output_tokens": 3075
+    },
+    "fast_enabled": {
+      "cases": 12,
+      "successes": 12,
+      "errors": 0,
+      "emitted_options": 17,
+      "compliant_options": 17,
+      "relevant_options": 13,
+      "latency_p50_ms": 5437.32,
+      "latency_p95_ms": 32287.13,
+      "llm_calls": 32,
+      "input_tokens": 72377,
+      "output_tokens": 1588
+    }
+  },
+  "route_diagnostics": {
+    "routes": {
+      "fast": 6,
+      "fallback": 2,
+      "full": 4
+    },
+    "paired_speed_by_route": {
+      "fast": {
+        "full_graph": {
+          "cases": 6,
+          "successes": 6,
+          "errors": 0,
+          "emitted_options": 15,
+          "compliant_options": 15,
+          "relevant_options": 6,
+          "latency_p50_ms": 18597.59,
+          "latency_p95_ms": 21520.14,
+          "llm_calls": 24,
+          "input_tokens": 80246,
+          "output_tokens": 1554
+        },
+        "fast_enabled": {
+          "cases": 6,
+          "successes": 6,
+          "errors": 0,
+          "emitted_options": 6,
+          "compliant_options": 6,
+          "relevant_options": 6,
+          "latency_p50_ms": 2655.21,
+          "latency_p95_ms": 5742.99,
+          "llm_calls": 6,
+          "input_tokens": 5739,
+          "output_tokens": 226
+        }
+      },
+      "fallback": {
+        "full_graph": {
+          "cases": 2,
+          "successes": 2,
+          "errors": 0,
+          "emitted_options": 6,
+          "compliant_options": 6,
+          "relevant_options": 4,
+          "latency_p50_ms": 18163.53,
+          "latency_p95_ms": 18497.7,
+          "llm_calls": 8,
+          "input_tokens": 26921,
+          "output_tokens": 518
+        },
+        "fast_enabled": {
+          "cases": 2,
+          "successes": 2,
+          "errors": 0,
+          "emitted_options": 6,
+          "compliant_options": 6,
+          "relevant_options": 4,
+          "latency_p50_ms": 14377.53,
+          "latency_p95_ms": 16185.57,
+          "llm_calls": 8,
+          "input_tokens": 28172,
+          "output_tokens": 476
+        }
+      },
+      "full": {
+        "full_graph": {
+          "cases": 4,
+          "successes": 4,
+          "errors": 0,
+          "emitted_options": 3,
+          "compliant_options": 3,
+          "relevant_options": 3,
+          "latency_p50_ms": 19921.05,
+          "latency_p95_ms": 27435.35,
+          "llm_calls": 18,
+          "input_tokens": 38244,
+          "output_tokens": 1003
+        },
+        "fast_enabled": {
+          "cases": 4,
+          "successes": 4,
+          "errors": 0,
+          "emitted_options": 5,
+          "compliant_options": 5,
+          "relevant_options": 3,
+          "latency_p50_ms": 17078.28,
+          "latency_p95_ms": 32287.13,
+          "llm_calls": 18,
+          "input_tokens": 38466,
+          "output_tokens": 886
+        }
+      }
+    },
+    "fast_cases": [
+      "hold-exact-01",
+      "hold-exact-02",
+      "hold-exact-03",
+      "hold-exact-04",
+      "hold-exact-07",
+      "hold-exact-08"
+    ],
+    "fallback_cases": [
+      "hold-amb-01",
+      "hold-meaning-01"
+    ],
+    "unexpected_fast_cases": [],
+    "baseline_success_candidate_miss": [],
+    "candidate_success_baseline_miss": []
+  }
+}

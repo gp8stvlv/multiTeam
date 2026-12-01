@@ -108,6 +108,7 @@ public struct Restaurant: Decodable, Identifiable, Sendable {
     public var rating: Double?
     public var distanceM: Double?
     public var reviewCount: Int
+    public var activeMenuVersionId: String?
 }
 
 public struct NutritionNumbers: Codable, Sendable {

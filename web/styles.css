@@ -71,5 +71,8 @@
 .admin-warning{font-size:11px;color:#956d3c;background:#fff8e9;padding:10px;border-radius:8px;margin-top:12px}
 .admin-card #admin-status{margin-top:18px;overflow-wrap:anywhere}
 .muted{color:#8a9e90;font-weight:400}
+.footer{flex-wrap:wrap;gap:6px 12px}
+.footer a,.restaurant-map-link{text-decoration:underline}
+.restaurant-map-link{display:inline-block;margin-top:8px;color:#3b7d4b;font-size:11px}
 @media(max-width:780px){.admin-grid{grid-template-columns:1fr}.admin-item-fields{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.admin-fields,.admin-item-fields{grid-template-columns:1fr}}

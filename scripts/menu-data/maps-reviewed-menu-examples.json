@@ -1,0 +1,95 @@
+[
+  {
+    "name": "AVA",
+    "address": "Москва, адрес на карте не указан",
+    "location": {
+      "latitude": 55.7627947,
+      "longitude": 37.5947911
+    },
+    "cuisines": [],
+    "website": "http://ava.rest/",
+    "source_url": "https://pinskiy.co/uploads/ava-menu.pdf",
+    "source_file": "ava-main-page-4.pdf",
+    "source_kind": "pdf",
+    "items": [
+      {
+        "source_page": 1,
+        "name": "Гребешок с томатами и трюфелем",
+        "price_minor": 88000
+      },
+      {
+        "source_page": 1,
+        "name": "Крудо из сибаса с авокадо и томатом",
+        "price_minor": 89000
+      },
+      {
+        "source_page": 1,
+        "name": "Тартар из лосося с имбирным соусом",
+        "price_minor": 99000
+      },
+      {
+        "source_page": 1,
+        "name": "Лепёшка с бри и трюфелем",
+        "price_minor": 79000
+      },
+      {
+        "source_page": 1,
+        "name": "Страчателла с томатами",
+        "price_minor": 89000
+      },
+      {
+        "source_page": 1,
+        "name": "Баклажан гриль с томатом и сыром фета",
+        "price_minor": 87000
+      }
+    ]
+  },
+  {
+    "name": "Magritte",
+    "address": "Москва, улица Варварка, 14",
+    "location": {
+      "latitude": 55.7522192,
+      "longitude": 37.6323125
+    },
+    "cuisines": [
+      "european",
+      "mediterranean"
+    ],
+    "website": "https://magritte.rest",
+    "source_url": "https://magritte.rest/uploads/2026.11.27-magritte-menu.pdf",
+    "source_file": "magritte.pdf",
+    "source_kind": "pdf",
+    "items": [
+      {
+        "source_page": 2,
+        "name": "Тартар из дорадо с томатами",
+        "price_minor": 210000
+      },
+      {
+        "source_page": 2,
+        "name": "Паштет из куриной печени",
+        "price_minor": 85000
+      },
+      {
+        "source_page": 2,
+        "name": "Буррата с томатами",
+        "price_minor": 160000
+      },
+      {
+        "source_page": 3,
+        "name": "Луковый суп",
+        "price_minor": 180000
+      },
+      {
+        "source_page": 3,
+        "name": "Чечевичный крем-суп",
+        "price_minor": 100000
+      },
+      {
+        "source_page": 4,
+        "name": "Лазанья",
+        "price_minor": 185000
+      }
+    ]
+  }
+]

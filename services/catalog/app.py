@@ -10,13 +10,14 @@ import httpx
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, Response, UploadFile
 from fastapi.responses import StreamingResponse
 from sqlalchemy import func, select
+from starlette.concurrency import run_in_threadpool
 
 from services.common.db import make_database
 from services.common.errors import install_error_handlers
 from services.common.openapi import install_gateway_security_schema
 from services.common.security import Principal, current_user, require_admin, require_internal
 
-from .core import CatalogWorker, initialize, item_view, menu_view, publish, replace_draft, restaurant_view, semantic_search
+from .core import CatalogWorker, initialize, item_view, menu_view, publish, replace_draft, restaurant_ratings, restaurant_view, semantic_search
 from .embeddings import configured_encoder
 from .extraction import MAX_BYTES, validate_file
 from .models import DishRow, EvidenceRow, ImportRow, MenuItemRow, MenuVersionRow, RestaurantRow, ReviewRow
@@ -108,14 +109,18 @@ def create_app(database=None, encoder=None, profile_loader=None, *, seed=True, s
         latitude: float | None = Query(None, ge=-90, le=90), longitude: float | None = Query(None, ge=-180, le=180),
         radius_m: int | None = Query(None, ge=100, le=100000), cuisine: str | None = None,
         sort: str = Query("name", pattern="^(name|rating|distance)$"),
-        principal: Principal = Depends(current_user), session=Depends(get_session)):
+        principal: Principal = Depends(current_user)):
         if (latitude is None) != (longitude is None):
             raise HTTPException(422, "Latitude and longitude must be supplied together")
         if (radius_m is not None or sort == "distance") and latitude is None:
             raise HTTPException(422, "Radius and distance sorting require coordinates")
         near = Point(latitude=latitude, longitude=longitude) if latitude is not None else None
-        rows = session.scalars(select(RestaurantRow).where(RestaurantRow.active.is_(True))).all()
-        views = [restaurant_view(session, x, near) for x in rows if cuisine is None or cuisine in x.cuisines]
+        # Return the connection before FastAPI queues response serialization on the same thread pool.
+        with session_factory() as session:
+            rows = [row for row in session.scalars(select(RestaurantRow).where(RestaurantRow.active.is_(True)))
+                    if cuisine is None or cuisine in row.cuisines]
+            ratings = restaurant_ratings(session, [row.id for row in rows])
+            views = [restaurant_view(session, row, near, rating_stats=ratings.get(row.id, (None, 0))) for row in rows]
         if radius_m is not None:
             views = [x for x in views if x.distance_m <= radius_m]
         views.sort(key=lambda x: x.distance_m if sort == "distance" else (-(x.rating or 0) if sort == "rating" else x.name))
@@ -197,13 +202,16 @@ def create_app(database=None, encoder=None, profile_loader=None, *, seed=True, s
 
     @application.post("/api/v1/search", response_model=SearchResponse, tags=["Search"])
     async def search(data: SearchRequest, authorization: str | None = Header(None),
-        principal: Principal = Depends(current_user), session=Depends(get_session)):
+        principal: Principal = Depends(current_user)):
         if start_worker and not worker.ready:
             raise HTTPException(503, "Semantic index is initializing; retry shortly")
         profile = await profile_loader(authorization)
         allergies = [x["code"] for x in profile.get("allergies", [])]
         data.constraints.excluded_allergen_codes = list(dict.fromkeys(data.constraints.excluded_allergen_codes + allergies))
-        return semantic_search(session, data, encoder)
+        def search_catalog():
+            with session_factory() as session:
+                return semantic_search(session, data, encoder)
+        return await run_in_threadpool(search_catalog)
 
     @application.post("/api/v1/menu-imports", response_model=MenuImport, status_code=202, tags=["Menu administration"])
     async def upload_menu(response: Response, restaurant_id: UUID = Form(...), source_kind: str = Form(...), file: UploadFile = File(...),

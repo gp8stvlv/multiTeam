@@ -1,0 +1,18 @@
+{
+  "langfuse_version": "4.90.0",
+  "scope": "single real GLM recommendation; LangGraph with local Catalog and Users; private local Langfuse",
+  "observations_api_http": 200,
+  "observations": {"AGENT": 7, "CHAIN": 1, "GENERATION": 4, "GUARDRAIL": 1},
+  "model": "glm-5.3-flash",
+  "outcome": "ready",
+  "processing_ms": 17976,
+  "input_tokens": 19434,
+  "output_tokens": 193,
+  "llm_calls": 4,
+  "generations": {
+    "coordinator": {"input": 1404, "output": 25},
+    "search": {"input": 5756, "output": 11},
+    "nutrition": {"input": 5791, "output": 117},
+    "planner": {"input": 6483, "output": 40}
+  }
+}

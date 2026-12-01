@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 from uuid import uuid4
-from sqlalchemy import String, DateTime, Integer, JSON, UniqueConstraint
+from sqlalchemy import String, DateTime, Index, Integer, JSON, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -29,6 +29,9 @@ class RequestRow(Base):
     lease_owner: Mapped[str | None] = mapped_column(String(36), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+queue_order_index = Index("ix_recommendation_requests_status_created", RequestRow.status, RequestRow.created_at)
 
 
 class TraceRow(Base):

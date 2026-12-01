@@ -1,0 +1,12 @@
+{
+  "iterations": 50,
+  "restaurants": 5,
+  "menu_items": 60,
+  "revision_config": {
+    "code_revision": "43563678008e2f01117116db712930459612187cc0af71e74c1472a6da96b01a",
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "embedding_provider": "fastembed"
+  },
+  "full_sha256": {"p50_ms": 18.929, "p95_ms": 28.216},
+  "transaction_counter": {"p50_ms": 0.532, "p95_ms": 0.913}
+}

@@ -40,7 +40,8 @@
       </header>
 
       <main id="page-content">
-        <div class="auth-banner hidden" id="auth-banner"><span>Нужен вход</span> Введите командный API-токен и войдите, чтобы открыть каталог. <button data-open-auth>Войти →</button></div>
+        <p class="auth-banner hidden" id="sample-catalog-notice">Локальный режим может показывать учебные меню и приблизительные КБЖУ.</p>
+        <div class="auth-banner hidden" id="auth-banner"><span>Нужен вход</span> <span id="auth-banner-note">Введите командный API-токен и войдите, чтобы открыть каталог.</span> <button data-open-auth>Войти →</button></div>
         <section class="page active" id="page-home" aria-labelledby="home-title">
           <div class="hero">
             <div class="hero-copy">
@@ -111,11 +112,11 @@
           <div id="admin-draft" class="admin-draft hidden"></div>
         </section>
       </main>
-      <footer class="footer"><span>ГастроГид · веб-клиент</span><span id="footer-source">Данные загружаются из API</span></footer>
+      <footer class="footer"><span>ГастроГид · веб-клиент</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Данные карт © OpenStreetMap contributors</a><span id="footer-source">Данные загружаются из API</span></footer>
     </div>
   </div>
 
-  <div class="modal-backdrop hidden" id="auth-modal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button class="modal-close" data-close="auth-modal" aria-label="Закрыть">×</button><span class="section-kicker">ЛИЧНЫЙ КАБИНЕТ</span><h2 id="auth-title">Войти в ГастроГид</h2><p>Командный API-токен открывает доступ к серверу; email и пароль — к вашему аккаунту.</p><div class="auth-tabs"><button class="active" data-auth-mode="login">Вход</button><button data-auth-mode="register">Регистрация</button></div><form id="auth-form"><label for="auth-api-key">Командный API-токен</label><input id="auth-api-key" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Введите токен команды"><label for="auth-email">Email</label><input id="auth-email" type="email" required autocomplete="email" placeholder="name@example.com"><label for="auth-password">Пароль</label><input id="auth-password" type="password" required minlength="1" autocomplete="current-password" placeholder="Пароль аккаунта"><p class="form-help">Токен передаётся с каждым запросом к API. Токен и JWT остаются в памяти вкладки до выхода или закрытия.</p><p class="form-error hidden" id="auth-error"></p><button type="submit" class="primary-button" id="auth-submit">Войти</button></form></div></div>
+  <div class="modal-backdrop hidden" id="auth-modal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button class="modal-close" data-close="auth-modal" aria-label="Закрыть">×</button><span class="section-kicker">ЛИЧНЫЙ КАБИНЕТ</span><h2 id="auth-title">Войти в ГастроГид</h2><p id="auth-description">Командный API-токен открывает доступ к серверу; email и пароль — к вашему аккаунту.</p><div class="auth-tabs"><button class="active" data-auth-mode="login">Вход</button><button data-auth-mode="register">Регистрация</button></div><form id="auth-form"><label for="auth-api-key">Командный API-токен</label><input id="auth-api-key" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Введите токен команды"><label for="auth-email">Email</label><input id="auth-email" type="email" required autocomplete="email" placeholder="name@example.com"><label for="auth-password">Пароль</label><input id="auth-password" type="password" required minlength="1" autocomplete="current-password" placeholder="Пароль аккаунта"><p class="form-help" id="team-key-help">Токен передаётся с каждым запросом к API. Токен и JWT остаются в памяти вкладки до выхода или закрытия.</p><p class="form-error hidden" id="auth-error"></p><button type="submit" class="primary-button" id="auth-submit">Войти</button></form></div></div>
   <div class="toast hidden" id="toast" role="status"></div>
 </body>
 </html>

@@ -18,6 +18,29 @@ const icons = ['🥟', '🥗', '🍔', '🍜', '🍝', '🍽️'];
 const today = () => { const date = new Date(); return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; };
 
 class ApiError extends Error { constructor(message, status = 0) { super(message); this.status = status; } }
+let webConfig = { team_api_key_required: true, show_sample_catalog: false };
+const webConfigReady = (async () => {
+  try {
+    const response = await fetch('/app/config.json', { signal: AbortSignal.timeout(3000) });
+    if (response.ok) {
+      const config = await response.json();
+      if (config.team_api_key_required === false && config.show_sample_catalog === true) webConfig = config;
+    }
+  } catch { /* Fall back to the access rules of the public site. */ }
+  const requiresKey = webConfig.team_api_key_required;
+  $('#auth-api-key').required = requiresKey;
+  for (const selector of ['[for="auth-api-key"]', '#auth-api-key', '#team-key-help']) {
+    $(selector).classList.toggle('hidden', !requiresKey);
+  }
+  $('#auth-description').textContent = requiresKey
+    ? 'Командный API-токен открывает доступ к серверу; email и пароль — к вашему аккаунту.'
+    : 'Войдите или зарегистрируйтесь, чтобы попробовать локальный каталог.';
+  $('#auth-banner-note').textContent = requiresKey
+    ? 'Введите командный API-токен и войдите, чтобы открыть каталог.'
+    : 'Войдите, чтобы открыть каталог.';
+  $('#sample-catalog-notice').classList.toggle('hidden', !webConfig.show_sample_catalog);
+})();
+
 async function api(path, { method = 'GET', body, headers = {}, signal } = {}) {
   const url = `${API_BASE}${path}`;
   const requestHeaders = { Accept: 'application/json', ...headers };
@@ -98,11 +121,12 @@ function showPage(page) {
   if (page === 'admin') renderAdminRestaurants();
 }
 function renderRestaurants() {
-  const cards = state.restaurants.map((restaurant, index) => `<button class="restaurant-card" data-restaurant="${escapeHtml(restaurant.id)}"><div class="restaurant-visual"><span>${restaurant.icon || icons[index % icons.length]}</span></div><div class="restaurant-body"><div class="restaurant-meta">${escapeHtml(cuisine[restaurant.cuisines?.[0]] || restaurant.cuisines?.[0] || 'Ресторан')}</div><h3>${escapeHtml(restaurant.name)}</h3><p>${escapeHtml(restaurant.address)}</p><div class="restaurant-foot"><span>Смотреть меню</span><strong>Открыть ↗</strong></div></div></button>`);
+  const cards = state.restaurants.map((restaurant, index) => `<button class="restaurant-card" data-restaurant="${escapeHtml(restaurant.id)}"><div class="restaurant-visual"><span>${restaurant.icon || icons[index % icons.length]}</span></div><div class="restaurant-body"><div class="restaurant-meta">${escapeHtml(cuisine[restaurant.cuisines?.[0]] || restaurant.cuisines?.[0] || 'Ресторан')}</div><h3>${escapeHtml(restaurant.name)}</h3><p>${escapeHtml(restaurant.address)}</p><div class="restaurant-foot"><span>${restaurant.active_menu_version_id ? 'Смотреть меню' : 'Меню пока нет'}</span><strong>Открыть ↗</strong></div></div></button>`);
   const noReal = state.demo
     ? empty('Каталог пока не загружен', state.authRequired ? 'Войдите, чтобы получить данные из API.' : 'Проверьте подключение к API.')
     : empty('Ресторанов пока нет', 'Каталог ещё не наполнен.');
-  $('#home-restaurants').innerHTML = cards.slice(0, 3).join('') || noReal;
+  $('#home-restaurants').innerHTML = cards.filter((_, index) => state.restaurants[index].active_menu_version_id).slice(0, 3).join('')
+    || cards.slice(0, 3).join('') || noReal;
   $('#all-restaurants').innerHTML = cards.join('') || noReal;
 }
 async function loadRestaurants() {
@@ -116,7 +140,7 @@ async function loadRestaurants() {
       restaurants.push(...page.items);
     }
     state.demoCount = restaurants.filter((restaurant) => restaurant.is_demo).length;
-    state.restaurants = restaurants.filter((restaurant) => !restaurant.is_demo);
+    state.restaurants = restaurants.filter((restaurant) => webConfig.show_sample_catalog || !restaurant.is_demo);
     state.restaurantTotal = total;
     state.demo = false; state.authRequired = false; setConnection('online');
     state.menuItems = []; $('#menu-section').classList.add('hidden');
@@ -149,11 +173,21 @@ async function openRestaurant(id) {
   const restaurant = state.restaurants.find((item) => item.id === id); if (!restaurant) return;
   showPage('restaurants');
   const section = $('#menu-section'); section.classList.remove('hidden');
+  const { latitude, longitude } = restaurant.location || {};
+  const mapUrl = Number.isFinite(latitude) && Number.isFinite(longitude)
+    ? `https://www.openstreetmap.org/?mlat=${latitude}&amp;mlon=${longitude}#map=18/${latitude}/${longitude}` : '';
+  const header = `<div class="menu-header"><div><span class="section-kicker">РЕСТОРАН</span><h2>${escapeHtml(restaurant.name)}</h2><p>${escapeHtml(restaurant.address)}</p>${mapUrl ? `<a class="restaurant-map-link" href="${mapUrl}" target="_blank" rel="noopener noreferrer">Открыть на карте ↗</a>` : ''}</div><button class="outline-button" id="close-menu">Закрыть ×</button></div>`;
+  state.menuItems = [];
+  if (!restaurant.active_menu_version_id) {
+    section.innerHTML = `${header}<div class="menu-list">${empty('Меню пока нет', 'Блюда появятся после проверки и публикации меню.')}</div>`;
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
   section.innerHTML = '<div class="notice-box">Загружаем меню…</div>';
   try {
     const data = await api(`/restaurants/${encodeURIComponent(id)}/menu`);
     state.menuItems = data.items || [];
-    section.innerHTML = `<div class="menu-header"><div><span class="section-kicker">МЕНЮ РЕСТОРАНА</span><h2>${escapeHtml(restaurant.name)}</h2><p>${escapeHtml(restaurant.address)}</p></div><button class="outline-button" id="close-menu">Закрыть ×</button></div><div class="menu-list">${state.menuItems.length ? state.menuItems.map((item) => renderMenuItem({ ...item, is_demo: restaurant.is_demo })).join('') : empty('Меню ещё нет', 'У этого ресторана пока нет опубликованного меню.')}</div>`;
+    section.innerHTML = `${header}<div class="menu-list">${state.menuItems.length ? state.menuItems.map((item) => renderMenuItem({ ...item, is_demo: restaurant.is_demo })).join('') : empty('Меню ещё нет', 'У этого ресторана пока нет опубликованного меню.')}</div>`;
   } catch (error) { section.innerHTML = errorBox(error.message); }
   section.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -332,7 +366,7 @@ function renderRun(run) {
   const warnings = result.warnings?.length ? `<div class="result-warnings">${result.warnings.map(escapeHtml).join(' · ')}</div>` : '';
   if (result.outcome === 'needs_clarification') return `${warnings}${empty('Нужно уточнение', result.clarifications?.map((item) => item.question || item.prompt || JSON.stringify(item)).join(' ') || 'Уточните запрос и попробуйте снова.')}`;
   if (result.outcome === 'no_matches') return `${warnings}${empty('Подходящих вариантов нет', 'Попробуйте ослабить ограничения.')}`;
-  const options = (result.options || []).filter((option) => !option.restaurant?.is_demo);
+  const options = (result.options || []).filter((option) => webConfig.show_sample_catalog || !option.restaurant?.is_demo);
   if (!options.length) return `${warnings}${empty('Реальных вариантов нет', 'В текущем каталоге не нашлось подходящих блюд из настоящих меню.')}`;
   return `${warnings}<p class="result-info">${options.length} вариантов · проверенные блюда из меню</p>${options.map((option) => `<article class="option-card"><div class="option-top"><div><span class="section-kicker">ВАРИАНТ ${escapeHtml(option.rank)}</span><h3>${escapeHtml(option.restaurant?.name || 'Ресторан')}</h3></div><span class="option-price">${escapeHtml(money(option.total_price_minor, option.currency || 'RUB'))}</span></div><p>${escapeHtml(option.restaurant?.address || '')}</p><ul>${(option.items || []).map((item) => `<li><span>${escapeHtml(item.name)} · ${escapeHtml(item.portions)} порц.</span>${feedbackButtons(item.dish_id, item.name)}</li>`).join('')}</ul><p>${escapeHtml((option.reasons || []).join(' · '))}</p><p>${escapeHtml(totalNutritionText(option.nutrition))}</p>${option.warnings?.length ? `<div class="result-warnings">${option.warnings.map(escapeHtml).join(' · ')}</div>` : ''}</article>`).join('')}`;
 }
@@ -407,7 +441,7 @@ async function search(event) {
     } else {
       const result = await api('/search', { method: 'POST', signal: controller.signal, body: { query, constraints: limits, limit: 12 } });
       if (state.pollId !== requestId) return;
-      showResults(`${result.warnings?.length ? `<div class="result-warnings">${result.warnings.map(escapeHtml).join(' · ')}</div>` : ''}${renderHits((result.items || []).filter((hit) => !hit.restaurant?.is_demo && !hit.item?.is_demo))}`, false);
+      showResults(`${result.warnings?.length ? `<div class="result-warnings">${result.warnings.map(escapeHtml).join(' · ')}</div>` : ''}${renderHits((result.items || []).filter((hit) => webConfig.show_sample_catalog || (!hit.restaurant?.is_demo && !hit.item?.is_demo)))}`, false);
     }
   } catch (error) { if (state.pollId === requestId) showResults(errorBox(error.message), false); }
   finally {
@@ -494,9 +528,10 @@ async function auth(event) {
   event.preventDefault(); const button = $('#auth-submit'); const errorBoxElement = $('#auth-error');
   errorBoxElement.classList.add('hidden'); button.disabled = true;
   try {
+    await webConfigReady;
     const email = $('#auth-email').value.trim(); const password = $('#auth-password').value;
     const apiKey = $('#auth-api-key').value.trim();
-    if (!apiKey) throw new ApiError('Введите командный API-токен.');
+    if (webConfig.team_api_key_required && !apiKey) throw new ApiError('Введите командный API-токен.');
     state.apiKey = apiKey;
     const result = await api(`/auth/${state.authMode}`, { method: 'POST', body: { email, password } });
     cancelSearch();

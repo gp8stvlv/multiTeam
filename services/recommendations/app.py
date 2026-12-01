@@ -16,14 +16,23 @@ from services.common.db import make_database
 from services.common.errors import install_error_handlers
 from services.common.openapi import install_gateway_security_schema
 from services.common.security import Principal, current_user, require_admin, create_access_token, auth_secret
-from services.recommendations.models import Base, RequestRow, TraceRow, FeedRow, now
+from services.recommendations.models import Base, RequestRow, TraceRow, FeedRow, now, queue_order_index
 from services.recommendations.schemas import RecommendationCreate, RecommendationRun, RecommendationResult, TraceResponse, FeedPage, FeedItem, FeedPatch
 from services.recommendations.graph import RecommendationGraph, PipelineError
 from services.recommendations.cache import RecommendationCache
 from services.recommendations.provider import provider_configured, ProviderNotConfigured
+from services.recommendations.telemetry import LangfuseExporter
 
 engine, Session = make_database("RECOMMENDATIONS_DATABASE_URL", "data/recommendations.db")
 logger = logging.getLogger(__name__)
+ACTIVE_STATUSES = ("queued", "running")
+
+
+def bounded_setting(name, default, upper):
+    value = int(os.getenv(name, str(default)))
+    if not 1 <= value <= upper:
+        raise ValueError(f"{name} must be between 1 and {upper}")
+    return value
 
 
 def digest(payload):
@@ -49,14 +58,23 @@ def owned(session, request_id, user_id):
 def enqueue(user_id, payload, key, trigger="manual", context=None):
     payload_hash = digest(payload)
     with Session() as session:
+        if session.get_bind().dialect.name == "postgresql":
+            # The count and insert share a transaction across API processes.
+            session.execute(text("SELECT pg_advisory_xact_lock(20784, 1)"))
+        else:
+            session.execute(text("BEGIN IMMEDIATE"))
         previous = session.scalar(select(RequestRow).where(RequestRow.user_id == user_id, RequestRow.idempotency_key == key))
         if previous:
             if previous.payload_hash != payload_hash:
                 raise HTTPException(409, "Idempotency-Key was used with a different request")
             return serialize(previous)
-        active = session.scalar(select(func.count()).select_from(RequestRow).where(RequestRow.user_id == user_id, RequestRow.status.in_(["queued", "running"])))
+        active_query = select(func.count()).select_from(RequestRow).where(RequestRow.status.in_(ACTIVE_STATUSES))
+        active = session.scalar(active_query.where(RequestRow.user_id == user_id))
         if active >= 2:
-            raise HTTPException(429, "Wait for your existing recommendations to finish")
+            raise HTTPException(429, "Wait for your existing recommendations to finish", headers={"Retry-After": "2"})
+        if session.scalar(active_query) >= bounded_setting("RECOMMENDATIONS_MAX_ACTIVE", 256, 10_000):
+            raise HTTPException(429, {"code": "recommendation_queue_full", "message": "Очередь занята. Попробуйте позже."},
+                                headers={"Retry-After": "5"})
         row = RequestRow(user_id=user_id, idempotency_key=key, payload_hash=payload_hash, payload=payload,
                          trigger=trigger, context=context)
         session.add(row)
@@ -81,7 +99,10 @@ def claim_job():
         session.execute(update(RequestRow).where(RequestRow.status == "running", RequestRow.updated_at < cutoff,
                                                 RequestRow.attempts >= 3).values(status="failed", lease_owner=None,
             error={"code": "worker_retries_exhausted", "message": "Recommendation worker repeatedly stopped", "request_id": str(uuid4()), "details": {}}, updated_at=now()))
-        row = session.scalar(select(RequestRow).where(RequestRow.status == "queued").order_by(RequestRow.created_at).limit(1))
+        query = select(RequestRow).where(RequestRow.status == "queued").order_by(RequestRow.created_at).limit(1)
+        if session.get_bind().dialect.name == "postgresql":
+            query = query.with_for_update(skip_locked=True)
+        row = session.scalar(query)
         if row is None:
             session.commit()
             return None
@@ -90,8 +111,7 @@ def claim_job():
         session.commit()
         if changed.rowcount != 1:
             return None
-        session.refresh(row)
-        return row.id, row.user_id, row.payload, row.context, lease
+        return row.id, row.user_id, row.payload, row.context, lease, row.trigger, row.created_at
 
 
 async def heartbeat(request_id, lease):
@@ -103,29 +123,44 @@ async def heartbeat(request_id, lease):
             session.commit()
 
 
-async def worker():
+async def worker(telemetry: LangfuseExporter | None = None, concurrency: int | None = None):
+    slots = concurrency or bounded_setting("RECOMMENDATIONS_CONCURRENCY", 2, 16)
     cache = RecommendationCache()
+    limits = httpx.Limits(max_connections=max(16, slots * 6), max_keepalive_connections=max(8, slots * 3))
+    async with httpx.AsyncClient(timeout=30, limits=limits) as client:
+        async with asyncio.TaskGroup() as group:
+            for _ in range(slots):
+                group.create_task(worker_slot(cache, client, telemetry))
+
+
+async def worker_slot(cache, client, telemetry):
     while True:
         try:
             job = claim_job()
             if not job:
                 await asyncio.sleep(1)
                 continue
-            request_id, user_id, payload, context, lease = job
+            request_id, user_id, payload, context, lease, trigger, queued_at = job
+            observation = telemetry.start(request_id, trigger, queued_at, now()) if telemetry else None
             pulse = asyncio.create_task(heartbeat(request_id, lease))
             def trace(record):
                 with Session() as session:
                     session.add(TraceRow(request_id=request_id, data=record))
                     session.commit()
+                if observation:
+                    observation.step(record)
             try:
                 token = create_access_token(Principal(user_id), lifetime_seconds=1800)
-                result = await asyncio.wait_for(RecommendationGraph(token, trace, cache=cache, user_id=user_id)
+                graph_kwargs = {"observe_call": observation.model_call} if observation else {}
+                result = await asyncio.wait_for(RecommendationGraph(token, trace, client=client, cache=cache, user_id=user_id, **graph_kwargs)
                     .run(RecommendationCreate.model_validate(payload), context), timeout=600)
                 result = RecommendationResult.model_validate(result).model_dump(mode="json")
                 with Session() as session:
                     session.execute(update(RequestRow).where(RequestRow.id == request_id, RequestRow.lease_owner == lease)
                                     .values(status="completed", result=result, error=None, updated_at=now(), lease_owner=None))
                     session.commit()
+                if observation:
+                    observation.finish(status="completed", outcome=result["outcome"])
             except asyncio.CancelledError:
                 with Session() as session:
                     session.execute(update(RequestRow).where(RequestRow.id == request_id, RequestRow.lease_owner == lease)
@@ -148,6 +183,8 @@ async def worker():
                                     .values(status="failed", result=None, lease_owner=None, updated_at=now(),
                                             error={"code": code, "message": message, "request_id": request_id, "details": {}}))
                     session.commit()
+                if observation:
+                    observation.finish(status="failed", error_code=code)
             finally:
                 pulse.cancel()
                 await asyncio.gather(pulse, return_exceptions=True)
@@ -211,14 +248,27 @@ async def scheduler():
 @asynccontextmanager
 async def lifespan(app):
     Base.metadata.create_all(engine)
+    queue_order_index.create(engine, checkfirst=True)
     tasks = []
+    telemetry = None
+    exporter_task = None
     if os.getenv("RECOMMENDATIONS_WORKER_ENABLED", "true").lower() == "true":
-        tasks = [asyncio.create_task(worker()), asyncio.create_task(scheduler())]
-    yield
-    for task in tasks:
-        task.cancel()
-    await asyncio.gather(*tasks, return_exceptions=True)
-    engine.dispose()
+        concurrency = bounded_setting("RECOMMENDATIONS_CONCURRENCY", 2, 16)
+        bounded_setting("RECOMMENDATIONS_MAX_ACTIVE", 256, 10_000)
+        telemetry = LangfuseExporter.from_env()
+        exporter_task = asyncio.create_task(telemetry.run()) if telemetry else None
+        tasks = [asyncio.create_task(worker(telemetry, concurrency)), asyncio.create_task(scheduler())]
+    try:
+        yield
+    finally:
+        for task in tasks:
+            task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
+        if exporter_task:
+            await telemetry.flush()
+            exporter_task.cancel()
+            await asyncio.gather(exporter_task, return_exceptions=True)
+        engine.dispose()
 
 
 app = FastAPI(title="ГастроГид — Recommendations", version="0.1.0", lifespan=lifespan)
@@ -248,13 +298,15 @@ def ready():
 def create_recommendation(body: RecommendationCreate, response: Response, principal: Principal = Depends(current_user),
                           idempotency_key: str = Header(alias="Idempotency-Key", min_length=8, max_length=128)):
     context = None
-    with Session() as session:
-        if body.context_request_id:
-            parent = owned(session, body.context_request_id, principal.id)
-            context = {"query": parent.payload["query"], "result": parent.result}
-        existing = session.scalar(select(RequestRow).where(RequestRow.user_id == principal.id, RequestRow.idempotency_key == idempotency_key))
-        if not existing and not provider_configured():
-            raise HTTPException(503, {"code": "llm_not_configured", "message": "Configure the GLM or OpenRouter provider"})
+    configured = provider_configured()
+    if body.context_request_id or not configured:
+        with Session() as session:
+            if body.context_request_id:
+                parent = owned(session, body.context_request_id, principal.id)
+                context = {"query": parent.payload["query"], "result": parent.result}
+            if not configured and session.scalar(select(RequestRow.id).where(RequestRow.user_id == principal.id,
+                    RequestRow.idempotency_key == idempotency_key)) is None:
+                raise HTTPException(503, {"code": "llm_not_configured", "message": "Configure the GLM or OpenRouter provider"})
     run = enqueue(principal.id, body.model_dump(mode="json"), idempotency_key, context=context)
     response.headers["Location"] = f"/api/v1/recommendations/{run.id}"
     response.headers["Retry-After"] = "2"

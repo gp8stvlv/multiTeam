@@ -143,8 +143,12 @@ def create_app() -> FastAPI:
                     db.flush()
                     db.add(ProfileRow(user_id=account.id))
                     db.commit()
-        yield
-        engine.dispose()
+        try:
+            async with httpx.AsyncClient(timeout=10, limits=httpx.Limits(max_connections=24, max_keepalive_connections=12)) as client:
+                application.state.service_client = client
+                yield
+        finally:
+            engine.dispose()
 
     application = FastAPI(
         title="ГастроГид — User & Nutrition Service", version="0.1.0", lifespan=lifespan,
@@ -185,8 +189,13 @@ def create_app() -> FastAPI:
         url = os.getenv(f"{service.upper()}_URL", f"http://{service}:" + ("8001" if service == "catalog" else "8003"))
         transport = getattr(application.state, f"{service}_transport", None)
         try:
-            async with httpx.AsyncClient(timeout=10, transport=transport) as client:
-                response = await client.get(url.rstrip("/") + path, headers={"Authorization": authorization})
+            target = url.rstrip("/") + path
+            headers = {"Authorization": authorization}
+            if transport is not None:
+                async with httpx.AsyncClient(timeout=10, transport=transport) as client:
+                    response = await client.get(target, headers=headers)
+            else:
+                response = await application.state.service_client.get(target, headers=headers)
         except httpx.HTTPError as exc:
             raise HTTPException(503, f"{service.title()} service unavailable") from exc
         if response.status_code == 404:

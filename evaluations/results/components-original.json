@@ -1,0 +1,2740 @@
+{
+  "started_at_utc": "2026-12-01T10:43:00.929748+00:00",
+  "catalog": {
+    "restaurants": 3,
+    "items": 209,
+    "menu_sha256": "233ca7450ada75df01fe164ca43643a4bfa0ecbbe7183dc88579670ae88840c6",
+    "nutrition_sha256": "b32c3a36a7735291100d7bcd1c0e67320e40705f7f401c476cb6ac1e09376528",
+    "kind": "historic_reviewed_snapshot"
+  },
+  "cases_sha256": "202d266fdbe4cbed500db00d38a3b4217315a7416be3aa48def316abd27148eb",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "retrieval_k": 5,
+  "source_tree_sha256": "3c3b0d5e7d32e81075408e88ba8c24e252ed468d9d34af6a5bcf3070929db9ef",
+  "git_head": "691918fbdd9de70c6f0eebc0cc2e79940809d21c",
+  "retrieval": [
+    {
+      "id": "exact-01",
+      "category": "literal",
+      "lexical": {
+        "milliseconds": 26.4503,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с вёшенками"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с бараниной"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с уткой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Мини хинкали с говяжьими щечками"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с растительным мясом"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 72.9467,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Мини хинкали с говяжьими щечками"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с вёшенками"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с бараниной"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с говядиной-свининой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с сулугуни"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 72.9467,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Мини хинкали с говяжьими щечками"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с вёшенками"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с бараниной"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с говядиной-свининой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с сулугуни"
+          }
+        ]
+      }
+    },
+    {
+      "id": "exact-02",
+      "category": "literal",
+      "lexical": {
+        "milliseconds": 23.642,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Тартар из тунца"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Тартар из говядины классический"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тартар из авокадо с креветками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тартар из говядины"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тартар из форели"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 64.7737,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Тартар из тунца"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тартар из форели"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Тартар из лосося"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Тартар из говядины классический"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тартар из говядины"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 64.7737,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Тартар из тунца"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тартар из форели"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Тартар из лосося"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Тартар из говядины классический"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тартар из говядины"
+          }
+        ]
+      }
+    },
+    {
+      "id": "exact-03",
+      "category": "literal",
+      "lexical": {
+        "milliseconds": 23.0567,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Пицца Маргарита"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Пицца Маргарита"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Пицца Четыре сыра"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Пицца Чоризо"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Пицца Пепперони халяль"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 64.5323,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Пицца Маргарита"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Пицца Маргарита"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Пицца Чоризо"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Пицца Халяль"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Пицца Сырная"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 64.5323,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Пицца Маргарита"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Пицца Маргарита"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Пицца Чоризо"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Пицца Халяль"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Пицца Сырная"
+          }
+        ]
+      }
+    },
+    {
+      "id": "exact-04",
+      "category": "literal",
+      "lexical": {
+        "milliseconds": 24.1804,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Панна-котта с клубничным соусом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырные палочки с брусничным соусом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Щёчки бычка с картофельным пюре и соусом коги"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Овощной сет с соусом"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Салат с уткой и соусом киндзмари"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 99.7477,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Панна-котта с клубничным соусом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырные палочки с брусничным соусом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Овощной сет с соусом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Брискет с картофельным пюре и соусом из тыквы"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Говяжьи рёбра копчёные с соусом из еловых шишек"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 99.7477,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Панна-котта с клубничным соусом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырные палочки с брусничным соусом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Овощной сет с соусом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Брискет с картофельным пюре и соусом из тыквы"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Говяжьи рёбра копчёные с соусом из еловых шишек"
+          }
+        ]
+      }
+    },
+    {
+      "id": "exact-05",
+      "category": "literal",
+      "lexical": {
+        "milliseconds": 23.2814,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Тёплый салат с ягнёнком"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тёплый салат с цыплёнком"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с печёной тыквой и фетой"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Стейк-салат"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Витаминный салат"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 66.354,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тёплый салат с цыплёнком"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Тёплый салат с ягнёнком"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с ростбифом"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Пастрами салат"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Салат с печёной свёклой и копчёной уткой"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 66.354,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тёплый салат с цыплёнком"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Тёплый салат с ягнёнком"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с ростбифом"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Пастрами салат"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Салат с печёной свёклой и копчёной уткой"
+          }
+        ]
+      }
+    },
+    {
+      "id": "exact-06",
+      "category": "literal",
+      "lexical": {
+        "milliseconds": 22.3922,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Окрошка на мацони с бриcкетом"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Сэндвич с брискетом и соусом чипотле"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 65.4405,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Окрошка на мацони с бриcкетом"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Сэндвич с брискетом и соусом чипотле"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Паста с томлёной щекой"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Брускетта с ростбифом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Каша из топора"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 65.4405,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Окрошка на мацони с бриcкетом"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Сэндвич с брискетом и соусом чипотле"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Паста с томлёной щекой"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Брускетта с ростбифом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Каша из топора"
+          }
+        ]
+      }
+    },
+    {
+      "id": "meaning-01",
+      "category": "paraphrase",
+      "lexical": {
+        "milliseconds": 23.0596,
+        "metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "all_groups_found": false
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Суп тыквенный с креветкой"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Суп куриный"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Крем-суп грибной капучино"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Крем-суп сырный"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырный суп с гренками"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 65.9653,
+        "metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "all_groups_found": false
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырный суп с гренками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Крем-суп сырный"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Суп куриный"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Крем-суп грибной капучино"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Суп тыквенный с креветкой"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 65.9653,
+        "metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "all_groups_found": false
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырный суп с гренками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Крем-суп сырный"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Суп куриный"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Крем-суп грибной капучино"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Суп тыквенный с креветкой"
+          }
+        ]
+      }
+    },
+    {
+      "id": "meaning-02",
+      "category": "paraphrase",
+      "lexical": {
+        "milliseconds": 23.8988,
+        "metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "all_groups_found": false
+        },
+        "ranked": []
+      },
+      "rag": {
+        "milliseconds": 66.4983,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Шоколадный фондан"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Шоколадный фондан"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Закуска с сельдью"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Панна-котта с клубничным соусом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырные палочки с брусничным соусом"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 66.4983,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Шоколадный фондан"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Шоколадный фондан"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Закуска с сельдью"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Панна-котта с клубничным соусом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырные палочки с брусничным соусом"
+          }
+        ]
+      }
+    },
+    {
+      "id": "meaning-03",
+      "category": "paraphrase",
+      "lexical": {
+        "milliseconds": 24.6759,
+        "metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "all_groups_found": false
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Закуска с сельдью"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 68.8864,
+        "metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "all_groups_found": false
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Закуска с сельдью"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Бургер с камамбером, говядиной и брусничным соусом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Куриное бедро с булгуром"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Шашлык из говядины"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Брускетта с лососем спайси"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 68.8864,
+        "metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "all_groups_found": false
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Закуска с сельдью"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Бургер с камамбером, говядиной и брусничным соусом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Куриное бедро с булгуром"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Шашлык из говядины"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Брускетта с лососем спайси"
+          }
+        ]
+      }
+    },
+    {
+      "id": "meaning-04",
+      "category": "paraphrase",
+      "lexical": {
+        "milliseconds": 25.0219,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Суп куриный"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Бульон куриный"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Куриные колбаски"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Суп тыквенный с креветкой"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Куриные стрипсы"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 69.167,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Суп куриный"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырный суп с гренками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Бульон куриный"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Шницель куриный"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Суп тыквенный с креветкой"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 69.167,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Суп куриный"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырный суп с гренками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Бульон куриный"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Шницель куриный"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Суп тыквенный с креветкой"
+          }
+        ]
+      }
+    },
+    {
+      "id": "meaning-05",
+      "category": "paraphrase",
+      "lexical": {
+        "milliseconds": 25.4204,
+        "metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "all_groups_found": false
+        },
+        "ranked": []
+      },
+      "rag": {
+        "milliseconds": 73.5745,
+        "metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "all_groups_found": false
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Закуска с сельдью"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Панна-котта с клубничным соусом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Шоколадный фондан"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Шоколадный фондан"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Грушевый пирог"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 73.5745,
+        "metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "all_groups_found": false
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Закуска с сельдью"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Панна-котта с клубничным соусом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Шоколадный фондан"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Шоколадный фондан"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Грушевый пирог"
+          }
+        ]
+      }
+    },
+    {
+      "id": "meaning-06",
+      "category": "paraphrase",
+      "lexical": {
+        "milliseconds": 23.9501,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Закуска с сельдью"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Салат с печёной свёклой и копчёной уткой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Пхали из свеклы"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 67.3199,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Закуска с сельдью"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Пхали из свеклы"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Салат с печёной свёклой и копчёной уткой"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Каша из топора"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Окрошка на мацони с бриcкетом"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 67.3199,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Закуска с сельдью"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Пхали из свеклы"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Салат с печёной свёклой и копчёной уткой"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Каша из топора"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Окрошка на мацони с бриcкетом"
+          }
+        ]
+      }
+    },
+    {
+      "id": "meaning-07",
+      "category": "paraphrase",
+      "lexical": {
+        "milliseconds": 24.4588,
+        "metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "all_groups_found": false
+        },
+        "ranked": []
+      },
+      "rag": {
+        "milliseconds": 66.781,
+        "metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "all_groups_found": false
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырные палочки с брусничным соусом"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Сэндвич с брискетом и соусом чипотле"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырная тарелка"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Закуска с сельдью"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Сливочный с мятой"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 66.781,
+        "metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "all_groups_found": false
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырные палочки с брусничным соусом"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Сэндвич с брискетом и соусом чипотле"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Сырная тарелка"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Закуска с сельдью"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Сливочный с мятой"
+          }
+        ]
+      }
+    },
+    {
+      "id": "meaning-08",
+      "category": "paraphrase",
+      "lexical": {
+        "milliseconds": 25.3,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6366824387328317,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Бургер «Сырный» с котлетой из мраморной говядины"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Бургер с камамбером, говядиной и брусничным соусом"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Бургер с рваной говядиной, манго и халапеньо"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Бургер с креветками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Бургер Jack Daniel's"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 69.7489,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6366824387328317,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Бургер «Сырный» с котлетой из мраморной говядины"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Бургер с камамбером, говядиной и брусничным соусом"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Шашлык из говядины"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Люля-кебаб из говядины"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Кесадилья с говядиной"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 69.7489,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.6366824387328317,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Бургер «Сырный» с котлетой из мраморной говядины"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Бургер с камамбером, говядиной и брусничным соусом"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Шашлык из говядины"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Люля-кебаб из говядины"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Кесадилья с говядиной"
+          }
+        ]
+      }
+    },
+    {
+      "id": "meaning-09",
+      "category": "paraphrase",
+      "lexical": {
+        "milliseconds": 24.1402,
+        "metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "all_groups_found": false
+        },
+        "ranked": []
+      },
+      "rag": {
+        "milliseconds": 67.0993,
+        "metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "all_groups_found": false
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Паста с томлёной щекой"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Чесночные гренки"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Каша из топора"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Баклажаны в панировке"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Брускетта с ростбифом"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 67.0993,
+        "metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "all_groups_found": false
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Паста с томлёной щекой"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Чесночные гренки"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Каша из топора"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Баклажаны в панировке"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Брускетта с ростбифом"
+          }
+        ]
+      }
+    },
+    {
+      "id": "budget-01",
+      "category": "budget",
+      "lexical": {
+        "milliseconds": 20.4426,
+        "metrics": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.7122630665145961,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с растительным мясом"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с бараниной"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с уткой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с вёшенками"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с говядиной-свининой"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 16.0067,
+        "metrics": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.7328286204777911,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с растительным мясом"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с говядиной-свининой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с бараниной"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с уткой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с сулугуни"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 16.0067,
+        "metrics": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.7328286204777911,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с растительным мясом"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с говядиной-свининой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с бараниной"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с уткой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с сулугуни"
+          }
+        ]
+      }
+    },
+    {
+      "id": "budget-02",
+      "category": "budget",
+      "lexical": {
+        "milliseconds": 22.2346,
+        "metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "all_groups_found": false
+        },
+        "ranked": []
+      },
+      "rag": {
+        "milliseconds": 40.0315,
+        "metrics": {
+          "precision": 0.6,
+          "recall": 0.6,
+          "mrr": 1.0,
+          "ndcg": 0.6548086577531307,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тартар из авокадо с креветками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Бургер с креветками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат Цезарь с креветками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с креветками и соусом манго"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Тарелка с соленьями"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 40.0315,
+        "metrics": {
+          "precision": 0.6,
+          "recall": 0.6,
+          "mrr": 1.0,
+          "ndcg": 0.6548086577531307,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тартар из авокадо с креветками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Бургер с креветками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат Цезарь с креветками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с креветками и соусом манго"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Тарелка с соленьями"
+          }
+        ]
+      }
+    },
+    {
+      "id": "budget-03",
+      "category": "budget",
+      "lexical": {
+        "milliseconds": 21.2301,
+        "metrics": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Стейк из индейки"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Люля-кебаб из индейки"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Колбаска из индейки"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тёплый салат с цыплёнком"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 39.1864,
+        "metrics": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.7328286204777911,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тёплый салат с цыплёнком"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Люля-кебаб из индейки"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Стейк из индейки"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Колбаска из индейки"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат буррата с баклажанами"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 39.1864,
+        "metrics": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.7328286204777911,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тёплый салат с цыплёнком"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Люля-кебаб из индейки"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Стейк из индейки"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Колбаска из индейки"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат буррата с баклажанами"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nutrition-01",
+      "category": "nutrition",
+      "lexical": {
+        "milliseconds": 19.7404,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 0.16666666666666666,
+          "mrr": 1.0,
+          "ndcg": 0.3391602052736161,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Гриль-салат с морепродуктами"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 49.3991,
+        "metrics": {
+          "precision": 0.8,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 0.8687949224876582,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Гриль-салат с морепродуктами"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Руккола с креветками, клубникой и сыром пармезан"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с креветками и соусом манго"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тартар из авокадо с креветками"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с говядиной-свининой"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 49.3991,
+        "metrics": {
+          "precision": 0.8,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 0.8687949224876582,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Гриль-салат с морепродуктами"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Руккола с креветками, клубникой и сыром пармезан"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с креветками и соусом манго"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тартар из авокадо с креветками"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с говядиной-свининой"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nutrition-02",
+      "category": "nutrition",
+      "lexical": {
+        "milliseconds": 20.5171,
+        "metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "all_groups_found": false
+        },
+        "ranked": []
+      },
+      "rag": {
+        "milliseconds": 47.9197,
+        "metrics": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Куриный стейк тандури"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Шашлык из курицы"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Стейк из индейки"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 47.9197,
+        "metrics": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Куриный стейк тандури"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Шашлык из курицы"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Стейк из индейки"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nutrition-03",
+      "category": "nutrition",
+      "lexical": {
+        "milliseconds": 21.0062,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 0.6713860725233041,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Витаминный салат"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Салат с курицей и соусом киндзмари"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с креветками и соусом манго"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Салат по-деревенски с копчёной сметаной"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Салат с семгой и мандариновой заправкой"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 36.647,
+        "metrics": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Витаминный салат"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат зелёный"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Салат по-деревенски с копчёной сметаной"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Салат с семгой и мандариновой заправкой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Салат с курицей и соусом киндзмари"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 36.647,
+        "metrics": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Витаминный салат"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат зелёный"
+          },
+          {
+            "restaurant": "Барвиха Lounge",
+            "dish": "Салат по-деревенски с копчёной сметаной"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Салат с семгой и мандариновой заправкой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Салат с курицей и соусом киндзмари"
+          }
+        ]
+      }
+    },
+    {
+      "id": "meal-01",
+      "category": "combination",
+      "lexical": {
+        "milliseconds": 21.8551,
+        "metrics": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "mrr": 1.0,
+          "ndcg": 0.8687949224876582,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Пхали из свеклы"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с бараниной"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с уткой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Мини хинкали с говяжьими щечками"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с растительным мясом"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 23.1603,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 0.4,
+          "mrr": 1.0,
+          "ndcg": 0.5087403079104241,
+          "all_groups_found": false
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с говядиной-свининой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с растительным мясом"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с бараниной"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с сулугуни"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с семгой"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 32.9108,
+        "metrics": {
+          "precision": 0.6,
+          "recall": 0.6,
+          "mrr": 1.0,
+          "ndcg": 0.6992148198508501,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с говядиной-свининой"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Пхали из свеклы"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с растительным мясом"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с бараниной"
+          },
+          {
+            "restaurant": "Хачапури и вино",
+            "dish": "Хинкали с сулугуни"
+          }
+        ]
+      }
+    },
+    {
+      "id": "meal-02",
+      "category": "combination",
+      "lexical": {
+        "milliseconds": 21.2717,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 0.25,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.19519002499605084,
+          "all_groups_found": false
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с печёной тыквой и фетой"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Стейк-салат"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Витаминный салат"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат Цезарь с креветками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с ростбифом"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 60.8095,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 0.25,
+          "mrr": 0.25,
+          "ndcg": 0.16812753627111746,
+          "all_groups_found": false
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с ростбифом"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Пастрами салат"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат капрезе"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Витаминный салат"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат томаты со страчателлой"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 44.261,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "ndcg": 0.5413996682199069,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Классический борщ"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Пастрами салат"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с ростбифом"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат капрезе"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Витаминный салат"
+          }
+        ]
+      }
+    },
+    {
+      "id": "meal-03",
+      "category": "combination",
+      "lexical": {
+        "milliseconds": 23.1755,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с ростбифом"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат Цезарь с курицей"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Шашлык из курицы"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с печёной тыквой и фетой"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Стейк-салат"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 40.4378,
+        "metrics": {
+          "precision": 0.2,
+          "recall": 0.5,
+          "mrr": 0.5,
+          "ndcg": 0.38685280723454163,
+          "all_groups_found": false
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тёплый салат с цыплёнком"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с ростбифом"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат буррата с баклажанами"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат капрезе"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат Цезарь с курицей"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 51.5603,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с ростбифом"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Шашлык из курицы"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тёплый салат с цыплёнком"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат буррата с баклажанами"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат капрезе"
+          }
+        ]
+      }
+    },
+    {
+      "id": "meal-04",
+      "category": "combination",
+      "lexical": {
+        "milliseconds": 23.9582,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Чесночные гренки"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Креветки в кляре"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Бургер с креветками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат Цезарь с креветками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Креветки пиль-пиль"
+          }
+        ]
+      },
+      "rag": {
+        "milliseconds": 37.6017,
+        "metrics": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "all_groups_found": false
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Бургер с креветками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с креветками и соусом манго"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат Цезарь с креветками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Тартар из авокадо с креветками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Креветки пиль-пиль"
+          }
+        ]
+      },
+      "components": {
+        "milliseconds": 47.1735,
+        "metrics": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "all_groups_found": true
+        },
+        "ranked": [
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Креветки в кляре"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Чесночные гренки"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Бургер с креветками"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат с креветками и соусом манго"
+          },
+          {
+            "restaurant": "THE БЫК",
+            "dish": "Салат Цезарь с креветками"
+          }
+        ]
+      }
+    },
+    {
+      "id": "empty-01",
+      "category": "allergen",
+      "lexical": {
+        "milliseconds": 20.1293,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      },
+      "rag": {
+        "milliseconds": 46.6818,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      },
+      "components": {
+        "milliseconds": 46.6818,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      }
+    },
+    {
+      "id": "empty-02",
+      "category": "allergen",
+      "lexical": {
+        "milliseconds": 20.4371,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      },
+      "rag": {
+        "milliseconds": 46.8797,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      },
+      "components": {
+        "milliseconds": 46.8797,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      }
+    },
+    {
+      "id": "empty-03",
+      "category": "no_match",
+      "lexical": {
+        "milliseconds": 20.4571,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      },
+      "rag": {
+        "milliseconds": 9.5717,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      },
+      "components": {
+        "milliseconds": 8.6012,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      }
+    },
+    {
+      "id": "empty-04",
+      "category": "no_match",
+      "lexical": {
+        "milliseconds": 19.7738,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      },
+      "rag": {
+        "milliseconds": 44.4286,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      },
+      "components": {
+        "milliseconds": 44.4286,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      }
+    },
+    {
+      "id": "empty-05",
+      "category": "no_match",
+      "lexical": {
+        "milliseconds": 19.6097,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      },
+      "rag": {
+        "milliseconds": 45.9464,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      },
+      "components": {
+        "milliseconds": 45.9464,
+        "metrics": {
+          "empty_correct": true
+        },
+        "ranked": []
+      }
+    }
+  ],
+  "retrieval_summary": {
+    "lexical": {
+      "all": {
+        "ranked_cases": 25,
+        "empty_cases": 5,
+        "correct_empty": 5,
+        "latency_p50_ms": 23.06,
+        "latency_p95_ms": 25.4204,
+        "precision@5": 0.24,
+        "recall@5": 0.5753,
+        "mrr@5": 0.6067,
+        "ndcg@5": 0.5537,
+        "all_groups_found": 0.64
+      },
+      "allergen": {
+        "ranked_cases": 0,
+        "empty_cases": 2,
+        "correct_empty": 2,
+        "latency_p50_ms": 20.28,
+        "latency_p95_ms": 20.4371,
+        "precision@5": null,
+        "recall@5": null,
+        "mrr@5": null,
+        "ndcg@5": null,
+        "all_groups_found": null
+      },
+      "budget": {
+        "ranked_cases": 3,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 21.23,
+        "latency_p95_ms": 22.2346,
+        "precision@5": 0.4,
+        "recall@5": 0.6667,
+        "mrr@5": 0.5,
+        "ndcg@5": 0.5708,
+        "all_groups_found": 0.6667
+      },
+      "combination": {
+        "ranked_cases": 4,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 22.52,
+        "latency_p95_ms": 23.9582,
+        "precision@5": 0.45,
+        "recall@5": 0.7625,
+        "mrr@5": 0.8333,
+        "ndcg@5": 0.7459,
+        "all_groups_found": 0.75
+      },
+      "literal": {
+        "ranked_cases": 6,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 23.46,
+        "latency_p95_ms": 26.4503,
+        "precision@5": 0.2333,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0,
+        "all_groups_found": 1
+      },
+      "no_match": {
+        "ranked_cases": 0,
+        "empty_cases": 3,
+        "correct_empty": 3,
+        "latency_p50_ms": 19.77,
+        "latency_p95_ms": 20.4571,
+        "precision@5": null,
+        "recall@5": null,
+        "mrr@5": null,
+        "ndcg@5": null,
+        "all_groups_found": null
+      },
+      "nutrition": {
+        "ranked_cases": 3,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 20.52,
+        "latency_p95_ms": 21.0062,
+        "precision@5": 0.2,
+        "recall@5": 0.2778,
+        "mrr@5": 0.6667,
+        "ndcg@5": 0.3368,
+        "all_groups_found": 0.6667
+      },
+      "paraphrase": {
+        "ranked_cases": 9,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 24.46,
+        "latency_p95_ms": 25.4204,
+        "precision@5": 0.1111,
+        "recall@5": 0.2778,
+        "mrr@5": 0.2593,
+        "ndcg@5": 0.2374,
+        "all_groups_found": 0.3333
+      }
+    },
+    "rag": {
+      "all": {
+        "ranked_cases": 25,
+        "empty_cases": 5,
+        "correct_empty": 5,
+        "latency_p50_ms": 62.67,
+        "latency_p95_ms": 73.5745,
+        "precision@5": 0.296,
+        "recall@5": 0.6367,
+        "mrr@5": 0.61,
+        "ndcg@5": 0.5801,
+        "all_groups_found": 0.64
+      },
+      "allergen": {
+        "ranked_cases": 0,
+        "empty_cases": 2,
+        "correct_empty": 2,
+        "latency_p50_ms": 46.78,
+        "latency_p95_ms": 46.8797,
+        "precision@5": null,
+        "recall@5": null,
+        "mrr@5": null,
+        "ndcg@5": null,
+        "all_groups_found": null
+      },
+      "budget": {
+        "ranked_cases": 3,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 39.19,
+        "latency_p95_ms": 40.0315,
+        "precision@5": 0.6,
+        "recall@5": 0.8667,
+        "mrr@5": 0.6667,
+        "ndcg@5": 0.7068,
+        "all_groups_found": 1
+      },
+      "combination": {
+        "ranked_cases": 4,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 39.02,
+        "latency_p95_ms": 60.8095,
+        "precision@5": 0.2,
+        "recall@5": 0.2875,
+        "mrr@5": 0.4375,
+        "ndcg@5": 0.2659,
+        "all_groups_found": 0
+      },
+      "literal": {
+        "ranked_cases": 6,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 65.9,
+        "latency_p95_ms": 99.7477,
+        "precision@5": 0.2333,
+        "recall@5": 1.0,
+        "mrr@5": 0.8333,
+        "ndcg@5": 0.877,
+        "all_groups_found": 1
+      },
+      "no_match": {
+        "ranked_cases": 0,
+        "empty_cases": 3,
+        "correct_empty": 3,
+        "latency_p50_ms": 44.43,
+        "latency_p95_ms": 45.9464,
+        "precision@5": null,
+        "recall@5": null,
+        "mrr@5": null,
+        "ndcg@5": null,
+        "all_groups_found": null
+      },
+      "nutrition": {
+        "ranked_cases": 3,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 47.92,
+        "latency_p95_ms": 49.3991,
+        "precision@5": 0.6667,
+        "recall@5": 0.8889,
+        "mrr@5": 1.0,
+        "ndcg@5": 0.9563,
+        "all_groups_found": 1
+      },
+      "paraphrase": {
+        "ranked_cases": 9,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 67.32,
+        "latency_p95_ms": 73.5745,
+        "precision@5": 0.1556,
+        "recall@5": 0.3889,
+        "mrr@5": 0.3889,
+        "ndcg@5": 0.3541,
+        "all_groups_found": 0.4444
+      }
+    },
+    "components": {
+      "all": {
+        "ranked_cases": 25,
+        "empty_cases": 5,
+        "correct_empty": 5,
+        "latency_p50_ms": 58.05,
+        "latency_p95_ms": 73.5745,
+        "precision@5": 0.336,
+        "recall@5": 0.7147,
+        "mrr@5": 0.7,
+        "ndcg@5": 0.6672,
+        "all_groups_found": 0.8
+      },
+      "allergen": {
+        "ranked_cases": 0,
+        "empty_cases": 2,
+        "correct_empty": 2,
+        "latency_p50_ms": 46.78,
+        "latency_p95_ms": 46.8797,
+        "precision@5": null,
+        "recall@5": null,
+        "mrr@5": null,
+        "ndcg@5": null,
+        "all_groups_found": null
+      },
+      "budget": {
+        "ranked_cases": 3,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 39.19,
+        "latency_p95_ms": 40.0315,
+        "precision@5": 0.6,
+        "recall@5": 0.8667,
+        "mrr@5": 0.6667,
+        "ndcg@5": 0.7068,
+        "all_groups_found": 1
+      },
+      "combination": {
+        "ranked_cases": 4,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 45.72,
+        "latency_p95_ms": 51.5603,
+        "precision@5": 0.45,
+        "recall@5": 0.775,
+        "mrr@5": 1.0,
+        "ndcg@5": 0.8102,
+        "all_groups_found": 1
+      },
+      "literal": {
+        "ranked_cases": 6,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 65.9,
+        "latency_p95_ms": 99.7477,
+        "precision@5": 0.2333,
+        "recall@5": 1.0,
+        "mrr@5": 0.8333,
+        "ndcg@5": 0.877,
+        "all_groups_found": 1
+      },
+      "no_match": {
+        "ranked_cases": 0,
+        "empty_cases": 3,
+        "correct_empty": 3,
+        "latency_p50_ms": 44.43,
+        "latency_p95_ms": 45.9464,
+        "precision@5": null,
+        "recall@5": null,
+        "mrr@5": null,
+        "ndcg@5": null,
+        "all_groups_found": null
+      },
+      "nutrition": {
+        "ranked_cases": 3,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 47.92,
+        "latency_p95_ms": 49.3991,
+        "precision@5": 0.6667,
+        "recall@5": 0.8889,
+        "mrr@5": 1.0,
+        "ndcg@5": 0.9563,
+        "all_groups_found": 1
+      },
+      "paraphrase": {
+        "ranked_cases": 9,
+        "empty_cases": 0,
+        "correct_empty": 0,
+        "latency_p50_ms": 67.32,
+        "latency_p95_ms": 73.5745,
+        "precision@5": 0.1556,
+        "recall@5": 0.3889,
+        "mrr@5": 0.3889,
+        "ndcg@5": 0.3541,
+        "all_groups_found": 0.4444
+      }
+    }
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+  "attribution_url": "https://www.openstreetmap.org/copyright",
+  "provider": "osm-map",
+  "fetched_at": "2026-12-01T09:32:23.504315+00:00",
+  "bbox": [
+    55.76,
+    37.588,
+    55.765,
+    37.595
+  ],
+  "places": [
+    {
+      "source_id": "way/52909877",
+      "map_url": "https://www.openstreetmap.org/way/52909877",
+      "address_available": true,
+      "menu_url": "https://erwin-pavilion.rest/main-menu",
+      "restaurant": {
+        "name": "Павильон. Пруд. Патрики",
+        "address": "Москва, Большой Патриарший переулок, 7 с1",
+        "location": {
+          "latitude": 55.7634197,
+          "longitude": 37.592774
+        },
+        "cuisines": [],
+        "website": "https://erwin-pavilion.rest/",
+        "phone": "+7 916 0005000"
+      },
+      "menu_link_verified_on": "https://erwin-pavilion.rest/main-menu"
+    },
+    {
+      "source_id": "node/5271859469",
+      "map_url": "https://www.openstreetmap.org/node/5271859469",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "800 Contemporary Steak",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.7627305,
+          "longitude": 37.592196
+        },
+        "cuisines": [
+          "steak_house"
+        ],
+        "website": null,
+        "phone": "+7 499 7693333"
+      }
+    },
+    {
+      "source_id": "node/7213882860",
+      "map_url": "https://www.openstreetmap.org/node/7213882860",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "Arch 1908",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.7633017,
+          "longitude": 37.5897257
+        },
+        "cuisines": [],
+        "website": "https://arch1908.ru/",
+        "phone": null
+      }
+    },
+    {
+      "source_id": "node/9111957190",
+      "map_url": "https://www.openstreetmap.org/node/9111957190",
+      "address_available": false,
+      "menu_url": "https://pinskiy.co/uploads/ava-menu.pdf",
+      "restaurant": {
+        "name": "AVA",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.7627947,
+          "longitude": 37.5947911
+        },
+        "cuisines": [],
+        "website": "http://ava.rest/",
+        "phone": "+7 495 7897739"
+      },
+      "menu_link_verified_on": "https://ava.rest/menu/ru"
+    },
+    {
+      "source_id": "node/4924401918",
+      "map_url": "https://www.openstreetmap.org/node/4924401918",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "Bro&N",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.7635313,
+          "longitude": 37.5938624
+        },
+        "cuisines": [
+          "pizza"
+        ],
+        "website": "http://novikovgroup.ru/restaurants/bron/",
+        "phone": "+7 495 6500050"
+      }
+    },
+    {
+      "source_id": "node/8951550936",
+      "map_url": "https://www.openstreetmap.org/node/8951550936",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "Grace",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.7627976,
+          "longitude": 37.5889732
+        },
+        "cuisines": [],
+        "website": "http://gracebistro.ru",
+        "phone": "+7 495 9001061"
+      }
+    },
+    {
+      "source_id": "node/2463980851",
+      "map_url": "https://www.openstreetmap.org/node/2463980851",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "Grand Cru",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.762921,
+          "longitude": 37.594966
+        },
+        "cuisines": [],
+        "website": "http://www.grandcru.ru",
+        "phone": "+7 495 5106565 ext. 6582"
+      }
+    },
+    {
+      "source_id": "node/13835149711",
+      "map_url": "https://www.openstreetmap.org/node/13835149711",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "K-BBQ",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.7634166,
+          "longitude": 37.5943769
+        },
+        "cuisines": [
+          "barbecue"
+        ],
+        "website": null,
+        "phone": null
+      }
+    },
+    {
+      "source_id": "node/11971469430",
+      "map_url": "https://www.openstreetmap.org/node/11971469430",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "Louis the Claw",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.7624778,
+          "longitude": 37.5942332
+        },
+        "cuisines": [],
+        "website": null,
+        "phone": "+7 936 2601069"
+      }
+    },
+    {
+      "source_id": "node/4426336157",
+      "map_url": "https://www.openstreetmap.org/node/4426336157",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "Mama Tuta",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.763354,
+          "longitude": 37.5944617
+        },
+        "cuisines": [
+          "georgian"
+        ],
+        "website": null,
+        "phone": null
+      }
+    },
+    {
+      "source_id": "node/3742832794",
+      "map_url": "https://www.openstreetmap.org/node/3742832794",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "Margarita bistro",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.763794,
+          "longitude": 37.5939292
+        },
+        "cuisines": [],
+        "website": "https://margarita.lucky-group.rest/",
+        "phone": "+7 495 8189988"
+      }
+    },
+    {
+      "source_id": "node/7806292244",
+      "map_url": "https://www.openstreetmap.org/node/7806292244",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "Maritozzo",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.763301,
+          "longitude": 37.5945121
+        },
+        "cuisines": [
+          "italian"
+        ],
+        "website": null,
+        "phone": "+7 499 3995090"
+      }
+    },
+    {
+      "source_id": "node/9195454940",
+      "map_url": "https://www.openstreetmap.org/node/9195454940",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "Oshi",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.7630101,
+          "longitude": 37.5948628
+        },
+        "cuisines": [
+          "japanese"
+        ],
+        "website": null,
+        "phone": "+7 495 8448843"
+      }
+    },
+    {
+      "source_id": "node/9670053967",
+      "map_url": "https://www.openstreetmap.org/node/9670053967",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "Patriki",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.7628867,
+          "longitude": 37.5946771
+        },
+        "cuisines": [],
+        "website": null,
+        "phone": null
+      }
+    },
+    {
+      "source_id": "node/7192026285",
+      "map_url": "https://www.openstreetmap.org/node/7192026285",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "Pino",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.7626164,
+          "longitude": 37.5949701
+        },
+        "cuisines": [],
+        "website": null,
+        "phone": "+7 901 1879040"
+      }
+    },
+    {
+      "source_id": "node/2973162372",
+      "map_url": "https://www.openstreetmap.org/node/2973162372",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "Sangre Fresca",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.7637144,
+          "longitude": 37.5904015
+        },
+        "cuisines": [],
+        "website": null,
+        "phone": "+7 916 8133991"
+      }
+    },
+    {
+      "source_id": "node/9670053971",
+      "map_url": "https://www.openstreetmap.org/node/9670053971",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "Зойка",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.7628461,
+          "longitude": 37.5924562
+        },
+        "cuisines": [],
+        "website": "https://zoykarest.ru/",
+        "phone": null
+      }
+    },
+    {
+      "source_id": "node/7417184551",
+      "map_url": "https://www.openstreetmap.org/node/7417184551",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "М2",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.7626053,
+          "longitude": 37.5898853
+        },
+        "cuisines": [],
+        "website": "https://www.m2-shop.ru/",
+        "phone": null
+      }
+    },
+    {
+      "source_id": "node/3424443479",
+      "map_url": "https://www.openstreetmap.org/node/3424443479",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "Москва-Дели",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.7641382,
+          "longitude": 37.5904933
+        },
+        "cuisines": [
+          "indian"
+        ],
+        "website": "http://www.moscow-delhi.ru",
+        "phone": "+7 925 1931916"
+      }
+    },
+    {
+      "source_id": "node/5473052040",
+      "map_url": "https://www.openstreetmap.org/node/5473052040",
+      "address_available": false,
+      "menu_url": null,
+      "restaurant": {
+        "name": "Ома",
+        "address": "Москва, адрес на карте не указан",
+        "location": {
+          "latitude": 55.7624815,
+          "longitude": 37.5918085
+        },
+        "cuisines": [
+          "steak_house"
+        ],
+        "website": "https://omamoscow.ru",
+        "phone": null
+      }
+    }
+  ]
+}
