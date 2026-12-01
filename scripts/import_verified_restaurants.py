@@ -7,31 +7,104 @@ Public writes require an explicit --base-url and an administrator session.
 from __future__ import annotations
 
 import argparse
+from io import BytesIO
 import json
 import mimetypes
 import os
 from pathlib import Path
 import re
 import sys
+from tempfile import TemporaryDirectory
 import time
 import unicodedata
 from urllib.error import HTTPError
-from urllib.request import Request, urlopen
+from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 from uuid import uuid4
 
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "scripts/menu-data/verified-restaurants.json"
 ESTIMATES = ROOT / "scripts/menu-data/calorie-estimates.json"
+MAX_SOURCE_BYTES = 20 * 1024 * 1024
 
 
 def local_settings():
     values = {}
-    for line in (ROOT / ".env").read_text().splitlines():
+    env_path = ROOT / ".env"
+    if not env_path.is_file():
+        return values
+    for line in env_path.read_text().splitlines():
         if "=" in line and not line.lstrip().startswith("#"):
             key, value = line.split("=", 1)
             values[key] = value
     return values
+
+
+def source_path(restaurant, source_dir):
+    source = (source_dir / restaurant["source_file"]).resolve()
+    if not source.is_relative_to(source_dir.resolve()):
+        raise RuntimeError(f"Source file for {restaurant['name']} must be inside {source_dir}")
+    return source
+
+
+def require_https(url):
+    parsed = urlsplit(url)
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        raise ValueError(f"Expected an HTTPS source URL without credentials: {url}")
+
+
+class HttpsRedirects(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        require_https(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def download_sources(manifest, source_dir):
+    opener = build_opener(HttpsRedirects())
+    downloads = {}
+    for restaurant in manifest:
+        destination = source_path(restaurant, source_dir)
+        url, kind = restaurant["source_url"], restaurant["source_kind"]
+        pages = restaurant.get("source_pages")
+        require_https(url)
+        spec = url, kind, pages
+        if destination in downloads and downloads[destination] != spec:
+            raise ValueError(f"Conflicting sources for {destination.name}")
+        downloads[destination] = spec
+
+    for destination, (url, kind, pages) in downloads.items():
+        if destination.exists():
+            print(f"Using existing source: {destination.name}", flush=True)
+            continue
+        request = Request(url, headers={"User-Agent": "GastroGuide menu review (+https://github.com/gp8stvlv/multiTeam)"})
+        with opener.open(request, timeout=30) as response:
+            content = response.read(MAX_SOURCE_BYTES + 1)
+        if not content or len(content) > MAX_SOURCE_BYTES:
+            raise ValueError(f"Source must be nonempty and at most 20 MiB: {url}")
+        if kind == "pdf" and not content.startswith(b"%PDF-"):
+            raise ValueError(f"Invalid PDF signature: {url}")
+        if pages is not None:
+            if kind != "pdf" or not pages or any(type(page) is not int or page < 1 for page in pages):
+                raise ValueError("source_pages must contain one-based PDF page numbers")
+            try:
+                import pymupdf
+            except ModuleNotFoundError as exc:
+                raise RuntimeError("Install PyMuPDF to prepare the selected PDF pages") from exc
+            with pymupdf.open(stream=BytesIO(content), filetype="pdf") as document, pymupdf.open() as excerpt:
+                if max(pages) > len(document):
+                    raise ValueError(f"Reviewed PDF pages are missing: {url}")
+                for page in pages:
+                    excerpt.insert_pdf(document, from_page=page - 1, to_page=page - 1)
+                content = excerpt.tobytes(garbage=3, deflate=True)
+            if len(content) > MAX_SOURCE_BYTES:
+                raise ValueError(f"PDF excerpt exceeds 20 MiB: {url}")
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=destination.parent) as staging:
+            incoming = Path(staging) / destination.name
+            incoming.write_bytes(content)
+            os.link(incoming, destination)
+        print(f"Downloaded source: {destination.name}", flush=True)
 
 
 class Client:
@@ -120,13 +193,17 @@ def find_evidence(source_kind, item, evidence, *, verify_price=False):
 def import_one(client, restaurant, existing, *, replace_menus=False, estimates=None, source_dir=ROOT, draft_only=False):
     name = restaurant["name"]
     row = next((item for item in existing if item["name"] == name and item["address"] == restaurant["address"]), None)
+    if row and row["active_menu_version_id"] and not replace_menus:
+        print(f"Skipped existing menu for {name}", flush=True)
+        return
+    source = source_path(restaurant, source_dir)
+    if not source.is_file():
+        raise RuntimeError(f"Source file missing: {source}; download it from {restaurant['source_url']}")
     if row is None:
         fields = {key: restaurant[key] for key in ("name", "address", "location", "cuisines", "website")}
         row = client.call("POST", "/restaurants", fields)
+        existing.append(row)
         print(f"Created {name}", flush=True)
-    if row["active_menu_version_id"] and not replace_menus:
-        print(f"Skipped existing menu for {name}", flush=True)
-        return
 
     previous_items = {}
     if row["active_menu_version_id"]:
@@ -140,11 +217,6 @@ def import_one(client, restaurant, existing, *, replace_menus=False, estimates=N
             if actual != expected:
                 raise RuntimeError(f"Published menu has changed since source review for {name}; refusing to replace it")
 
-    source = (source_dir / restaurant["source_file"]).resolve()
-    if not source.is_relative_to(source_dir.resolve()):
-        raise RuntimeError(f"Source file for {name} must be inside {source_dir}")
-    if not source.is_file():
-        raise RuntimeError(f"Source file missing: {source}; download it from {restaurant['source_url']}")
     job = client.upload(row["id"], restaurant["source_kind"], source)
     for _ in range(120):
         job = client.call("GET", f"/menu-imports/{job['id']}")
@@ -192,12 +264,20 @@ def main():
     parser.add_argument("--base-url", default="http://127.0.0.1:8080/api/v1")
     parser.add_argument("--manifest", type=Path, default=MANIFEST, help="Reviewed dishes and evidence page numbers")
     parser.add_argument("--source-directory", type=Path, default=ROOT, help="Directory containing source files")
+    parser.add_argument("--download-sources", action="store_true", help="Prepare source files without writing to the API")
     parser.add_argument("--draft-only", action="store_true", help="Create drafts for review; do not publish")
     parser.add_argument("--replace-menus", action="store_true")
     parser.add_argument("--deactivate-demos", action="store_true")
     parser.add_argument("--with-calorie-estimates", action="store_true",
                         help="Publish approximate calorie estimates from calorie-estimates.json")
     args = parser.parse_args()
+    if args.download_sources:
+        if args.manifest.resolve() == MANIFEST.resolve() or args.source_directory.resolve() == ROOT:
+            parser.error("--download-sources requires an explicit reviewed --manifest and --source-directory")
+        if args.draft_only or args.replace_menus or args.deactivate_demos or args.with_calorie_estimates:
+            parser.error("--download-sources cannot be combined with import options")
+        download_sources(json.loads(args.manifest.read_text(encoding="utf-8")), args.source_directory)
+        return
     if args.manifest.resolve() != MANIFEST.resolve() and not args.draft_only:
         parser.error("A custom manifest requires --draft-only for administrator review")
     if args.draft_only and (args.deactivate_demos or args.with_calorie_estimates):

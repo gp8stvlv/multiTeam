@@ -1,6 +1,10 @@
 from copy import deepcopy
+from io import BytesIO
+
+import pymupdf
 import pytest
 
+from scripts import import_verified_restaurants as menu_import
 from scripts.import_map_restaurants import DEFAULT_BBOX, ROOT, apply_places, bbox_values, extract_places, read_snapshot
 from scripts.import_verified_restaurants import find_evidence
 
@@ -67,3 +71,38 @@ def test_reviewed_menu_row_needs_matching_name_and_price_on_the_source_page():
         find_evidence("pdf", draft_row, [page, wrong_page], verify_price=True)
     verified = {**page, "id": "verified", "fragment_text": "Луковый суп  1850\nСуп  850"}
     assert find_evidence("pdf", draft_row, [page, wrong_page, verified], verify_price=True) == "verified"
+
+
+def test_download_keeps_reviewed_pages_in_their_selected_order(tmp_path, monkeypatch):
+    with pymupdf.open() as document:
+        for number in range(1, 4):
+            document.new_page().insert_text((35, 35), f"Source page {number}")
+        content = document.tobytes()
+
+    class Opener:
+        calls = 0
+
+        def open(self, request, timeout):
+            assert request.full_url == "https://example.com/menu.pdf"
+            self.calls += 1
+            return BytesIO(content)
+
+    opener = Opener()
+    monkeypatch.setattr(menu_import, "build_opener", lambda *args: opener)
+    source = {"name": "Restaurant", "source_url": "https://example.com/menu.pdf", "source_kind": "pdf",
+              "source_file": "reviewed.pdf", "source_pages": [3, 2]}
+    menu_import.download_sources([source], tmp_path)
+    menu_import.download_sources([source], tmp_path)
+    assert opener.calls == 1
+    with pymupdf.open(tmp_path / "reviewed.pdf") as excerpt:
+        assert [page.get_text().strip() for page in excerpt] == ["Source page 3", "Source page 2"]
+
+
+def test_download_rejects_untrusted_source_location(tmp_path):
+    source = {"name": "Restaurant", "source_url": "http://example.com/menu.pdf", "source_kind": "pdf",
+              "source_file": "reviewed.pdf"}
+    with pytest.raises(ValueError, match="Expected an HTTPS source"):
+        menu_import.download_sources([source], tmp_path)
+    with pytest.raises(RuntimeError, match="must be inside"):
+        menu_import.download_sources([{**source, "source_file": "../reviewed.pdf"}], tmp_path)
+    assert list(tmp_path.iterdir()) == []
