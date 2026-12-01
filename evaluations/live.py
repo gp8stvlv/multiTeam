@@ -1,5 +1,6 @@
 """Compare orchestration using the actual provider, catalog and programmatic Validator."""
 import asyncio
+from functools import partial
 import json
 import os
 import re
@@ -10,6 +11,13 @@ from evaluations.run import LIVE_CASES, assess_plan, summarize_live
 from services.recommendations.graph import PipelineError, RecommendationGraph
 from services.recommendations.provider import create_model
 from services.recommendations.schemas import RecommendationCreate
+
+
+HELDOUT_LIVE_CASES = (
+    'hold-exact-01', 'hold-exact-02', 'hold-exact-03', 'hold-exact-04', 'hold-exact-07', 'hold-exact-08',
+    'hold-amb-01', 'hold-amb-02', 'hold-meaning-01', 'hold-meal-03', 'hold-guard-01', 'hold-guard-04',
+)
+HELDOUT_COMPONENT_CASES = ('hold-meal-01', 'hold-meal-03', 'hold-meal-05', 'hold-meal-06')
 
 
 class SinglePlanner(RecommendationGraph):
@@ -41,7 +49,7 @@ def trace_totals(trace):
             'output_tokens': sum(run.get('output_tokens', 0) for run in trace)}
 
 
-async def measure(method, case, fixture, client, token, model):
+async def measure(method, case, fixture, client, token, model, *, capture_route=False):
     trace = []
     constraints = dict(case.constraints)
     if case.restaurant:
@@ -57,12 +65,45 @@ async def measure(method, case, fixture, client, token, model):
         outcome = {'outcome': 'error', 'success': False, 'options': [],
                    'error': exc.code if isinstance(exc, PipelineError) else type(exc).__name__,
                    'status_code': getattr(exc, 'status_code', None)}
-    return {**outcome, 'milliseconds': round((perf_counter() - began) * 1000, 2), **trace_totals(trace)}
+    measurement = {**outcome, 'milliseconds': round((perf_counter() - began) * 1000, 2), **trace_totals(trace)}
+    if capture_route:
+        matches = [match[1] for row in trace if (match := re.search(r'\brecommendation_route=(fast|fallback)\b', row['summary']))]
+        measurement['route'] = matches[-1] if matches else 'full'
+        measurement['first_option_relevant'] = outcome['options'][0]['matched_labels'] if outcome['options'] else None
+    return measurement
 
 
 async def evaluate_provider(args, cases, fixture, report, client, user):
+    available = {case.id for case in cases}
+    await compare_pairs(args, cases, fixture, report, client, user, [key for key in LIVE_CASES if key in available], (
+        ('single_planner', SinglePlanner),
+        ('full_graph', partial(RecommendationGraph, fast_path=False, cover_components=False)),
+    ))
+
+
+async def evaluate_heldout(args, cases, fixture, report, client, user):
+    report['experiment'] = 'heldout_matched_fast_path'
+    report['cache_enabled'] = False
+    report['cover_components'] = False
+    await compare_pairs(args, cases, fixture, report, client, user, HELDOUT_LIVE_CASES, (
+        ('full_graph', partial(RecommendationGraph, fast_path=False, cover_components=False)),
+        ('fast_enabled', partial(RecommendationGraph, fast_path=True, cover_components=False)),
+    ), capture_route=True)
+
+
+async def evaluate_components(args, cases, fixture, report, client, user):
+    report['experiment'] = 'heldout_matched_component_coverage'
+    report['cache_enabled'] = False
+    report['fast_path'] = False
+    await compare_pairs(args, cases, fixture, report, client, user, HELDOUT_COMPONENT_CASES, (
+        ('full_graph', partial(RecommendationGraph, fast_path=False, cover_components=False)),
+        ('components_enabled', partial(RecommendationGraph, fast_path=False, cover_components=True)),
+    ))
+
+
+async def compare_pairs(args, cases, fixture, report, client, user, default_ids, arms, *, capture_route=False):
     by_id = {case.id: case for case in cases}
-    selected_ids = (args.case or [key for key in LIVE_CASES if key in by_id])
+    selected_ids = args.case or list(default_ids)
     if not selected_ids or len(set(selected_ids)) != len(selected_ids) or not set(selected_ids).issubset(by_id):
         raise ValueError('Live case IDs must be unique and present in the case file')
     selected = [by_id[key] for key in selected_ids]
@@ -73,29 +114,30 @@ async def evaluate_provider(args, cases, fixture, report, client, user):
     report['live'] = []
     report['live_workers'] = args.workers
     report['live_case_ids'] = selected_ids
+    method_names = tuple(name for name, _ in arms)
     semaphore = asyncio.Semaphore(args.workers)
 
     async def compare(index, case):
         async with semaphore:
             row = {'id': case.id, 'category': case.category, 'expected_outcome': case.expected_outcome}
-            methods = [('single_planner', SinglePlanner), ('full_graph', RecommendationGraph)]
-            if index % 2:
-                methods.reverse()
+            methods = arms[::-1] if index % 2 else arms
             for name, method in methods:
-                row[name] = await measure(method, case, fixture, client, user['access_token'], model)
+                row[name] = await measure(method, case, fixture, client, user['access_token'], model, capture_route=capture_route)
                 result = row[name]
                 print(f"{case.id} {name}: {result['outcome']} {'pass' if result['success'] else 'miss'}, {result['milliseconds']/1000:.1f}s", flush=True)
             return index, row
 
     def checkpoint():
-        report['live_summary'] = summarize_live(report['live'])
+        report['live_summary'] = summarize_live(report['live'], method_names)
+        if capture_route:
+            report['route_diagnostics'] = summarize_routes(report['live'])
         args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
 
     # One real pair first. Stop early on missing/incompatible credentials before starting other paid requests.
     _, first = await compare(0, selected[0])
     report['live'].append(first)
     checkpoint()
-    if any(first[method].get('status_code') in (401, 403, 404) for method in ('single_planner', 'full_graph')):
+    if any(first[method].get('status_code') in (401, 403, 404) for method in method_names):
         report['live_stopped'] = 'provider_auth_or_endpoint_error'
         checkpoint()
         return
@@ -106,6 +148,20 @@ async def evaluate_provider(args, cases, fixture, report, client, user):
         report['live'].append(row)
         report['live'].sort(key=lambda x: index_by_case[x['id']])
         checkpoint()
+
+
+def summarize_routes(rows):
+    cohorts = {key: [row for row in rows if row['fast_enabled']['route'] == key] for key in ('fast', 'fallback', 'full')}
+    return {
+        'routes': {key: len(value) for key, value in cohorts.items()},
+        'paired_speed_by_route': {key: summarize_live(value, ('full_graph', 'fast_enabled'))
+                                  for key, value in cohorts.items() if value},
+        'fast_cases': [row['id'] for row in cohorts['fast']],
+        'fallback_cases': [row['id'] for row in cohorts['fallback']],
+        'unexpected_fast_cases': [row['id'] for row in cohorts['fast'] if row['category'] != 'literal'],
+        'baseline_success_candidate_miss': [row['id'] for row in rows if row['full_graph']['success'] and not row['fast_enabled']['success']],
+        'candidate_success_baseline_miss': [row['id'] for row in rows if row['fast_enabled']['success'] and not row['full_graph']['success']],
+    }
 
 
 async def evaluate_cache(args, cases, fixture, report, client, user):
@@ -133,7 +189,8 @@ async def evaluate_cache(args, cases, fixture, report, client, user):
     async def execute(case):
         start = perf_counter()
         trace = []
-        graph = RecommendationGraph(token, trace.append, model=model, client=client, cache=cache, user_id=user_id)
+        graph = RecommendationGraph(token, trace.append, model=model, client=client, cache=cache, user_id=user_id,
+                                    fast_path=False, cover_components=False)
         request = RecommendationCreate(mode=case.mode, query=case.query, max_options=1)
         try:
             result = await asyncio.wait_for(graph.run(request), timeout=240)

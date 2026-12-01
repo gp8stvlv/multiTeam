@@ -3064,6 +3064,12 @@
             "minimum": 1.0,
             "title": "Limit",
             "default": 10
+          },
+          "cover_components": {
+            "type": "boolean",
+            "title": "Cover Components",
+            "description": "Reserve explicit meal components from one eligible restaurant when supported by the menu titles.",
+            "default": false
           }
         },
         "additionalProperties": false,

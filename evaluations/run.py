@@ -22,6 +22,7 @@ from pydantic import BaseModel, Field
 from evaluations.catalog_fixture import Fixture, MENUS, NUTRITION, ROOT, file_digest, lexical_search, seed_snapshot
 
 CASES = Path(__file__).with_name('cases.jsonl')
+HELDOUT = Path(__file__).with_name('heldout-cases.jsonl')
 PROFILE_EMAIL = 'gastrogid-defense-evaluation@example.test'
 LIVE_CASES = 'exact-01 exact-04 meaning-01 meaning-02 meaning-03 budget-01 nutrition-01 meal-01 meal-02 meal-03 empty-01 empty-03'.split()
 
@@ -108,6 +109,8 @@ def option_failure(option, case, fixture):
             return 'protein_limit'
     if any(code not in row['allergen_codes'] for row in facts for code in case.constraints.get('excluded_allergen_codes', [])):
         return 'allergen_absence_unproven'
+    if case.constraints.get('excluded_ingredients'):
+        return 'ingredient_absence_unproven'
     if case.constraints.get('spice_preference', 'any') != 'any':
         return 'spice_unproven'
     return None
@@ -159,9 +162,9 @@ def percentile(values, q):
     return None
 
 
-def summarize_retrieval(rows, k):
+def summarize_retrieval(rows, k, methods=('lexical', 'rag')):
     summary = {}
-    for method in ('lexical', 'rag'):
+    for method in methods:
         summary[method] = {}
         for category in ('all', *sorted({row['category'] for row in rows})):
             cases = [row[method] for row in rows if category == 'all' or row['category'] == category]
@@ -175,9 +178,9 @@ def summarize_retrieval(rows, k):
     return summary
 
 
-def summarize_live(rows):
+def summarize_live(rows, methods=('single_planner', 'full_graph')):
     summary = {}
-    for method in ('single_planner', 'full_graph'):
+    for method in methods:
         selected = [row[method] for row in rows]
         options = [option for row in selected for option in row['options']]
         summary[method] = {'cases': len(selected), 'successes': sum(x['success'] for x in selected),
@@ -245,6 +248,7 @@ async def evaluate(args):
                 'cases_sha256': file_digest(args.cases), 'embedding_model': encoder.model_name, 'retrieval_k': args.k,
                 'source_tree_sha256': checkout_fingerprint(), 'git_head': subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT,
                 capture_output=True, text=True).stdout.strip(), 'retrieval': []}
+            retrieval_methods = ('lexical', 'rag', 'components') if args.compare_components else ('lexical', 'rag')
             for case in cases:
                 constraints = dict(case.constraints)
                 if case.mode == 'meal_plan':
@@ -256,23 +260,38 @@ async def evaluate(args):
                 lhs = perf_counter()
                 baseline = lexical_search(database[1], search)
                 lexical_ms = (perf_counter() - lhs) * 1000
-                rhs = perf_counter()
-                response = await client.post('http://catalog/api/v1/search', headers=headers, json=search.model_dump(mode='json'))
-                response.raise_for_status()
-                rag = [hit['item']['id'] for hit in response.json()['items']]
-                rag_ms = (perf_counter() - rhs) * 1000
                 row = {'id': case.id, 'category': case.category}
-                for method, ids, elapsed in [('lexical', baseline, lexical_ms), ('rag', rag, rag_ms)]:
+                comparisons = [('lexical', baseline, lexical_ms)]
+                for method in retrieval_methods[1:]:
+                    split = method == 'components' and case.mode == 'meal_plan'
+                    if method == 'components' and not split:
+                        # This arm uses the original search for all non-meal requests.
+                        comparisons.append((method, rag, rag_ms))
+                        continue
+                    payload = search.model_dump(mode='json')
+                    if split:
+                        payload['cover_components'] = True
+                    rhs = perf_counter()
+                    response = await client.post('http://catalog/api/v1/search', headers=headers, json=payload)
+                    response.raise_for_status()
+                    ids = [hit['item']['id'] for hit in response.json()['items']]
+                    elapsed = (perf_counter() - rhs) * 1000
+                    if method == 'rag':
+                        rag, rag_ms = ids, elapsed
+                    comparisons.append((method, ids, elapsed))
+                for method, ids, elapsed in comparisons:
                     row[method] = {'milliseconds': round(elapsed, 4), 'metrics': retrieval_scores(ids, group_targets, args.k),
                         'ranked': [{key: fixture.items[item_id][key] for key in ('restaurant', 'dish')} for item_id in ids]}
                 report['retrieval'].append(row)
-            report['retrieval_summary'] = summarize_retrieval(report['retrieval'], args.k)
+            report['retrieval_summary'] = summarize_retrieval(report['retrieval'], args.k, retrieval_methods)
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
             print(f"Retrieval scored {len(cases)} cases and {len(fixture.items)} dishes", flush=True)
-            if args.live:
-                from evaluations.live import evaluate_provider
-                await evaluate_provider(args, cases, fixture, report, client, user)
+            if args.live or args.heldout_live or args.components_live:
+                from evaluations.live import evaluate_components, evaluate_heldout, evaluate_provider
+                compare = (evaluate_provider if args.live else
+                           evaluate_heldout if args.heldout_live else evaluate_components)
+                await compare(args, cases, fixture, report, client, user)
             if args.cache_check:
                 from evaluations.live import evaluate_cache
                 await evaluate_cache(args, cases, fixture, report, client, user)
@@ -282,16 +301,22 @@ async def evaluate(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--cases', type=Path, default=CASES)
+    parser.add_argument('--cases', type=Path, help='Override the original or held-out case file')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--k', type=int, default=5, choices=range(1, 21), metavar='1–20')
-    parser.add_argument('--live', action='store_true', help='Use the configured LLM API for the matched comparison')
+    live_experiments = parser.add_mutually_exclusive_group()
+    live_experiments.add_argument('--live', action='store_true', help='Use the configured LLM API for the original matched comparison')
+    parser.add_argument('--heldout', action='store_true', help='Use the independent follow-up cases')
+    live_experiments.add_argument('--heldout-live', action='store_true', help='Compare fixed full and fast-path routing on 12 new cases using the LLM')
+    live_experiments.add_argument('--components-live', action='store_true', help='Compare full agent runs with and without the component search on 4 cases')
+    parser.add_argument('--compare-components', action='store_true', help='Compare search with and without explicit meal component coverage')
     parser.add_argument('--cache-check', action='store_true', help='Measure live cold, repeated and changed-budget requests')
     parser.add_argument('--env-file', type=Path, help='Read only LLM variables from an optional file')
     parser.add_argument('--case', action='append', help='A live case ID, repeatable; default is a fixed diverse set of 12 cases')
     parser.add_argument('--workers', type=int, choices=(1, 2), default=1, help='How many matched case pairs to run concurrently')
     args = parser.parse_args()
-    uses_llm = args.live or args.cache_check
+    args.cases = args.cases or (HELDOUT if args.heldout or args.heldout_live or args.components_live else CASES)
+    uses_llm = args.live or args.heldout_live or args.components_live or args.cache_check
     if args.env_file and uses_llm:
         values = dotenv_values(args.env_file)
         for name in ('LLM_API_KEY', 'LLM_MODEL', 'LLM_BASE_URL', 'LLM_REASONING_EFFORT', 'LLM_MAX_TOKENS'):

@@ -13,7 +13,7 @@ from .embeddings import cosine, menu_document
 from .extraction import extract
 from .models import Base, DishRow, EvidenceRow, ImportRow, MenuItemRow, MenuVersionRow, RestaurantRow, ReviewRow, now
 from .schemas import Constraints, DraftItem, MenuDraftReplace, MenuItem, MenuResponse, MenuVersion, Restaurant, SearchHit, SearchResponse
-from .retrieval import ranking, semantic_query
+from .retrieval import COMPONENT_RANKING, HYBRID_RANKING, cover_component_rows, explicit_components, ranking, semantic_query
 from .revision import install_postgres_revision
 
 logger = logging.getLogger(__name__)
@@ -258,8 +258,14 @@ def filter_item(item, restaurant, constraints: Constraints):
 
 
 def semantic_search(session, data, encoder):
+    components = explicit_components(data.query) if data.cover_components and data.limit > 1 else ()
+    if len(components) > data.limit:
+        components = ()
+    queries = [semantic_query(data.query), *components]
     try:
-        query_vector = encoder.encode([semantic_query(data.query)])[0]
+        query_vector, *component_vectors = encoder.encode(queries)
+        if len(component_vectors) != len(components):
+            raise ValueError("Query embedding batch was incomplete")
     except Exception as exc:
         logger.exception("Semantic encoding failed")
         raise HTTPException(503, "Semantic encoder unavailable; search was not substituted") from exc
@@ -285,7 +291,8 @@ def semantic_search(session, data, encoder):
             score, matched_terms = ranking(data.query, item, similarity)
             ranked.append((score, similarity, matched_terms, item, restaurant))
     ranked.sort(key=lambda value: (value[0], value[1]), reverse=True)
-    selected = ranked[:data.limit]
+    selected, promoted = (cover_component_rows(ranked, components, component_vectors, data.constraints, data.limit)
+                          if components else (ranked[:data.limit], set()))
     restaurants = {restaurant.id: restaurant for _, _, _, _, restaurant in selected}
     ratings = restaurant_ratings(session, list(restaurants))
     point = data.constraints.near.point if data.constraints.near else None
@@ -315,6 +322,7 @@ def semantic_search(session, data, encoder):
         hits.append(SearchHit(item=item_view(item), restaurant=restaurant_views[restaurant.id],
             relevance_score=round(max(0, similarity), 6), cosine_similarity=round(similarity, 6),
             ranking_score=round(ranking_score, 6), matched_query_terms=matched_terms,
+            ranking_method=COMPONENT_RANKING if item.id in promoted else HYBRID_RANKING,
             evidence_ids=list(dict.fromkeys(evidence_ids)), warnings=warnings))
     missing = session.scalar(select(func.count(MenuItemRow.id)).join(RestaurantRow, RestaurantRow.id == MenuItemRow.restaurant_id).where(
         MenuItemRow.menu_version_id == RestaurantRow.active_menu_version_id, RestaurantRow.active.is_(True),

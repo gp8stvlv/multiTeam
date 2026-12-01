@@ -109,3 +109,24 @@ def test_cloud_export_requires_opt_in_auth_and_https(monkeypatch):
     assert LangfuseExporter.from_env() is None
     monkeypatch.setenv("LANGFUSE_BASE_URL", "https://cloud.langfuse.com")
     assert LangfuseExporter.from_env().endpoint == "https://cloud.langfuse.com/api/public/otel/v1/traces"
+
+
+@pytest.mark.parametrize("marker, expected", [
+    ("recommendation_route=fast", "fast"),
+    ("recommendation_route=fallback", "fallback"),
+    ("recommendation_cache=hit", "cache"),
+])
+def test_emits_route_and_component_counts_without_trace_messages(marker, expected):
+    exporter = LangfuseExporter("https://example.test/v1/traces", "pk", "sk", model="glm-test", environment="test")
+    obs = new_run(exporter)
+    at = datetime.now(timezone.utc).isoformat()
+    obs.step({"id": str(uuid4()), "agent": "coordinator", "status": "skipped",
+              "started_at": at, "finished_at": at, "summary": marker + "; llm_calls=0"})
+    obs.step({"id": str(uuid4()), "agent": "search", "status": "completed", "started_at": at,
+              "finished_at": at, "summary": "SECRET QUERY; component_candidates=2; llm_calls=1"})
+    obs.finish(status="completed", outcome="ready")
+    spans = exporter.queue.get_nowait()
+    meta = attributes(spans[0])
+    assert meta["langfuse.observation.metadata.route"] == expected
+    assert meta["langfuse.observation.metadata.component_candidates"] == "2"
+    assert "SECRET QUERY" not in json.dumps(spans)

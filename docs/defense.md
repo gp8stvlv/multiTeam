@@ -14,7 +14,7 @@
      --key <путь-к-ключу-SSH> --known-hosts <путь-к-known_hosts> --directory gastrogid
    ```
 
-3. На VPS в `/home/ubuntu/gastrogid` проверьте `.env`. Нужны заполненные `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL` и сохранённые секреты БД. Для пустого нового стенда сначала выполните `python3 scripts/configure.py`. На существующем стенде используйте прежний `.env`.
+3. На VPS в `/home/ubuntu/gastrogid` проверьте `.env`. Нужны заполненные `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL` и сохранённые секреты БД. Для пустого нового стенда сначала выполните `python3 scripts/configure.py`. На существующем стенде используйте прежний `.env` и добавьте `RECOMMENDATIONS_FAST_PATH=true` и `RECOMMENDATIONS_COMPONENT_SEARCH=true`, чтобы показать обновлённые режимы.
 
    ```sh
    cd /home/ubuntu/gastrogid

@@ -61,6 +61,8 @@ class RunObservation:
         self.spans: list[dict] = []
         self.step_ids: set[str] = set()
         self.cache = "miss_or_disabled"
+        self.route = "full"
+        self.component_candidates = 0
         self.calls = self.input_tokens = self.output_tokens = 0
         self.finished = False
 
@@ -73,6 +75,12 @@ class RunObservation:
             "recommendation_cache=hit; llm_calls=0", "recommendation_cache=invalidated; llm_calls=0",
         }:
             self.cache = "hit" if summary.startswith("recommendation_cache=hit;") else "invalidated"
+        if record.get("status") == "skipped" and summary in {
+            "recommendation_route=fast; llm_calls=0", "recommendation_route=fallback; llm_calls=0",
+        }:
+            self.route = "fast" if summary.startswith("recommendation_route=fast;") else "fallback"
+        if role == "search" and (match := re.search(r"; component_candidates=([1-3])(?:;|$)", summary)):
+            self.component_candidates = max(self.component_candidates, int(match[1]))
         if len(self.spans) >= MAX_SPANS_PER_RUN:
             return
         status = record.get("status")
@@ -109,6 +117,8 @@ class RunObservation:
         ended = time.time_ns()
         failed = status == "failed"
         values = {"trigger": self.trigger, "status": "failed" if failed else "completed", "cache": self.cache,
+                  "route": "cache" if self.cache == "hit" else self.route,
+                  "component_candidates": self.component_candidates,
                   "queue_ms": self.queue_ms, "processing_ms": max(0, (ended - self.started) // 1_000_000),
                   "llm_calls": self.calls, "input_tokens": self.input_tokens, "output_tokens": self.output_tokens}
         if failed:

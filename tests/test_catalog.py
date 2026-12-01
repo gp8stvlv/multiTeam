@@ -128,6 +128,58 @@ def test_exact_food_intent_reranks_imperfect_cosine_candidates(catalog):
     assert all(x["item"]["price_minor"] <= 65000 for x in hits)
 
 
+def test_component_search_reserves_distinct_dishes_with_sources_and_limits(catalog):
+    from services.catalog.retrieval import COMPONENT_RANKING
+
+    client, _, _, user, _, profile = catalog
+    profile["allergies"] = [{"code": "milk", "note": None}]
+    body = {"query": "Собери хинкали и пхали. Вместе до 1050 ₽ и до 800 ккал.", "limit": 2,
+            "constraints": {"budget_minor": 105000, "max_calories_kcal": 800}, "cover_components": True}
+    response = client.post("/api/v1/search", headers=user, json=body)
+    assert response.status_code == 200, response.text
+    hits = response.json()["items"]
+    assert len(hits) == 2
+    assert [hit["item"]["name"] for hit in hits] == ["Хинкали с грибами, 4 шт.", "Пхали со шпинатом"]
+    assert len({hit["restaurant"]["id"] for hit in hits}) == 1
+    assert sum(hit["item"]["price_minor"] for hit in hits) <= 105000
+    assert sum(hit["item"]["nutrition"]["calories_kcal"] for hit in hits) <= 800
+    assert all(hit["ranking_method"] == COMPONENT_RANKING for hit in hits)
+    assert all(hit["item"]["evidence_ids"] and set(hit["item"]["evidence_ids"]) <= set(hit["evidence_ids"]) for hit in hits)
+    assert client.post("/api/v1/search", headers=user, json=body).json() == response.json()
+
+
+@pytest.mark.parametrize("query,limit,constraints,allergies", [
+    ("Хинкали и тирамису", 5, {}, []),
+    ("Хинкали и пхали", 1, {}, []),
+    ("Хинкали и пхали", 5, {"budget_minor": 80000}, []),
+    ("Хинкали и пхали", 5, {"max_calories_kcal": 600}, []),
+    ("Хинкали и пхали", 5, {}, [{"code": "wheat"}]),
+    ("Хинкали и не пхали", 5, {}, []),
+    ("Хинкали и пхали до 1300 ₽, но без орехов", 5, {}, []),
+])
+def test_component_search_preserves_original_ranking_when_coverage_is_unsupported(catalog, query, limit, constraints, allergies):
+    client, _, _, user, _, profile = catalog
+    profile["allergies"] = allergies
+    body = {"query": query, "constraints": constraints, "limit": limit}
+    normal = client.post("/api/v1/search", headers=user, json=body)
+    flagged = client.post("/api/v1/search", headers=user, json={**body, "cover_components": True})
+    assert normal.status_code == flagged.status_code == 200
+    assert normal.json() == flagged.json()
+
+
+def test_a_menu_item_named_with_a_conjunction_is_not_split(catalog):
+    client, sessions, _, user, _, _ = catalog
+    with sessions() as session:
+        item = session.get(MenuItemRow, demo_id("item-0-0"))
+        item.name = "Хинкали и пхали"
+        session.commit()
+    body = {"query": "Хинкали и пхали", "limit": 5}
+    normal = client.post("/api/v1/search", headers=user, json=body)
+    flagged = client.post("/api/v1/search", headers=user, json={**body, "cover_components": True})
+    assert normal.status_code == flagged.status_code == 200
+    assert normal.json() == flagged.json()
+
+
 def test_hybrid_search_does_not_fallback_when_encoder_fails(catalog):
     from fastapi import HTTPException
     from services.catalog.core import semantic_search

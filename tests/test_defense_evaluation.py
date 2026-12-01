@@ -1,7 +1,8 @@
 import json
 
 from evaluations.catalog_fixture import Fixture, MENUS, identifier
-from evaluations.run import CASES, Case, assess_plan, group_ids, read_cases, retrieval_scores
+from evaluations.live import HELDOUT_LIVE_CASES
+from evaluations.run import CASES, HELDOUT, Case, assess_plan, group_ids, read_cases, retrieval_scores
 
 
 def test_frozen_benchmark_has_unique_resolvable_dish_labels_and_hard_outcomes():
@@ -25,6 +26,21 @@ def test_retrieval_metrics_penalize_missing_combination_components():
     assert retrieval_scores([], [], 2)['empty_correct']
 
 
+def test_heldout_cases_cover_exact_ambiguous_composite_and_hard_constraints_without_reusing_queries():
+    menus = json.loads(MENUS.read_text())
+    labels = {identifier('item', restaurant['name'], item['name']): {'restaurant': restaurant['name'], 'dish': item['name']}
+              for restaurant in menus for item in restaurant['items']}
+    fixture = Fixture({}, labels)
+    original = {case.query for case in read_cases(CASES)}
+    heldout = {case.id: case for case in read_cases(HELDOUT)}
+    assert len(heldout) == 24
+    assert not original & {case.query for case in heldout.values()}
+    assert all(bool(group_ids(case, fixture)) == (case.expected_outcome == 'ready') for case in heldout.values())
+    live = [heldout[key] for key in HELDOUT_LIVE_CASES]
+    assert len(live) == 12
+    assert {case.category for case in live} == {'literal', 'ambiguous', 'paraphrase', 'combination', 'allergen', 'negation'}
+
+
 def test_correct_meal_needs_source_facts_both_components_and_valid_totals():
     nutrition = {'calories_kcal': 100, 'protein_g': 10, 'fat_g': 4, 'carbs_g': 6}
     facts = {'restaurant': 'Test', 'price_minor': 30000, 'nutrition': nutrition, 'allergen_codes': []}
@@ -44,3 +60,5 @@ def test_correct_meal_needs_source_facts_both_components_and_valid_totals():
     assert not assess_plan(result, case, fixture)['success']
     allergy = case.model_copy(update={'constraints': {'excluded_allergen_codes': ['milk']}})
     assert assess_plan(result, allergy, fixture)['options'][0]['issue'] == 'allergen_absence_unproven'
+    ingredient = case.model_copy(update={'constraints': {'excluded_ingredients': ['лук']}})
+    assert assess_plan(result, ingredient, fixture)['options'][0]['issue'] == 'ingredient_absence_unproven'

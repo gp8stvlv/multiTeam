@@ -7,6 +7,8 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from .retrieval import HYBRID_RANKING
+
 
 class Model(BaseModel):
     model_config = ConfigDict(extra="forbid", from_attributes=True)
@@ -253,6 +255,7 @@ class SearchRequest(Model):
     query: str = Field(min_length=1, max_length=2000)
     constraints: Constraints = Field(default_factory=Constraints)
     limit: int = Field(default=10, ge=1, le=50)
+    cover_components: bool = Field(default=False, description="Reserve explicit meal components from one eligible restaurant when supported by the menu titles.")
 
 
 class SearchHit(Model):
@@ -262,7 +265,7 @@ class SearchHit(Model):
     cosine_similarity: float = Field(ge=-1, le=1)
     ranking_score: float = Field(ge=0, le=2)
     matched_query_terms: list[str]
-    ranking_method: str = "cosine_plus_explicit_name_tag_bonus"
+    ranking_method: str = HYBRID_RANKING
     evidence_ids: list[UUID]
     warnings: list[str]
 
