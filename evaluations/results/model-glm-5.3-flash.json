@@ -1,0 +1,303 @@
+{
+  "started_at_utc": "2026-12-13T09:56:27.861913+00:00",
+  "settings": {
+    "arms": [
+      "B3"
+    ],
+    "case_ids": [
+      "exact-01",
+      "meaning-01",
+      "meaning-02",
+      "nutrition-01",
+      "meal-01",
+      "meal-03",
+      "empty-03"
+    ],
+    "repeats": 1,
+    "cases_sha256": "202d266fdbe4cbed500db00d38a3b4217315a7416be3aa48def316abd27148eb",
+    "menu_sha256": "233ca7450ada75df01fe164ca43643a4bfa0ecbbe7183dc88579670ae88840c6",
+    "nutrition_sha256": "b32c3a36a7735291100d7bcd1c0e67320e40705f7f401c476cb6ac1e09376528",
+    "source_tree_sha256": "9d3ece0eab4a230e4e8800ee41c60daf74f432249bf865f833affdd2a3ea99aa",
+    "workers": 1,
+    "cache_enabled": false,
+    "max_options": 3,
+    "model": "glm-5.3-flash",
+    "host": "api.z.ai",
+    "temperature": 0.2,
+    "reasoning_effort": "low",
+    "max_tokens": 6000
+  },
+  "expected_runs": 7,
+  "results": [
+    {
+      "repeat": 1,
+      "id": "exact-01",
+      "category": "literal",
+      "arm": "B3",
+      "outcome": "ready",
+      "success": true,
+      "options": [
+        {
+          "dishes": [
+            "Хачапури и вино · Хинкали с вёшенками ×1"
+          ],
+          "price_minor": 9700,
+          "compliant": true,
+          "issue": null,
+          "matched_labels": true
+        }
+      ],
+      "milliseconds": 1493.67,
+      "llm_calls": 1,
+      "input_tokens": 977,
+      "output_tokens": 40,
+      "route": "fast",
+      "first_option_relevant": true
+    },
+    {
+      "repeat": 1,
+      "id": "meaning-01",
+      "category": "paraphrase",
+      "arm": "B3",
+      "outcome": "ready",
+      "success": true,
+      "options": [
+        {
+          "dishes": [
+            "THE БЫК · Гаспачо со страчателлой ×1"
+          ],
+          "price_minor": 40000,
+          "compliant": true,
+          "issue": null,
+          "matched_labels": true
+        }
+      ],
+      "milliseconds": 5941.12,
+      "llm_calls": 4,
+      "input_tokens": 13396,
+      "output_tokens": 213,
+      "route": "fallback",
+      "first_option_relevant": true
+    },
+    {
+      "repeat": 1,
+      "id": "meaning-02",
+      "category": "paraphrase",
+      "arm": "B3",
+      "outcome": "ready",
+      "success": true,
+      "options": [
+        {
+          "dishes": [
+            "Барвиха Lounge · Шоколадный фондан ×1"
+          ],
+          "price_minor": 69000,
+          "compliant": true,
+          "issue": null,
+          "matched_labels": true
+        },
+        {
+          "dishes": [
+            "THE БЫК · Шоколадный фондан ×1"
+          ],
+          "price_minor": 40000,
+          "compliant": true,
+          "issue": null,
+          "matched_labels": true
+        },
+        {
+          "dishes": [
+            "Хачапури и вино · Грушевый пирог ×1"
+          ],
+          "price_minor": 39500,
+          "compliant": true,
+          "issue": null,
+          "matched_labels": false
+        }
+      ],
+      "milliseconds": 5595.37,
+      "llm_calls": 4,
+      "input_tokens": 13660,
+      "output_tokens": 253,
+      "route": "fallback",
+      "first_option_relevant": true
+    },
+    {
+      "repeat": 1,
+      "id": "nutrition-01",
+      "category": "nutrition",
+      "arm": "B3",
+      "outcome": "ready",
+      "success": true,
+      "options": [
+        {
+          "dishes": [
+            "Барвиха Lounge · Гриль-салат с морепродуктами ×1"
+          ],
+          "price_minor": 130000,
+          "compliant": true,
+          "issue": null,
+          "matched_labels": true
+        },
+        {
+          "dishes": [
+            "Барвиха Lounge · Руккола с креветками, клубникой и сыром пармезан ×1"
+          ],
+          "price_minor": 140000,
+          "compliant": true,
+          "issue": null,
+          "matched_labels": true
+        },
+        {
+          "dishes": [
+            "THE БЫК · Салат с креветками и соусом манго ×1"
+          ],
+          "price_minor": 40000,
+          "compliant": true,
+          "issue": null,
+          "matched_labels": true
+        }
+      ],
+      "milliseconds": 6457.49,
+      "llm_calls": 4,
+      "input_tokens": 13862,
+      "output_tokens": 417,
+      "route": "full",
+      "first_option_relevant": true
+    },
+    {
+      "repeat": 1,
+      "id": "meal-01",
+      "category": "combination",
+      "arm": "B3",
+      "outcome": "ready",
+      "success": true,
+      "options": [
+        {
+          "dishes": [
+            "Хачапури и вино · Хинкали с говядиной-свининой ×1",
+            "Хачапури и вино · Пхали из свеклы ×1"
+          ],
+          "price_minor": 19200,
+          "compliant": true,
+          "issue": null,
+          "matched_labels": true
+        },
+        {
+          "dishes": [
+            "Хачапури и вино · Хинкали с бараниной ×1",
+            "Хачапури и вино · Пхали из свеклы ×1"
+          ],
+          "price_minor": 20700,
+          "compliant": true,
+          "issue": null,
+          "matched_labels": true
+        },
+        {
+          "dishes": [
+            "Хачапури и вино · Хинкали с уткой ×1",
+            "Хачапури и вино · Пхали из свеклы ×1"
+          ],
+          "price_minor": 20700,
+          "compliant": true,
+          "issue": null,
+          "matched_labels": true
+        }
+      ],
+      "milliseconds": 6896.6,
+      "llm_calls": 4,
+      "input_tokens": 15979,
+      "output_tokens": 451,
+      "route": "full",
+      "first_option_relevant": true
+    },
+    {
+      "repeat": 1,
+      "id": "meal-03",
+      "category": "combination",
+      "arm": "B3",
+      "outcome": "ready",
+      "success": true,
+      "options": [
+        {
+          "dishes": [
+            "THE БЫК · Салат с ростбифом ×1",
+            "THE БЫК · Шашлык из курицы ×1"
+          ],
+          "price_minor": 80000,
+          "compliant": true,
+          "issue": null,
+          "matched_labels": true
+        },
+        {
+          "dishes": [
+            "THE БЫК · Салат Цезарь с креветками ×1",
+            "THE БЫК · Шашлык из курицы ×1"
+          ],
+          "price_minor": 80000,
+          "compliant": true,
+          "issue": null,
+          "matched_labels": false
+        },
+        {
+          "dishes": [
+            "THE БЫК · Салат с креветками и соусом манго ×1",
+            "THE БЫК · Шашлык из курицы ×1"
+          ],
+          "price_minor": 80000,
+          "compliant": true,
+          "issue": null,
+          "matched_labels": false
+        }
+      ],
+      "milliseconds": 8581.05,
+      "llm_calls": 4,
+      "input_tokens": 13092,
+      "output_tokens": 622,
+      "route": "full",
+      "first_option_relevant": true
+    },
+    {
+      "repeat": 1,
+      "id": "empty-03",
+      "category": "no_match",
+      "arm": "B3",
+      "outcome": "no_matches",
+      "success": true,
+      "options": [],
+      "milliseconds": 9668.22,
+      "llm_calls": 8,
+      "input_tokens": 5625,
+      "output_tokens": 268,
+      "route": "full",
+      "first_option_relevant": null
+    }
+  ],
+  "provider_failures": [],
+  "catalog": {
+    "items": 209,
+    "restaurants": 3,
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+  },
+  "summary": {
+    "B3": {
+      "cases": 7,
+      "successes": 7,
+      "errors": 0,
+      "emitted_options": 14,
+      "compliant_options": 14,
+      "relevant_options": 11,
+      "latency_p50_ms": 6457.49,
+      "latency_p95_ms": 9668.22,
+      "llm_calls": 29,
+      "input_tokens": 76591,
+      "output_tokens": 2264,
+      "complete_cases": 7,
+      "always_successful": 7,
+      "inconsistent_success": 0,
+      "first_option_matches": 6,
+      "responses_with_options": 6
+    }
+  },
+  "complete": true
+}

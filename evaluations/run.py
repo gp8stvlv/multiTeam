@@ -1,7 +1,7 @@
 """Run real MiniLM retrieval locally and, optionally, paired live GLM experiments."""
 import argparse
 import asyncio
-from contextlib import AsyncExitStack, contextmanager
+from contextlib import AsyncExitStack, asynccontextmanager, contextmanager
 from datetime import datetime, timezone
 from decimal import Decimal
 from hashlib import sha256
@@ -202,9 +202,9 @@ def checkout_fingerprint():
     return digest.hexdigest()
 
 
-async def evaluate(args):
-    started = datetime.now(timezone.utc).isoformat()
-    cases = read_cases(args.cases)
+@asynccontextmanager
+async def isolated_services():
+    """Use the real services and a fresh frozen catalog without touching deployed data."""
     with TemporaryDirectory(prefix='gastrogid-eval-') as tmp, temporary_environment({
         'APP_ENV': 'test', 'CATALOG_DATABASE_URL': f'sqlite:///{tmp}/catalog.db',
         'USERS_DATABASE_URL': f'sqlite:///{tmp}/users.db', 'DEMO_ADMIN_PASSWORD': '',
@@ -216,7 +216,6 @@ async def evaluate(args):
         # Imports happen after the database and network settings are isolated.
         from services.catalog.app import create_app as create_catalog
         from services.catalog.embeddings import FastEmbedEncoder
-        from services.catalog.schemas import SearchRequest
         from services.common.db import make_database
         from services.users.app import create_app as create_users
 
@@ -240,62 +239,73 @@ async def evaluate(args):
             auth = await client.post('http://users/api/v1/auth/register', json={'email': PROFILE_EMAIL, 'password': 'local-eval-only-password'})
             auth.raise_for_status()
             user = auth.json()
-            token = user['access_token']
-            headers = {'Authorization': f'Bearer {token}'}
+            try:
+                yield database, encoder, fixture, client, user
+            finally:
+                database[0].dispose()
 
-            report = {'started_at_utc': started, 'catalog': {'restaurants': len(fixture.restaurants), 'items': len(fixture.items),
-                'menu_sha256': file_digest(MENUS), 'nutrition_sha256': file_digest(NUTRITION), 'kind': 'historic_reviewed_snapshot'},
-                'cases_sha256': file_digest(args.cases), 'embedding_model': encoder.model_name, 'retrieval_k': args.k,
-                'source_tree_sha256': checkout_fingerprint(), 'git_head': subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT,
-                capture_output=True, text=True).stdout.strip(), 'retrieval': []}
-            retrieval_methods = ('lexical', 'rag', 'components') if args.compare_components else ('lexical', 'rag')
-            for case in cases:
-                constraints = dict(case.constraints)
-                if case.mode == 'meal_plan':
-                    constraints.pop('min_protein_g', None)
-                if case.restaurant:
-                    constraints['restaurant_id'] = fixture.restaurants[case.restaurant]
-                group_targets = group_ids(case, fixture)
-                search = SearchRequest(query=case.query, constraints=constraints, limit=args.k)
-                lhs = perf_counter()
-                baseline = lexical_search(database[1], search)
-                lexical_ms = (perf_counter() - lhs) * 1000
-                row = {'id': case.id, 'category': case.category}
-                comparisons = [('lexical', baseline, lexical_ms)]
-                for method in retrieval_methods[1:]:
-                    split = method == 'components' and case.mode == 'meal_plan'
-                    if method == 'components' and not split:
-                        # This arm uses the original search for all non-meal requests.
-                        comparisons.append((method, rag, rag_ms))
-                        continue
-                    payload = search.model_dump(mode='json')
-                    if split:
-                        payload['cover_components'] = True
-                    rhs = perf_counter()
-                    response = await client.post('http://catalog/api/v1/search', headers=headers, json=payload)
-                    response.raise_for_status()
-                    ids = [hit['item']['id'] for hit in response.json()['items']]
-                    elapsed = (perf_counter() - rhs) * 1000
-                    if method == 'rag':
-                        rag, rag_ms = ids, elapsed
-                    comparisons.append((method, ids, elapsed))
-                for method, ids, elapsed in comparisons:
-                    row[method] = {'milliseconds': round(elapsed, 4), 'metrics': retrieval_scores(ids, group_targets, args.k),
-                        'ranked': [{key: fixture.items[item_id][key] for key in ('restaurant', 'dish')} for item_id in ids]}
-                report['retrieval'].append(row)
-            report['retrieval_summary'] = summarize_retrieval(report['retrieval'], args.k, retrieval_methods)
-            args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
-            print(f"Retrieval scored {len(cases)} cases and {len(fixture.items)} dishes", flush=True)
-            if args.live or args.heldout_live or args.components_live:
-                from evaluations.live import evaluate_components, evaluate_heldout, evaluate_provider
-                compare = (evaluate_provider if args.live else
-                           evaluate_heldout if args.heldout_live else evaluate_components)
-                await compare(args, cases, fixture, report, client, user)
-            if args.cache_check:
-                from evaluations.live import evaluate_cache
-                await evaluate_cache(args, cases, fixture, report, client, user)
-            database[0].dispose()
+
+async def evaluate(args):
+    from services.catalog.schemas import SearchRequest
+
+    started = datetime.now(timezone.utc).isoformat()
+    cases = read_cases(args.cases)
+    async with isolated_services() as (database, encoder, fixture, client, user):
+        token = user['access_token']
+        headers = {'Authorization': f'Bearer {token}'}
+
+        report = {'started_at_utc': started, 'catalog': {'restaurants': len(fixture.restaurants), 'items': len(fixture.items),
+            'menu_sha256': file_digest(MENUS), 'nutrition_sha256': file_digest(NUTRITION), 'kind': 'historic_reviewed_snapshot'},
+            'cases_sha256': file_digest(args.cases), 'embedding_model': encoder.model_name, 'retrieval_k': args.k,
+            'source_tree_sha256': checkout_fingerprint(), 'git_head': subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT,
+            capture_output=True, text=True).stdout.strip(), 'retrieval': []}
+        retrieval_methods = ('lexical', 'rag', 'components') if args.compare_components else ('lexical', 'rag')
+        for case in cases:
+            constraints = dict(case.constraints)
+            if case.mode == 'meal_plan':
+                constraints.pop('min_protein_g', None)
+            if case.restaurant:
+                constraints['restaurant_id'] = fixture.restaurants[case.restaurant]
+            group_targets = group_ids(case, fixture)
+            search = SearchRequest(query=case.query, constraints=constraints, limit=args.k)
+            lhs = perf_counter()
+            baseline = lexical_search(database[1], search)
+            lexical_ms = (perf_counter() - lhs) * 1000
+            row = {'id': case.id, 'category': case.category}
+            comparisons = [('lexical', baseline, lexical_ms)]
+            for method in retrieval_methods[1:]:
+                split = method == 'components' and case.mode == 'meal_plan'
+                if method == 'components' and not split:
+                    # This arm uses the original search for all non-meal requests.
+                    comparisons.append((method, rag, rag_ms))
+                    continue
+                payload = search.model_dump(mode='json')
+                if split:
+                    payload['cover_components'] = True
+                rhs = perf_counter()
+                response = await client.post('http://catalog/api/v1/search', headers=headers, json=payload)
+                response.raise_for_status()
+                ids = [hit['item']['id'] for hit in response.json()['items']]
+                elapsed = (perf_counter() - rhs) * 1000
+                if method == 'rag':
+                    rag, rag_ms = ids, elapsed
+                comparisons.append((method, ids, elapsed))
+            for method, ids, elapsed in comparisons:
+                row[method] = {'milliseconds': round(elapsed, 4), 'metrics': retrieval_scores(ids, group_targets, args.k),
+                    'ranked': [{key: fixture.items[item_id][key] for key in ('restaurant', 'dish')} for item_id in ids]}
+            report['retrieval'].append(row)
+        report['retrieval_summary'] = summarize_retrieval(report['retrieval'], args.k, retrieval_methods)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
+        print(f"Retrieval scored {len(cases)} cases and {len(fixture.items)} dishes", flush=True)
+        if args.live or args.heldout_live or args.components_live:
+            from evaluations.live import evaluate_components, evaluate_heldout, evaluate_provider
+            compare = (evaluate_provider if args.live else
+                       evaluate_heldout if args.heldout_live else evaluate_components)
+            await compare(args, cases, fixture, report, client, user)
+        if args.cache_check:
+            from evaluations.live import evaluate_cache
+            await evaluate_cache(args, cases, fixture, report, client, user)
     return report
 
 
