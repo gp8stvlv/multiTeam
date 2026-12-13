@@ -229,6 +229,27 @@ async def test_constraints_extracted_only_from_query_survive_cache_and_are_enfor
 
 
 @pytest.mark.asyncio
+async def test_cold_partial_result_caches_only_the_options_that_passed_validation(monkeypatch):
+    world, cache = CacheWorld(), RecordingCache()
+    original = RecommendationGraph.plan
+
+    async def mixed_plan(self, state):
+        update = await original(self, state)
+        update["plan"]["options"].append({"items": [{"menu_item_id": ITEM_ID, "portions": 2}]})
+        return update
+
+    monkeypatch.setattr(RecommendationGraph, "plan", mixed_plan)
+    first, _, _ = await run_cached(world, cache)
+    assert first.outcome == "ready" and len(first.options) == 1
+    assert cache.get(cache.written_keys[0]).plan["options"] == [
+        {"items": [{"menu_item_id": ITEM_ID, "portions": 1}]}
+    ]
+    repeat, model, traces = await run_cached(world, cache)
+    assert cache_hit(traces) and not model.calls and len(repeat.options) == 1
+    assert repeat.options[0].total_price_minor == 75000
+
+
+@pytest.mark.asyncio
 async def test_partial_ready_cache_validation_discards_the_entire_cached_plan():
     world, cache = CacheWorld(), RecordingCache()
     await run_cached(world, cache)

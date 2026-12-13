@@ -151,6 +151,24 @@ def test_global_queue_limit_keeps_idempotent_replays_available(client, monkeypat
     assert create_run(client, second_user).status_code == 202
 
 
+@pytest.mark.asyncio
+async def test_committed_job_wakes_a_slot_from_api_thread_only_once(client, monkeypatch):
+    notifications = service.JobNotifications(2)
+    monkeypatch.setattr(service.app.state, "wake_worker", notifications.notify, raising=False)
+    headers = auth()
+    first = await asyncio.to_thread(create_run, client, headers)
+    assert first.status_code == 202
+    await asyncio.wait_for(notifications.wait(), timeout=0.5)
+    assert service.claim_job()[0] == first.json()["id"]
+    replay = await asyncio.to_thread(create_run, client, headers)
+    assert replay.json()["id"] == first.json()["id"]
+    assert notifications.signals.empty()
+    for _ in range(8):
+        notifications.notify()
+    await asyncio.sleep(0)
+    assert notifications.signals.qsize() == 2
+
+
 def test_durable_claim_lease_recovery_and_retry_exhaustion(client):
     headers = auth()
     original = create_run(client, headers).json()

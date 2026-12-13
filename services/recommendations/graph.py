@@ -714,7 +714,8 @@ class RecommendationGraph:
 
     async def store_selection(self, initial: State, state: State, key: str | None):
         result = state["result"]
-        if key is None or result["outcome"] != "ready" or state.get("rejected"):
+        # Only the options returned by the validator are stored, never the raw plan.
+        if key is None or result["outcome"] != "ready" or not result["options"]:
             return
         try:
             async with asyncio.timeout(2):
