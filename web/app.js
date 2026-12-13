@@ -319,7 +319,7 @@ async function createAdminRestaurant(event) {
 }
 async function saveAdminDraft(event) {
   event.preventDefault();
-  const form = event.currentTarget;
+  const form = event.target;
   const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
   try {
@@ -492,7 +492,7 @@ function profileMarkup(profile) {
         <label>Любимые кухни<textarea name="favorite_cuisines" rows="3" placeholder="Грузинская, Итальянская">${escapeHtml((profile.favorite_cuisines || []).join(', '))}</textarea><small>Разделяйте запятыми или переносами строк.</small></label>
         <label>Нелюбимые ингредиенты<textarea name="disliked_ingredients" rows="3" placeholder="кинза, лук">${escapeHtml((profile.disliked_ingredients || []).join(', '))}</textarea><small>Разделяйте запятыми или переносами строк.</small></label>
         <label>Острота<select name="spice_preference"><option value="any"${selected('any')}>Любая</option><option value="mild"${selected('mild')}>Неострое или умеренно острое</option><option value="none"${selected('none')}>Только неострое</option></select></label>
-      </div><div class="allergy-heading"><h4>Аллергии</h4><button type="button" class="outline-button" id="add-allergy">+ Добавить</button></div><p class="profile-help">Код аллергена должен совпадать с кодом в API, например milk или peanuts.</p><div id="allergy-list">${(profile.allergies || []).map(allergyRow).join('')}</div></section>
+      </div><div class="allergy-heading"><h4>Аллергии</h4><button type="button" class="outline-button" id="add-allergy">+ Добавить</button></div><p class="profile-help">Код аллергена должен совпадать с кодом в меню, например milk (молоко) или peanut (арахис).</p><div id="allergy-list">${(profile.allergies || []).map(allergyRow).join('')}</div></section>
       <section class="profile-section"><h3>Персональная лента</h3><div class="profile-grid"><label>Часовой пояс<input name="timezone" type="text" required maxlength="100" value="${escapeHtml(profile.timezone || 'UTC')}" placeholder="Europe/Moscow" spellcheck="false"></label></div><label class="profile-toggle"><input name="proactive_enabled" type="checkbox" ${profile.proactive_enabled ? 'checked' : ''}><span>Подбирать предложения на день автоматически</span></label><p class="profile-help">Лента рекомендаций пока доступна через API, но ещё не показана на сайте.</p></section>
       <p class="form-error hidden" id="profile-error" role="alert"></p><button class="primary-button" type="submit">Сохранить профиль</button>
     </form><button class="outline-button" id="logout-button">Выйти из аккаунта</button></div>`;
@@ -516,6 +516,7 @@ async function saveProfile(event) {
   try {
     const body = profilePatch(new FormData(form));
     await api('/me/profile', { method: 'PATCH', body });
+    cancelSearch();
     toast('Профиль обновлён.');
   } catch (error) {
     errorElement.textContent = error.message;

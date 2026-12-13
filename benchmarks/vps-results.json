@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-13",
+  "environment": "HTTPS, Chromium, VPS 2 vCPU / 2 GiB, PostgreSQL with pgvector, MiniLM-L12-v2, glm-5.3-flash",
+  "active_real_restaurants": 35,
+  "restaurants_with_menus": 15,
+  "dishes": 609,
+  "dishes_with_evidence": 609,
+  "estimated_nutrition": 394,
+  "unknown_nutrition": 215,
+  "search_check": "First item in each newly published menu, top 5 across all restaurants, budget equal to the listed price.",
+  "search": [
+    {
+      "restaurant": "AVA",
+      "query": "Гребешок с томатами и трюфелем",
+      "budget_minor": 88000,
+      "rank": 1
+    },
+    {
+      "restaurant": "Bro&N",
+      "query": "Карпаччо из говядины",
+      "budget_minor": 123000,
+      "rank": 1
+    },
+    {
+      "restaurant": "Patriki",
+      "query": "Гуакамоле с чипсами",
+      "budget_minor": 69000,
+      "rank": 2
+    },
+    {
+      "restaurant": "Magritte",
+      "query": "Тартар из дорадо с томатами",
+      "budget_minor": 210000,
+      "rank": 1
+    },
+    {
+      "restaurant": "Рыба моя",
+      "query": "Севиче из сибаса",
+      "budget_minor": 129000,
+      "rank": 1
+    },
+    {
+      "restaurant": "Ima",
+      "query": "Огурцы юдзу",
+      "budget_minor": 49000,
+      "rank": 1
+    },
+    {
+      "restaurant": "Машенька",
+      "query": "Уха из трёх видов рыб",
+      "budget_minor": 130000,
+      "rank": 1
+    },
+    {
+      "restaurant": "Оджахури — Садовая",
+      "query": "Аджапсандали",
+      "budget_minor": 72000,
+      "rank": 1
+    },
+    {
+      "restaurant": "Selfie",
+      "query": "Белые грузди с тартаром из огурца и свежим хреном",
+      "budget_minor": 40000,
+      "rank": 1
+    },
+    {
+      "restaurant": "Сахалин",
+      "query": "Веганский: авокадо, салат айсберг и маринованный дайкон",
+      "budget_minor": 95000,
+      "rank": 1
+    }
+  ],
+  "workflow": "Fresh user per trial. Web meal_plan for Хачапури, 1200 RUB, exact repeat, then same request excluding milk. Browser time includes polling. Backend measures queued through completion.",
+  "trials": [
+    {
+      "trial": 1,
+      "stage": "first",
+      "browser_seconds": 8.93,
+      "outcome": "ready",
+      "backend_ms": 8346,
+      "options": 1,
+      "llm_calls": 4,
+      "cache_hit": false,
+      "validator": true,
+      "input_tokens": 13473,
+      "output_tokens": 465
+    },
+    {
+      "trial": 1,
+      "stage": "repeat",
+      "browser_seconds": 0.86,
+      "outcome": "ready",
+      "backend_ms": 150,
+      "options": 1,
+      "llm_calls": 0,
+      "cache_hit": true,
+      "validator": true,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "trial": 1,
+      "stage": "allergy",
+      "browser_seconds": 0.89,
+      "outcome": "no_matches",
+      "backend_ms": 346,
+      "options": 0,
+      "llm_calls": 0,
+      "cache_hit": false,
+      "validator": true,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "trial": 2,
+      "stage": "first",
+      "browser_seconds": 10.43,
+      "outcome": "ready",
+      "backend_ms": 9166,
+      "options": 1,
+      "llm_calls": 4,
+      "cache_hit": false,
+      "validator": true,
+      "input_tokens": 13443,
+      "output_tokens": 433
+    },
+    {
+      "trial": 2,
+      "stage": "repeat",
+      "browser_seconds": 0.87,
+      "outcome": "ready",
+      "backend_ms": 228,
+      "options": 1,
+      "llm_calls": 0,
+      "cache_hit": true,
+      "validator": true,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "trial": 2,
+      "stage": "allergy",
+      "browser_seconds": 0.89,
+      "outcome": "no_matches",
+      "backend_ms": 290,
+      "options": 0,
+      "llm_calls": 0,
+      "cache_hit": false,
+      "validator": true,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "trial": 3,
+      "stage": "first",
+      "browser_seconds": 6.44,
+      "outcome": "ready",
+      "backend_ms": 6058,
+      "options": 1,
+      "llm_calls": 4,
+      "cache_hit": false,
+      "validator": true,
+      "input_tokens": 13653,
+      "output_tokens": 293
+    },
+    {
+      "trial": 3,
+      "stage": "repeat",
+      "browser_seconds": 0.85,
+      "outcome": "ready",
+      "backend_ms": 116,
+      "options": 1,
+      "llm_calls": 0,
+      "cache_hit": true,
+      "validator": true,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "trial": 3,
+      "stage": "allergy",
+      "browser_seconds": 0.85,
+      "outcome": "no_matches",
+      "backend_ms": 189,
+      "options": 0,
+      "llm_calls": 0,
+      "cache_hit": false,
+      "validator": true,
+      "input_tokens": 0,
+      "output_tokens": 0
+    }
+  ]
+}

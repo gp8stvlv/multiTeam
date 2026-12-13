@@ -4,6 +4,16 @@ import { pollRecommendation } from './recommendations.js';
 
 const queued = { id: 'existing-run', status: 'queued' };
 
+test('checks for a cached result early and then resumes the usual cadence', async () => {
+  const delays = [];
+  await pollRecommendation({
+    run: queued, wait: async (ms) => { delays.push(ms); },
+    load: async (id) => ({ id, status: delays.length < 3 ? 'running' : 'completed' }),
+    onUpdate: () => {},
+  });
+  assert.deepEqual(delays, [400, 1600, 2000]);
+});
+
 test('keeps waiting past the old 88-second cutoff and stops on the result', async () => {
   let elapsed = 0;
   let requests = 0;
@@ -22,7 +32,7 @@ test('keeps waiting past the old 88-second cutoff and stops on the result', asyn
   assert.equal(outcome.status, 'finished');
   assert.equal(outcome.run.status, 'completed');
   assert.equal(elapsed, 100000);
-  assert.equal(requests, 50);
+  assert.equal(requests, 51);
   assert.equal(updates.at(-1), 'completed');
 });
 
@@ -56,7 +66,7 @@ test('pausing and resuming continues the same server job without recreating it',
     load: async (id) => { requested.push(id); return { id, status: 'completed' }; },
   });
   assert.equal(resumed.status, 'finished');
-  assert.deepEqual(requested, [queued.id, queued.id, queued.id]);
+  assert.deepEqual(requested, [queued.id, queued.id, queued.id, queued.id]);
 });
 
 test('failed jobs are terminal and a polling error does not fabricate a failed job', async () => {

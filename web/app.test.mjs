@@ -51,7 +51,9 @@ async function browser(t, request, { localMode = false } = {}) {
   t.after(() => { for (const [key, original] of originals) globalThis[key] = original; });
   await import(`./app.js?test=${moduleVersion++}`);
   const click = (target) => documentEvents.get('click')({ target: { closest: () => ({ dataset: {}, ...target }) } });
-  const submit = (selector) => element(selector).events.get('submit')({ preventDefault() {} });
+  const submit = (selector, target = element(selector)) => element(selector).events.get('submit')({
+    target, currentTarget: element(selector), preventDefault() {},
+  });
   element('#auth-api-key').value = localMode ? '' : 'test-team-key';
   element('#auth-email').value = 'user@example.test';
   element('#auth-password').value = 'password';
@@ -94,6 +96,44 @@ test('ignores duplicate submissions and an accepted response arriving after New 
   accepted.resolve({ id: 'old-run', status: 'queued' });
   await first;
   assert.equal(ui.element('#results-content').innerHTML, content);
+  assert.equal(ui.element('#search-submit').disabled, false);
+});
+
+test('saving a changed profile cancels the previous request before it can display stale results', async (t) => {
+  const pending = deferred();
+  let signal;
+  const ui = await browser(t, (url, options) => {
+    if (url.endsWith('/me/profile')) {
+      assert.equal(options.method, 'PATCH');
+      assert.equal(JSON.parse(options.body).allergies[0].code, 'milk');
+      return {};
+    }
+    assert.ok(url.endsWith('/search'));
+    signal = options.signal;
+    return pending.promise;
+  });
+  const oldSearch = ui.submit('#search-form');
+  await until(() => signal);
+  const form = { id: 'profile-form', querySelector: () => ui.element('#profile-submit') };
+  const NativeFormData = globalThis.FormData;
+  t.after(() => { globalThis.FormData = NativeFormData; });
+  globalThis.FormData = class extends NativeFormData {
+    constructor(target) {
+      super();
+      assert.equal(target, form);
+      this.set('timezone', 'UTC');
+      this.set('currency', 'RUB');
+      this.set('spice_preference', 'any');
+      this.set('allergy_code', 'milk');
+      this.set('allergy_note', '');
+    }
+  };
+  ui.submit('#page-profile', form);
+  await until(() => !ui.element('#profile-submit').disabled);
+  assert.equal(signal.aborted, true);
+  pending.resolve({ items: [{ item: { name: 'Сырное блюдо' } }] });
+  await oldSearch;
+  assert.doesNotMatch(ui.element('#results-content').innerHTML, /Сырное блюдо/);
   assert.equal(ui.element('#search-submit').disabled, false);
 });
 

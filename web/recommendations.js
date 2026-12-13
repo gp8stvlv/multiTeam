@@ -16,9 +16,12 @@ export async function pollRecommendation({
   now = () => performance.now(), wait = delay,
 }) {
   const started = now();
+  // Check once for a cached result before switching to the regular cadence.
+  const early = Math.min(400, intervalMs / 2);
+  const initialDelays = run.status === 'queued' ? [early, intervalMs - early] : [];
   while (!signal?.aborted && !isFinishedRun(run)) {
     if (now() - started >= timeoutMs) return { status: 'paused', run };
-    await wait(intervalMs, signal);
+    await wait(initialDelays.shift() ?? intervalMs, signal);
     if (signal?.aborted) break;
     const updated = await load(run.id, signal);
     if (signal?.aborted) break;
