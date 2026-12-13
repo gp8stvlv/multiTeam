@@ -179,6 +179,8 @@ async def worker_slot(cache, client, telemetry, notifications):
             try:
                 token = create_access_token(Principal(user_id), lifetime_seconds=1800)
                 graph_kwargs = {"observe_call": observation.model_call} if observation else {}
+                if trigger == "proactive":
+                    graph_kwargs["proactive"] = True
                 result = await asyncio.wait_for(RecommendationGraph(token, trace, client=client, cache=cache, user_id=user_id, **graph_kwargs)
                     .run(RecommendationCreate.model_validate(payload), context), timeout=600)
                 result = RecommendationResult.model_validate(result).model_dump(mode="json")
@@ -249,7 +251,8 @@ async def proactive_cycle():
             constraints = {"budget_minor": profile.get("default_budget_minor"), "currency": profile["currency"]}
             if remaining is not None:
                 constraints["max_calories_kcal"] = float(remaining)
-            payload = RecommendationCreate(mode="meal_plan", query="Предложи обед или ужин" + (f"; любимые кухни: {cuisines}" if cuisines else ""),
+            meal = "обед" if local.hour < 16 else "ужин"
+            payload = RecommendationCreate(mode="meal_plan", query=f"Горячее блюдо на {meal}" + (f"; любимые кухни: {cuisines}" if cuisines else ""),
                                            constraints=constraints, max_options=2).model_dump(mode="json")
             try:
                 run = enqueue(context["user_id"], payload, "proactive:" + key, "proactive")

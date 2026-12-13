@@ -26,7 +26,7 @@ def require_gateway_access(response):
         raise AssertionError("Public gateway rejected X-API-Key (HTTP 403); set a valid GASTRO_API_KEY")
 
 
-def catalog_sample(api_call):
+def catalog_sample(api_call, *, require_calories=False):
     offset = 0
     while True:
         page = api_call("GET", "/restaurants", params={"limit": 100, "offset": offset})
@@ -34,11 +34,14 @@ def catalog_sample(api_call):
             if not restaurant["active"] or not restaurant["active_menu_version_id"]:
                 continue
             menu = api_call("GET", f"/restaurants/{restaurant['id']}/menu")
-            if menu["items"]:
-                return restaurant, menu["items"][0]
+            for item in menu["items"]:
+                if not require_calories or item["nutrition"]["calories_kcal"] is not None:
+                    return restaurant, item
         offset += len(page["items"])
         if not page["items"] or offset >= page["total"]:
             break
+    if require_calories:
+        raise AssertionError("Proactive check needs a published dish with known calories")
     raise AssertionError("Catalog needs at least one active restaurant with a nonempty published menu")
 
 
@@ -211,7 +214,7 @@ try:
     if args.public:
         # Probe owner-scoped recommendation routes without starting inference.
         assert isinstance(call("GET", "/me/feed")["items"], list)
-    restaurant, item = catalog_sample(call)
+    restaurant, item = catalog_sample(call, require_calories=args.proactive)
     evidence = call("GET", f"/evidence/{item['evidence_ids'][0]}")
     assert evidence["restaurant_id"] == item["restaurant_id"]
     print("PASS auth, catalog, versioned menu and source evidence")

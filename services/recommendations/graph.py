@@ -213,8 +213,10 @@ class RecommendationGraph:
     def __init__(self, token: str, save_trace: Callable[[dict], None], model=None, client=None,
                  *, cache: RecommendationCache | None = None, user_id: str | None = None,
                  observe_call: Callable[[str, str, int, int, dict, bool], None] | None = None,
-                 fast_path: bool | None = None, cover_components: bool | None = None):
+                 fast_path: bool | None = None, cover_components: bool | None = None,
+                 proactive: bool = False):
         self.token, self.save_trace = token, save_trace
+        self.proactive = proactive
         self.model = model if model is not None else create_model()
         self.client = client if client is not None else httpx.AsyncClient(timeout=30)
         self.owns_client = client is None
@@ -402,6 +404,10 @@ class RecommendationGraph:
     async def coordinate(self, state):
         if state.get("eligibility_empty"):
             return {"decision": {"action": "finish"}, "iterations": state["iterations"] + 1}
+        # The scheduler already supplies structured limits and cannot answer a question.
+        if self.proactive and not state["candidates"]:
+            return {"decision": {"action": "search" if not state["search_count"] else "finish"},
+                    "search_query": state["request"]["query"], "iterations": state["iterations"] + 1}
         if state["iterations"] >= 8:
             return {"decision": {"action": "finish"}, "iterations": state["iterations"] + 1}
         if state["candidates"] or state["search_count"] >= 2:
@@ -633,7 +639,8 @@ class RecommendationGraph:
                 "version": 2, "user_id": self.user_id, "request": request, "context": context,
                 "local_day": datetime.now(ZoneInfo(context["profile"]["timezone"])).date().isoformat(),
                 "catalog_revision": revision,
-                "routing": {"fast_path": self.fast_path, "cover_components": self.cover_components},
+                "routing": {"fast_path": self.fast_path, "cover_components": self.cover_components,
+                            "proactive": self.proactive},
                 "model": {key: os.getenv(key, default) for key, default in (
                     ("LLM_BASE_URL", ""), ("LLM_MODEL", ""), ("LLM_REASONING_EFFORT", "low"),
                     ("LLM_MAX_TOKENS", "6000"))},

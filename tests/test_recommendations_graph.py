@@ -130,6 +130,27 @@ async def run_world(world, request=None, model=None):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("has_results", [True, False])
+async def test_proactive_search_uses_structured_limits_without_an_interactive_question(has_results):
+    world = World()
+    world.empty_search = not has_results
+    model = ScriptedModel(decisions=[{"action": "clarify"}])
+    request = RecommendationCreate(mode="meal_plan", query="Горячее блюдо на обед",
+                                   constraints={"max_calories_kcal": 700, "budget_minor": 80000})
+    traces = []
+    async with httpx.AsyncClient(transport=httpx.MockTransport(world.respond)) as client:
+        graph = RecommendationGraph("fixture", traces.append, model=model, client=client, proactive=True)
+        result = await graph.run(request)
+    assert result["outcome"] == ("ready" if has_results else "no_matches")
+    assert all(name != "CoordinatorDecision" for name, _ in model.calls)
+    assert traces[-1]["agent"] == "validator"
+    search = next(r for r in world.calls if r.url.path.endswith("/search"))
+    limits = json.loads(search.content)["constraints"]
+    assert limits["budget_minor"] == 80000 and limits["max_calories_kcal"] == 700
+    assert limits["spice_preference"] == "mild"
+
+
+@pytest.mark.asyncio
 async def test_real_langgraph_specialists_tools_final_calculation_and_trace():
     world = World()
     result, traces = await run_world(world)
