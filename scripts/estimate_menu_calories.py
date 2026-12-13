@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MENU = ROOT / "scripts/menu-data/verified-restaurants.json"
 OUTPUT = ROOT / "scripts/menu-data/calorie-estimates.json"
 MACRO_FILE = ROOT / "scripts/menu-data/fndds-macros.json"
+MOSCOW_PROFILES = ROOT / "scripts/menu-data/moscow-nutrition-profiles.json"
 
 # (FoodData Central ID, kcal per 100 g, representative FNDDS food). In particular,
 # mozzarella stands in for suluguni and fried potato for fried sweet potato.
@@ -441,15 +442,18 @@ def profile_lines(block):
 
 
 def estimate(item, grams, recipe_name, weight_note):
-    recipe = RECIPES[recipe_name]
+    return estimate_components(item, grams, RECIPES[recipe_name], weight_note)
+
+
+def estimate_components(item, grams, recipe, weight_note, *, reviewed=False):
+    if not 0 < grams <= 100000 or any(key not in REF or not share > 0 for key, share in recipe.items()):
+        raise ValueError(f"Invalid portion or component for {item['name']}")
     if round(sum(recipe.values()), 8) != 100:
-        raise ValueError(f"Recipe {recipe_name} does not total 100%")
+        raise ValueError(f"Recipe for {item['name']} does not total 100%")
     reference = []
     total = 0.0
     macro_totals = {"protein_g": 0.0, "fat_g": 0.0, "carbs_g": 0.0}
     for component, percentage in recipe.items():
-        if percentage == 0:
-            continue
         fdc_id, density, label = REF[component]
         component_g = grams * percentage / 100
         total += component_g * density / 100
@@ -462,8 +466,9 @@ def estimate(item, grams, recipe_name, weight_note):
         + "; ".join(reference)
         + ". Энергетическая ценность компонентов — USDA FoodData Central, FNDDS 2021–2023, "
         "ккал и БЖУ на 100 г; калории округлены до 10 ккал, БЖУ до 0,1 г. "
-        "Доли ингредиентов и выход блюда не подтверждены рестораном."
     )
+    method += ("Аналоги и доли условны. Ресторан не подтверждал расчёт КБЖУ." if reviewed else
+               "Доли ингредиентов и выход блюда не подтверждены рестораном.")
     if len(method) > 2000:
         raise ValueError(f"Nutrition method too long: {item['name']}")
     return {
@@ -471,6 +476,37 @@ def estimate(item, grams, recipe_name, weight_note):
         **{nutrient: round(value, 1) for nutrient, value in macro_totals.items()},
         "source": "estimated", "basis": "per_portion", "method": method,
     }
+
+
+def reviewed_portions(restaurant):
+    """Return optional draft fields only for previously reviewed dishes at this branch."""
+    profile = json.loads(MOSCOW_PROFILES.read_text(encoding="utf-8")).get(restaurant["name"])
+    if profile is None:
+        return {}
+    if profile["address"] != restaurant["address"] or profile["menu_url"] != restaurant["source_url"]:
+        raise ValueError(f"Restaurant or menu source changed for {restaurant['name']}")
+    if profile["basis"] not in {"menu", "delivery"}:
+        raise ValueError(f"Unknown portion basis for {restaurant['name']}")
+    items = {item["name"]: item for item in restaurant["items"]}
+    if len(items) != len(restaurant["items"]):
+        raise ValueError(f"Duplicate menu names for {restaurant['name']}")
+    result = {}
+    for row in profile["items"]:
+        name, grams = row["name"], row["grams"]
+        if name in result or name not in items or items[name]["price_minor"] != row["price_minor"]:
+            raise ValueError(f"Reviewed dish missing, duplicated or repriced: {name}")
+        if items[name].get("portion_weight_g", grams) != grams:
+            raise ValueError(f"Portion weight changed for {name}")
+        fields = {}
+        if profile["basis"] == "menu":
+            fields["portion_weight_g"] = grams
+            note = f"масса {grams} г по прейскуранту"
+        else:
+            note = f"за ориентир взята порция доставки {grams} г, в зале масса может отличаться"
+        note += f" ({profile['weight_url']}, {row['source']}, проверено {profile['checked_at']})"
+        fields["nutrition"] = estimate_components(items[name], grams, row["assumed_percent"], note, reviewed=True)
+        result[name] = fields
+    return result
 
 
 def build():

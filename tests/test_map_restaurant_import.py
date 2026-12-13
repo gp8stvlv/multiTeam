@@ -73,6 +73,23 @@ def test_reviewed_menu_row_needs_matching_name_and_price_on_the_source_page():
     assert find_evidence("pdf", draft_row, [page, wrong_page, verified], verify_price=True) == "verified"
 
 
+def test_ocr_variant_requires_review_and_matching_price():
+    item = {"name": "Мисо-карамель", "price_minor": 65000, "source_page": 1}
+    page = {"id": "reviewed", "page_number": 1, "fragment_text": "Мисокарамель 650"}
+    with pytest.raises(RuntimeError, match="Source evidence missing"):
+        find_evidence("pdf", item, [page], verify_price=True)
+    item["reviewed_ocr_names"] = ["Мисокарамель"]
+    assert find_evidence("pdf", item, [page], verify_price=True) == "reviewed"
+    with pytest.raises(RuntimeError, match="Source evidence missing"):
+        find_evidence("pdf", item, [{**page, "fragment_text": "Мисокарамель 750"}], verify_price=True)
+
+
+def test_local_admin_settings_support_matching_quotes(tmp_path, monkeypatch):
+    monkeypatch.setattr(menu_import, "ROOT", tmp_path)
+    (tmp_path / ".env").write_text("NAME='quoted'\nOTHER=\"a=b\"\nUNPAIRED=unmatched'\n")
+    assert menu_import.local_settings() == {"NAME": "quoted", "OTHER": "a=b", "UNPAIRED": "unmatched'"}
+
+
 def test_download_keeps_reviewed_pages_in_their_selected_order(tmp_path, monkeypatch):
     with pymupdf.open() as document:
         for number in range(1, 4):
