@@ -1,0 +1,40 @@
+{
+  "Magritte": {
+    "address": "Москва, улица Варварка, 14",
+    "menu_url": "https://magritte.rest/uploads/2026.11.27-magritte-menu.pdf",
+    "weight_url": "https://magritte.rest/uploads/prejskurant-meraki.pdf",
+    "checked_at": "2026-12-13",
+    "basis": "menu",
+    "items": [
+      {"name": "Буррата с томатами", "price_minor": 160000, "source": "стр. 1, Буратта с томатами", "grams": 320, "assumed_percent": {"cheese": 40, "tomato": 53, "oil": 5, "greens": 2}},
+      {"name": "Паккери Качо-э-пепе", "price_minor": 195000, "source": "стр. 4, Паккери Каччо-э-пепе", "grams": 290, "assumed_percent": {"pasta": 73, "parmesan": 18, "butter": 7, "oil": 2}},
+      {"name": "Рататуй", "price_minor": 110000, "source": "стр. 6", "grams": 200, "assumed_percent": {"vegetables": 45, "eggplant": 25, "tomato": 20, "oil": 10}},
+      {"name": "Тирамису", "price_minor": 145000, "source": "стр. 6", "grams": 200, "assumed_percent": {"tiramisu": 100}},
+      {"name": "Семифредо", "price_minor": 55000, "source": "стр. 6", "grams": 50, "assumed_percent": {"cream": 55, "walnut": 15, "egg": 10, "sugar": 20}}
+    ]
+  },
+  "Оджахури — Садовая": {
+    "address": "Москва, Садовая-Черногрязская улица, 22, стр. 1",
+    "menu_url": "https://ojakhuri.ru/wp-content/uploads/2026/09/sadovaya-omnovnoe.pdf",
+    "weight_url": "https://delivery.ojakhuri.ru/sadovaya/",
+    "checked_at": "2026-12-13",
+    "basis": "delivery",
+    "items": [
+      {"name": "Аджапсандали", "price_minor": 72000, "source": "ID 6085", "grams": 200, "assumed_percent": {"eggplant": 45, "tomato": 20, "vegetables": 30, "greens": 5}},
+      {"name": "Баклажаны с орехами", "price_minor": 77000, "source": "ID 6083", "grams": 150, "assumed_percent": {"eggplant": 70, "walnut": 30}},
+      {"name": "Ассорти пхали", "price_minor": 77000, "source": "ID 6216", "grams": 150, "assumed_percent": {"greens": 25, "vegetables": 25, "beet": 25, "walnut": 25}},
+      {"name": "Ассорти грузинских сыров", "price_minor": 89000, "source": "ID 6100", "grams": 250, "assumed_percent": {"cheese": 100}},
+      {"name": "Салат по-грузински", "price_minor": 75000, "source": "ID 6104", "grams": 200, "assumed_percent": {"tomato": 45, "cucumber": 40, "vegetables": 10, "greens": 5}},
+      {"name": "Цезаридзе с креветками", "price_minor": 129000, "source": "ID 6460", "grams": 200, "assumed_percent": {"shrimp": 25, "cheese": 10, "tomato": 5, "greens": 35, "bread": 10, "caesar": 15}},
+      {"name": "Хачапури Ачарули", "price_minor": 67000, "source": "ID 6166", "grams": 280, "assumed_percent": {"bread": 45, "cheese": 40, "egg": 15}},
+      {"name": "Лаваш из тандыра", "price_minor": 11000, "source": "ID 6177", "grams": 110, "assumed_percent": {"bread": 100}},
+      {"name": "Оджахури из курицы", "price_minor": 79000, "source": "ID 6363, 150 + 200 г", "grams": 350, "assumed_percent": {"chicken": 43, "fries": 44, "vegetables": 10, "greens": 3}},
+      {"name": "Оджахури из баранины", "price_minor": 99000, "source": "ID 6191, 150 + 200 г", "grams": 350, "assumed_percent": {"lamb": 43, "fries": 44, "vegetables": 10, "greens": 3}},
+      {"name": "Чашушули из говядины", "price_minor": 129000, "source": "ID 6193", "grams": 300, "assumed_percent": {"braised_beef": 100}},
+      {"name": "Шашлык из курицы", "price_minor": 84000, "source": "ID 6249", "grams": 220, "assumed_percent": {"chicken": 100}},
+      {"name": "Шашлык из баранины", "price_minor": 125000, "source": "ID 6256", "grams": 200, "assumed_percent": {"lamb": 100}},
+      {"name": "Грибы, жаренные на мангале", "price_minor": 52000, "source": "ID 6262", "grams": 180, "assumed_percent": {"mushroom": 100}},
+      {"name": "Мацони с мёдом и орехами", "price_minor": 43000, "source": "ID 6148", "grams": 275, "assumed_percent": {"yogurt": 83, "honey": 10, "walnut": 7}}
+    ]
+  }
+}

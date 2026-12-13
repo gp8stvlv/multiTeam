@@ -86,6 +86,9 @@ def enqueue(user_id, payload, key, trigger="manual", context=None):
             if not previous or previous.payload_hash != payload_hash:
                 raise HTTPException(409, "Conflicting recommendation request")
             return serialize(previous)
+        notify = getattr(app.state, "wake_worker", None)
+        if notify:
+            notify()
         return serialize(row)
 
 
@@ -123,22 +126,46 @@ async def heartbeat(request_id, lease):
             session.commit()
 
 
-async def worker(telemetry: LangfuseExporter | None = None, concurrency: int | None = None):
+class JobNotifications:
+    """Wake one local slot per commit. The database remains authoritative across processes."""
+
+    def __init__(self, slots):
+        self.loop = asyncio.get_running_loop()
+        self.signals = asyncio.Queue(maxsize=slots)
+
+    def notify(self):
+        self.loop.call_soon_threadsafe(self._signal)
+
+    def _signal(self):
+        if not self.signals.full():
+            self.signals.put_nowait(None)
+
+    async def wait(self):
+        try:
+            async with asyncio.timeout(1):
+                await self.signals.get()
+                self.signals.task_done()
+        except TimeoutError:
+            pass
+
+
+async def worker(telemetry: LangfuseExporter | None = None, concurrency: int | None = None, notifications=None):
     slots = concurrency or bounded_setting("RECOMMENDATIONS_CONCURRENCY", 2, 16)
+    notifications = notifications or JobNotifications(slots)
     cache = RecommendationCache()
     limits = httpx.Limits(max_connections=max(16, slots * 6), max_keepalive_connections=max(8, slots * 3))
     async with httpx.AsyncClient(timeout=30, limits=limits) as client:
         async with asyncio.TaskGroup() as group:
             for _ in range(slots):
-                group.create_task(worker_slot(cache, client, telemetry))
+                group.create_task(worker_slot(cache, client, telemetry, notifications))
 
 
-async def worker_slot(cache, client, telemetry):
+async def worker_slot(cache, client, telemetry, notifications):
     while True:
         try:
             job = claim_job()
             if not job:
-                await asyncio.sleep(1)
+                await notifications.wait()
                 continue
             request_id, user_id, payload, context, lease, trigger, queued_at = job
             observation = telemetry.start(request_id, trigger, queued_at, now()) if telemetry else None
@@ -152,6 +179,8 @@ async def worker_slot(cache, client, telemetry):
             try:
                 token = create_access_token(Principal(user_id), lifetime_seconds=1800)
                 graph_kwargs = {"observe_call": observation.model_call} if observation else {}
+                if trigger == "proactive":
+                    graph_kwargs["proactive"] = True
                 result = await asyncio.wait_for(RecommendationGraph(token, trace, client=client, cache=cache, user_id=user_id, **graph_kwargs)
                     .run(RecommendationCreate.model_validate(payload), context), timeout=600)
                 result = RecommendationResult.model_validate(result).model_dump(mode="json")
@@ -222,7 +251,8 @@ async def proactive_cycle():
             constraints = {"budget_minor": profile.get("default_budget_minor"), "currency": profile["currency"]}
             if remaining is not None:
                 constraints["max_calories_kcal"] = float(remaining)
-            payload = RecommendationCreate(mode="meal_plan", query="Предложи обед или ужин" + (f"; любимые кухни: {cuisines}" if cuisines else ""),
+            meal = "обед" if local.hour < 16 else "ужин"
+            payload = RecommendationCreate(mode="meal_plan", query=f"Горячее блюдо на {meal}" + (f"; любимые кухни: {cuisines}" if cuisines else ""),
                                            constraints=constraints, max_options=2).model_dump(mode="json")
             try:
                 run = enqueue(context["user_id"], payload, "proactive:" + key, "proactive")
@@ -257,10 +287,13 @@ async def lifespan(app):
         bounded_setting("RECOMMENDATIONS_MAX_ACTIVE", 256, 10_000)
         telemetry = LangfuseExporter.from_env()
         exporter_task = asyncio.create_task(telemetry.run()) if telemetry else None
-        tasks = [asyncio.create_task(worker(telemetry, concurrency)), asyncio.create_task(scheduler())]
+        notifications = JobNotifications(concurrency)
+        app.state.wake_worker = notifications.notify
+        tasks = [asyncio.create_task(worker(telemetry, concurrency, notifications)), asyncio.create_task(scheduler())]
     try:
         yield
     finally:
+        app.state.wake_worker = None
         for task in tasks:
             task.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)

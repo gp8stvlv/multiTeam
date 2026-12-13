@@ -219,6 +219,21 @@ def test_smoke_explains_missing_published_dishes(smoke_catalog_sample, restauran
     assert "/restaurants/inactive/menu" not in visited
 
 
+def test_proactive_sample_skips_dishes_with_unknown_calories(smoke_catalog_sample):
+    restaurant = {"id": "r", "active": True, "active_menu_version_id": "v"}
+    items = [{"nutrition": {"calories_kcal": None}}, {"nutrition": {"calories_kcal": 350}}]
+
+    def api_call(method, path, **kwargs):
+        if path == "/restaurants":
+            return {"items": [restaurant], "total": 1}
+        return {"items": items}
+
+    assert smoke_catalog_sample(api_call, require_calories=True) == (restaurant, items[1])
+    items.pop()
+    with pytest.raises(AssertionError, match="known calories"):
+        smoke_catalog_sample(api_call, require_calories=True)
+
+
 def test_smoke_searches_later_pages_for_published_menu(smoke_catalog_sample):
     unpublished = [{"id": f"unpublished-{index}", "active": True, "active_menu_version_id": None}
                    for index in range(100)]

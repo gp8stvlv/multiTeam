@@ -25,6 +25,7 @@ from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "scripts/menu-data/verified-restaurants.json"
+MOSCOW_MANIFEST = ROOT / "scripts/menu-data/moscow-reviewed-menus.json"
 ESTIMATES = ROOT / "scripts/menu-data/calorie-estimates.json"
 MAX_SOURCE_BYTES = 20 * 1024 * 1024
 
@@ -37,7 +38,10 @@ def local_settings():
     for line in env_path.read_text().splitlines():
         if "=" in line and not line.lstrip().startswith("#"):
             key, value = line.split("=", 1)
-            values[key] = value
+            value = value.strip()
+            if len(value) >= 2 and value[0] in {"'", '"'} and value[-1] == value[0]:
+                value = value[1:-1]
+            values[key.strip()] = value
     return values
 
 
@@ -179,18 +183,30 @@ def find_evidence(source_kind, item, evidence, *, verify_price=False):
         candidates = [part for part in evidence if name in normalized(part["fragment_text"])]
         candidates.sort(key=lambda part: len(part["fragment_text"]))
     if verify_price:
-        name = " ".join(normalized(item["name"]).split())
+        names = {" ".join(normalized(name).split())
+                 for name in [item["name"], *item.get("reviewed_ocr_names", [])] if name.strip()}
         rubles, kopecks = divmod(item["price_minor"], 100)
         price = str(rubles) + (fr"[.,]{kopecks:02d}" if kopecks else "")
         candidates = [part for part in candidates if any(
-            name in normalized(" ".join(line.split())) and re.search(fr"(?<![\d.,]){price}(?![\d.,])", line)
+            any(name in normalized(" ".join(line.split())) for name in names)
+            and re.search(fr"(?<![\d.,]){price}(?![\d.,])", line)
             for line in part["fragment_text"].splitlines())]
     if not candidates:
         raise RuntimeError(f"Source evidence missing for {item['name']}")
     return candidates[0]["id"]
 
 
-def import_one(client, restaurant, existing, *, replace_menus=False, estimates=None, source_dir=ROOT, draft_only=False):
+def import_one(client, restaurant, existing, *, replace_menus=False, estimates=None, source_dir=ROOT,
+               draft_only=False, reviewed_nutrition=False):
+    portions = {}
+    if reviewed_nutrition:
+        if not draft_only or estimates is not None:
+            raise ValueError("Reviewed nutrition requires a draft and cannot be combined with other estimates")
+        if __package__:
+            from .estimate_menu_calories import reviewed_portions
+        else:
+            from estimate_menu_calories import reviewed_portions
+        portions = reviewed_portions(restaurant)
     name = restaurant["name"]
     row = next((item for item in existing if item["name"] == name and item["address"] == restaurant["address"]), None)
     if row and row["active_menu_version_id"] and not replace_menus:
@@ -230,6 +246,7 @@ def import_one(client, restaurant, existing, *, replace_menus=False, estimates=N
     items = []
     for index, item in enumerate(restaurant["items"], 1):
         output = {key: item[key] for key in ("name", "description", "price_minor", "portion_weight_g") if key in item}
+        output.update(portions.get(item["name"], {}))
         if estimates is not None:
             output["nutrition"] = estimates[name][item["name"]]
         if item["name"] in previous_items:
@@ -266,11 +283,17 @@ def main():
     parser.add_argument("--source-directory", type=Path, default=ROOT, help="Directory containing source files")
     parser.add_argument("--download-sources", action="store_true", help="Prepare source files without writing to the API")
     parser.add_argument("--draft-only", action="store_true", help="Create drafts for review; do not publish")
+    parser.add_argument("--with-reviewed-nutrition", action="store_true",
+                        help="Add estimates to reviewed Moscow dishes with a known portion reference")
     parser.add_argument("--replace-menus", action="store_true")
     parser.add_argument("--deactivate-demos", action="store_true")
     parser.add_argument("--with-calorie-estimates", action="store_true",
                         help="Publish approximate calorie estimates from calorie-estimates.json")
     args = parser.parse_args()
+    if args.with_reviewed_nutrition and (
+        not args.draft_only or args.download_sources or args.manifest.resolve() != MOSCOW_MANIFEST.resolve()
+    ):
+        parser.error("--with-reviewed-nutrition requires --draft-only and --manifest scripts/menu-data/moscow-reviewed-menus.json")
     if args.download_sources:
         if args.manifest.resolve() == MANIFEST.resolve() or args.source_directory.resolve() == ROOT:
             parser.error("--download-sources requires an explicit reviewed --manifest and --source-directory")
@@ -317,7 +340,8 @@ def main():
     drafts = []
     for restaurant in manifest:
         draft = import_one(client, restaurant, existing, replace_menus=args.replace_menus, estimates=estimates,
-                           source_dir=args.source_directory, draft_only=args.draft_only)
+                           source_dir=args.source_directory, draft_only=args.draft_only,
+                           reviewed_nutrition=args.with_reviewed_nutrition)
         if draft:
             drafts.append(draft)
     if args.draft_only:
